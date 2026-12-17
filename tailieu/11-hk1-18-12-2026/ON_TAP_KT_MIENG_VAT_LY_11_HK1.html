@@ -251,13 +251,20 @@ textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radiu
 .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
 .callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
 
-/* Flashcards */
-.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
-.fc:hover { transform: translateY(-1px); border-color: var(--main); }
-.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
-.fc.open { background: var(--main-light); }
-.fc.open .fc-a { display: block; }
+/* Flashcards (.fc & .fc-card) */
+.fc, .fc-card {
+  background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main);
+  border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer;
+  box-shadow: var(--shadow); transition: all 0.16s ease;
+}
+.fc:hover, .fc-card:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-card.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.fc-q { font-weight: 700; font-size: 0.95rem; line-height: 1.5; flex: 1; }
+.fc-hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.91rem; line-height: 1.6; color: var(--text); }
+.fc.open, .fc-card.open { background: var(--main-light); border-color: var(--main); }
+.fc.open .fc-hint, .fc-card.open .fc-hint { display: none; }
+.fc.open .fc-a, .fc-card.open .fc-a { display: block; }
 
 /* Fixed Bottom Mobile Action Dock */
 .mobile-dock {
@@ -396,7 +403,7 @@ textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radiu
 <section class="panel" id="ly-mcq">
   <div class="card">
     <div class="filter-bar">
-      <button class="btn btn-main" onclick="gradeLyMcq()">Chấm Điểm 32 Câu TN</button>
+      <button class="btn btn-main" onclick="gradeLyMcq()">Chấm Điểm 124 Câu TN</button>
       <button class="btn" onclick="renderLyMcq()">Làm Lại</button>
       <span id="lyScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
     </div>
@@ -599,13 +606,13 @@ renderTabs();
   function decorateCards() {
     const panel = document.querySelector('.panel.active');
     if (!panel) return;
-    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+    panel.querySelectorAll('.q-box, .fc, .fc-card').forEach((el, idx) => {
       if (el.dataset.decorated === '1') return;
       el.dataset.decorated = '1';
       const id = getItemId(el, idx);
       el.dataset.starId = id;
       if (starred.has(id)) el.classList.add('is-starred');
-      const head = el.querySelector('.q-head, .fc-q');
+      const head = el.querySelector('.q-head') || (el.classList.contains('fc-card') ? el.firstElementChild : el.querySelector('.fc-q'));
       if (!head) return;
       const tools = document.createElement('span');
       tools.className = 'q-tools';
@@ -652,7 +659,7 @@ renderTabs();
     const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
     const panel = document.querySelector('.panel.active');
     if (!panel) return;
-    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    const nodes = [...panel.querySelectorAll('.q-box, .fc, .fc-card')];
     if (!nodes.length) {
       document.getElementById('hudMatchCount').textContent = '';
       return;
