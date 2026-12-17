@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ôn Kiểm Tra 15 Phút — Tiếng Anh 11 Global Success (Full Unit 4 & Unit 5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+
+/* === BOTANICAL LIGHT MULTI-TAB THEME + MOBILE SUPER-TOOLKIT === */
+:root {
+  --main: #059669;
+  --main-dark: #047857;
+  --main-light: #ECFDF5;
+  --main-mid: #A7F3D0;
+  --bg: #F6FBF8;
+  --bg-mesh: rgba(16, 185, 129, 0.11);
+  --card: #FFFFFF;
+  --surface: #F0F7F4;
+  --border: #DCEBE4;
+  --text: #0F241D;
+  --muted: #527065;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --err: #E11D48;
+  --err-bg: #FFF1F2;
+  --radius: 16px;
+  --shadow: 0 6px 22px -6px rgba(5, 150, 105, 0.10), 0 2px 6px rgba(15, 36, 29, 0.04);
+  --font-scale: 1;
+}
+
+/* Per-Tab Distinct Bright Palettes (Light Mode) */
+body[data-tab-theme="0"] { --main:#059669; --main-dark:#047857; --main-light:#ECFDF5; --main-mid:#A7F3D0; --bg:#F5FBF8; --bg-mesh:rgba(16,185,129,.12); --border:#D6EBE1; }
+body[data-tab-theme="1"] { --main:#4D7C0F; --main-dark:#3F6212; --main-light:#F7FEE7; --main-mid:#BEF264; --bg:#FAFDF4; --bg-mesh:rgba(132,204,22,.14); --border:#DFECCB; }
+body[data-tab-theme="2"] { --main:#0D9488; --main-dark:#0F766E; --main-light:#F0FDFA; --main-mid:#99F6E4; --bg:#F4FCFB; --bg-mesh:rgba(20,184,166,.13); --border:#CDECE8; }
+body[data-tab-theme="3"] { --main:#0284C7; --main-dark:#0369A1; --main-light:#F0F9FF; --main-mid:#BAE6FD; --bg:#F4FAFF; --bg-mesh:rgba(14,165,233,.12); --border:#D2E8F8; }
+body[data-tab-theme="4"] { --main:#D97706; --main-dark:#B45309; --main-light:#FFFBEB; --main-mid:#FDE68A; --bg:#FFFCF3; --bg-mesh:rgba(245,158,11,.13); --border:#F3E5C2; }
+body[data-tab-theme="5"] { --main:#E11D48; --main-dark:#BE123C; --main-light:#FFF1F2; --main-mid:#FECDD3; --bg:#FFF7F8; --bg-mesh:rgba(244,63,94,.11); --border:#F6D7DF; }
+
+/* Optional Dark Mode (clean emerald slate) */
+body[data-theme="dark"] {
+  --bg: #08120F; --card: #0F1E19; --surface: #142821; --border: #1E382E;
+  --text: #ECFDF5; --muted: #8FB3A5; --ok: #34D399; --ok-bg: #064E3B;
+  --err: #FB7185; --err-bg: #4C0519; --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+body[data-theme="dark"][data-tab-theme="0"] { --main:#34D399; --main-dark:#10B981; --main-light:#064E3B; --main-mid:#065F46; --bg-mesh:rgba(52,211,153,.10); }
+body[data-theme="dark"][data-tab-theme="1"] { --main:#A3E635; --main-dark:#84CC16; --main-light:#1A2E05; --main-mid:#365314; --bg-mesh:rgba(163,230,53,.10); }
+body[data-theme="dark"][data-tab-theme="2"] { --main:#2DD4BF; --main-dark:#14B8A6; --main-light:#042F2E; --main-mid:#115E59; --bg-mesh:rgba(45,212,191,.10); }
+body[data-theme="dark"][data-tab-theme="3"] { --main:#38BDF8; --main-dark:#0EA5E9; --main-light:#082F49; --main-mid:#075985; --bg-mesh:rgba(56,189,248,.10); }
+body[data-theme="dark"][data-tab-theme="4"] { --main:#FBBF24; --main-dark:#F59E0B; --main-light:#451A03; --main-mid:#78350F; --bg-mesh:rgba(251,191,36,.10); }
+body[data-theme="dark"][data-tab-theme="5"] { --main:#FB7185; --main-dark:#F43F5E; --main-light:#4C0519; --main-mid:#881337; --bg-mesh:rgba(251,113,133,.10); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 4%, var(--bg-mesh) 0%, transparent 42%),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.06) 0%, transparent 36%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Scroll Progress Strip */
+#scrollProg {
+  position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+  background: linear-gradient(90deg, var(--main), var(--main-mid));
+  z-index: 999; transition: width 0.08s linear, background 0.25s ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Glassmorphic Header */
+header {
+  position: sticky; top: 0; z-index: 120;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 0 8px;
+  box-shadow: 0 4px 18px -6px rgba(15, 36, 29, 0.07);
+}
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.brand h1 {
+  font-size: clamp(1rem, 3.2vw, 1.24rem); font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 10%, var(--main) 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 8px 13px; min-height: 38px; border-radius: 11px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  touch-action: manipulation;
+}
+.btn:hover { border-color: var(--main); color: var(--main); background: var(--main-light); }
+.btn:active { transform: scale(0.97); }
+.btn-main {
+  background: linear-gradient(135deg, var(--main), var(--main-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--main) 45%, transparent);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.06); background: linear-gradient(135deg, var(--main), var(--main-dark)); }
+
+/* Multi-color Per-Tab Pill Bar */
+.tabs {
+  display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  white-space: nowrap; scroll-snap-align: start;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1); touch-action: manipulation;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.tab-btn[data-ti="0"] .tab-dot { background: #059669; }
+.tab-btn[data-ti="1"] .tab-dot { background: #65A30D; }
+.tab-btn[data-ti="2"] .tab-dot { background: #0D9488; }
+.tab-btn[data-ti="3"] .tab-dot { background: #0284C7; }
+.tab-btn[data-ti="4"] .tab-dot { background: #D97706; }
+.tab-btn[data-ti="5"] .tab-dot { background: #E11D48; }
+
+.tab-btn[data-ti="0"].active { background: linear-gradient(135deg,#059669,#10B981); color:#fff; border-color:#059669; box-shadow:0 5px 14px -4px rgba(5,150,105,.55); }
+.tab-btn[data-ti="1"].active { background: linear-gradient(135deg,#4D7C0F,#65A30D); color:#fff; border-color:#4D7C0F; box-shadow:0 5px 14px -4px rgba(77,124,15,.55); }
+.tab-btn[data-ti="2"].active { background: linear-gradient(135deg,#0D9488,#14B8A6); color:#fff; border-color:#0D9488; box-shadow:0 5px 14px -4px rgba(13,148,136,.55); }
+.tab-btn[data-ti="3"].active { background: linear-gradient(135deg,#0284C7,#0EA5E9); color:#fff; border-color:#0284C7; box-shadow:0 5px 14px -4px rgba(2,132,199,.55); }
+.tab-btn[data-ti="4"].active { background: linear-gradient(135deg,#D97706,#F59E0B); color:#fff; border-color:#D97706; box-shadow:0 5px 14px -4px rgba(217,119,6,.55); }
+.tab-btn[data-ti="5"].active { background: linear-gradient(135deg,#E11D48,#F43F5E); color:#fff; border-color:#E11D48; box-shadow:0 5px 14px -4px rgba(225,29,72,.55); }
+.tab-btn.active .tab-dot { background: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+
+/* Smart Study Toolkit Bar */
+.study-hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  box-shadow: var(--shadow);
+}
+.hud-search {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 11px;
+}
+.hud-search:focus-within { border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.hud-search input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 0.88rem; padding: 9px 0; outline: none;
+}
+.hud-pill {
+  font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.hud-pill.on { background: var(--main); color: #fff; border-color: var(--main); }
+
+main { padding-top: 6px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid var(--main);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); transition: border-color 0.25s ease;
+}
+.card h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 14px 0 6px; color: var(--main); }
+.card h4 { font-size: 0.91rem; font-weight: 700; margin: 10px 0 4px; }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid); }
+.b-warn { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+/* Responsive Tables */
+.tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.87rem; min-width: 480px; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: var(--main-light); color: var(--main-dark); font-weight: 700; }
+
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw { font-weight: 700; color: var(--main); background: var(--main-light); padding: 1px 5px; border-radius: 5px; }
+body.cloze-on .kw { background: var(--main-mid); color: transparent; cursor: pointer; user-select: none; }
+body.cloze-on .kw.revealed { background: #FEF3C7; color: #92400E; }
+
+/* Question Cards */
+.q-box {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); position: relative; transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.q-box.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-title { font-weight: 700; font-size: 0.95rem; line-height: 1.55; flex: 1; }
+.q-tools { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.q-mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.q-mini-btn:hover, .q-mini-btn.on { border-color: var(--main); background: var(--main-light); color: var(--main); }
+.q-mini-btn.star.on { border-color: #F59E0B; background: #FFFBEB; color: #D97706; }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+.opt-btn {
+  text-align: left; padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 1.45;
+  transition: all 0.14s ease; touch-action: manipulation;
+}
+.opt-btn:hover { border-color: var(--main); background: var(--main-light); }
+.opt-btn.selected { border-color: var(--main); background: var(--main-light); color: var(--main-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--main-mid); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+.explain { margin-top: 10px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; background: var(--main-light); border-left: 4px solid var(--main); display: none; }
+.explain.show { display: block; }
+
+.passage { background: var(--main-light); border-left: 4px solid var(--main); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 0.9rem; font-style: italic; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px; border-bottom: 1px dashed var(--border); }
+.tf-row:last-child { border-bottom: none; }
+.tf-text { flex: 1 1 280px; font-size: 0.91rem; }
+.tf-btns { display: flex; gap: 7px; }
+.tf-btn { padding: 8px 16px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; touch-action: manipulation; }
+.tf-btn.sel { background: var(--main-light); border-color: var(--main); color: var(--main-dark); }
+.tf-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tf-btn.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+.blank-input { border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 150px; max-width: 100%; margin: 3px 4px; }
+.blank-input:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.blank-input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.blank-input.no { border-color: var(--err); background: var(--err-bg); }
+
+textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; margin: 8px 0; resize: vertical; }
+.ans-box { display: none; background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 11px; padding: 13px 15px; margin-top: 9px; font-size: 0.9rem; }
+.ans-box.show { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
+
+/* Flashcards */
+.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
+.fc:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
+.fc.open { background: var(--main-light); }
+.fc.open .fc-a { display: block; }
+
+/* Fixed Bottom Mobile Action Dock */
+.mobile-dock {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--border);
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: center; gap: 4px;
+  box-shadow: 0 -6px 24px rgba(15, 36, 29, 0.08);
+}
+.dock-btn {
+  flex: 1; max-width: 110px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 0.7rem; font-weight: 700; transition: all 0.15s; touch-action: manipulation;
+}
+.dock-btn span.ic { font-size: 1.15rem; line-height: 1; }
+.dock-btn:hover, .dock-btn.on { color: var(--main); background: var(--main-light); }
+
+/* Floating Timer & Focus-Card Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 300; background: rgba(15, 36, 29, 0.55);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  background: var(--card); border: 1.5px solid var(--border); border-top: 5px solid var(--main);
+  border-radius: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 800;
+  text-align: center; color: var(--main); margin: 12px 0; letter-spacing: 2px;
+}
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 11px; }
+  header { padding: 10px 0 6px; }
+  .brand p { display: none; }
+  .controls .btn { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .q-box { padding: 14px 13px; border-radius: 14px; }
+  .opts { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-btns { justify-content: flex-end; }
+  .blank-input { width: 100%; margin: 4px 0; }
+}
+
+</style>
+</head>
+<body data-theme="light" data-tab-theme="0">
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Ôn Kiểm Tra 15 Phút — Tiếng Anh 11 Global Success (Full Unit 4 & Unit 5)</h1>
+          <p>Ngữ âm, Từ vựng, Gerunds, Participle Clauses • 40 TN + 20 Chia từ + 15 Viết lại câu</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnCloze" onclick="toggleCloze()">Che từ khóa: TẮT</button>
+          <button class="btn" onclick="toggleTheme()">🌿 Sáng / Tối</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </header>
+  <main class="wrap">
+<section class="panel active" id="anh-notes">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Toàn Bộ Kiến Thức TX Cuối HK1 — Tiếng Anh 11 Global Success (Unit 4 &amp; Unit 5)</h2>
+      <button class="btn btn-main" onclick="toggleCloze()">Bật / Tắt Che Từ Khóa</button>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>UNIT 4: ASEAN AND VIET NAM</h2>
+      <h3>1. Ngữ âm: Elision of vowels (Nuốt âm nguyên âm yếu /ə/)</h3>
+      <ul class="clean">
+        <li>Khi /ə/ đứng trước phụ âm lỏng (r, l, n) ở âm tiết không nhấn thường bị nuốt: <span class="kw">different</span> (/ˈdɪfrənt/), <span class="kw">library</span> (/ˈlaɪbri/), <span class="kw">family</span> (/ˈfæmli/), <span class="kw">history</span> (/ˈhɪstri/), <span class="kw">chocolate</span> (/ˈtʃɒklət/), <span class="kw">police</span> (/pliːs/), <span class="kw">correct</span> (/krekt/).</li>
+      </ul>
+      <h3>2. Ngữ pháp: Gerunds as Subjects &amp; Objects (Danh động từ V-ing)</h3>
+      <ul class="clean">
+        <li><strong>Làm chủ ngữ (Subject):</strong> <span class="kw">V-ing + V (số ít)</span>. VD: <em>Participating in youth programmes helps students grow.</em></li>
+        <li><strong>Làm tân ngữ sau động từ:</strong> <span class="kw">enjoy, avoid, suggest, mind, involve, consider, practise, finish, keep, deny, risk, postpone, recommend + V-ing</span>.</li>
+        <li><strong>Sau giới từ / cụm từ cố định:</strong> <span class="kw">be keen on, be interested in, look forward to, succeed in, insist on, thank for, be proud of, instead of, be worth, can't help, can't stand, it's no use + V-ing</span>.</li>
+        <li><strong>Bổ ngữ cho động từ 'be':</strong> <em>My goal is <span class="kw">becoming</span> a youth volunteer.</em></li>
+      </ul>
+      <h3>3. Everyday English: Compliments (Khen ngợi)</h3>
+      <ul class="clean">
+        <li>Khen: <em>You gave the best presentation! / That's a great idea! / Well done!</em></li>
+        <li>Đáp lại: <em>Thank you. That means a lot to me. / I'm glad you like it.</em></li>
+      </ul>
+      <h3>4. Bảng Từ Vựng Cốt Lõi Unit 4</h3>
+      <table>
+        <thead><tr><th>Từ / Cụm từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kw">cultural exchange</span></td><td>giao lưu văn hóa</td></tr>
+          <tr><td><span class="kw">leadership skills</span></td><td>kĩ năng lãnh đạo</td></tr>
+          <tr><td><span class="kw">eye-opening (adj)</span></td><td>mở mang tầm mắt</td></tr>
+          <tr><td><span class="kw">qualified (adj) for</span></td><td>đủ tiêu chuẩn, đủ năng lực</td></tr>
+          <tr><td><span class="kw">represent (v) / representative (n)</span></td><td>đại diện / người đại diện</td></tr>
+          <tr><td><span class="kw">contribution (n) to</span></td><td>sự đóng góp cho</td></tr>
+          <tr><td><span class="kw">current issues</span></td><td>các vấn đề thời sự hiện nay</td></tr>
+          <tr><td><span class="kw">live-stream (v)</span></td><td>phát trực tiếp</td></tr>
+          <tr><td><span class="kw">honour (v) / ancestor (n)</span></td><td>tôn vinh / tổ tiên</td></tr>
+          <tr><td><span class="kw">stilt walking / bamboo dancing</span></td><td>đi cà kheo / múa sạp</td></tr>
+          <tr><td><span class="kw">propose (v) / proposal (n)</span></td><td>đề xuất / bản đề xuất</td></tr>
+          <tr><td><span class="kw">strengthen relations</span></td><td>củng cố mối quan hệ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>UNIT 5: GLOBAL WARMING</h2>
+      <h3>1. Ngữ âm: Sentence stress &amp; rhythm</h3>
+      <ul class="clean">
+        <li>Nhấn trọng âm vào <strong>từ mang nội dung</strong> (danh từ, động từ chính, tính từ, trạng từ, từ để hỏi); lướt nhanh <strong>từ chức năng</strong> (giới từ, mạo từ, trợ động từ).</li>
+      </ul>
+      <h3>2. Ngữ pháp: Present &amp; Past Participle Clauses (Mệnh đề phân từ)</h3>
+      <ul class="clean">
+        <li><strong>Điều kiện bắt buộc:</strong> Hai mệnh đề PHẢI có <span class="kw">cùng chủ ngữ</span>.</li>
+        <li><strong>Present Participle (<span class="kw">V-ing</span>) — Nghĩa CHỦ ĐỘNG:</strong>
+          <br>– Hai hành động xảy ra đồng thời: <em><span class="kw">Walking</span> on the beach, they picked up litter.</em>
+          <br>– Chỉ nguyên nhân: <em><span class="kw">Knowing</span> the danger of CO₂, we planted more trees.</em></li>
+        <li><strong>Past Participle (<span class="kw">V3/ed</span>) — Nghĩa BỊ ĐỘNG:</strong>
+          <br>– Chỉ nguyên nhân bị động: <em><span class="kw">Burnt</span> for energy, fossil fuels emit CO₂.</em>
+          <br>– Chỉ điều kiện bị động: <em><span class="kw">Used</span> properly, solar energy saves money.</em></li>
+        <li><strong>Mẹo loại bẫy 3 giây:</strong> Đọc chủ ngữ sau dấu phẩy → tự hỏi "Chủ ngữ này <em>tự làm</em> (chọn V-ing) hay <em>bị làm</em> (chọn V3/ed)?"</li>
+      </ul>
+      <h3>3. Everyday English: Warnings (Cảnh báo)</h3>
+      <ul class="clean">
+        <li>Cảnh báo: <em>Watch out! / Mind your head! / Don't forget to... / I wouldn't... if I were you.</em></li>
+        <li>Đáp lại: <em>Thanks for warning me. / Oh, I didn't see that.</em></li>
+      </ul>
+      <h3>4. Bảng Từ Vựng Cốt Lõi Unit 5</h3>
+      <table>
+        <thead><tr><th>Từ / Cụm từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kw">global warming / climate change</span></td><td>nóng lên toàn cầu / biến đổi khí hậu</td></tr>
+          <tr><td><span class="kw">fossil fuels</span></td><td>nhiên liệu hóa thạch (than, dầu, khí)</td></tr>
+          <tr><td><span class="kw">greenhouse gas / heat-trapping</span></td><td>khí nhà kính / giữ nhiệt</td></tr>
+          <tr><td><span class="kw">deforestation (n)</span></td><td>nạn phá rừng</td></tr>
+          <tr><td><span class="kw">methane (CH₄)</span></td><td>khí mê-tan</td></tr>
+          <tr><td><span class="kw">soot / black carbon</span></td><td>muội than / cacbon đen</td></tr>
+          <tr><td><span class="kw">emit / release (v) → emission (n)</span></td><td>thải ra → khí thải</td></tr>
+          <tr><td><span class="kw">renewable energy</span></td><td>năng lượng tái tạo</td></tr>
+          <tr><td><span class="kw">crop waste / open waste burning</span></td><td>phụ phẩm nông nghiệp / đốt rác lộ thiên</td></tr>
+          <tr><td><span class="kw">polar ice caps / sea level</span></td><td>chỏm băng cực / mực nước biển</td></tr>
+          <tr><td><span class="kw">consequence (n) / impact (n)</span></td><td>hậu quả / tác động</td></tr>
+          <tr><td><span class="kw">leaflet (n) / persuade (v)</span></td><td>tờ rơi / thuyết phục</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="anh-mcq">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="renderAnhMcq('all')">Tất cả 40 câu</button>
+      <button class="btn" onclick="renderAnhMcq('U4')">Unit 4 (20 câu)</button>
+      <button class="btn" onclick="renderAnhMcq('U5')">Unit 5 (20 câu)</button>
+      <button class="btn" onclick="gradeAnhMcq()">Chấm Điểm Ngay</button>
+      <span id="anhScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
+    </div>
+  </div>
+  <div id="anhMcqList"></div>
+</section>
+
+<section class="panel" id="anh-form">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Chia Động Từ &amp; Word Form (20 câu chuẩn đề 15p)</h2>
+      <div>
+        <button class="btn btn-main" onclick="gradeAnhForm()">Chấm Điểm</button>
+        <button class="btn" onclick="revealAnhForm()">Hiện Đáp Án</button>
+      </div>
+    </div>
+    <p id="anhFormScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="anhFormList"></div>
+</section>
+
+<section class="panel" id="anh-rewrite">
+  <div class="card"><h2>Viết Lại Câu: 15 Câu (Gerunds + Present/Past Participle Clauses)</h2></div>
+  <div id="anhRewriteList"></div>
+</section>
+</main>
+<script>
+const TABS = [{id:'anh-notes',label:'1. Toàn Bộ Kiến Thức U4 & U5'},{id:'anh-mcq',label:'2. Trắc Nghiệm (119 câu + VietJack)'},{id:'anh-form',label:'3. Chia Từ / Word Form (20)'},{id:'anh-rewrite',label:'4. Viết Lại Câu (15)'}];
+let activeTab = TABS[0].id;
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderTabs();
+}
+function toggleTheme() {
+  const b = document.body;
+  b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+function toggleCloze() {
+  const on = document.body.classList.toggle('cloze-on');
+  document.getElementById('btnCloze').textContent = 'Che từ khóa: ' + (on ? 'BẬT' : 'TẮT');
+  if (!on) document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+}
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('kw') && document.body.classList.contains('cloze-on')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+function toggleAllFc(id){
+  const cards=document.querySelectorAll('#'+id+' .fc-card');
+  const anyClosed=[...cards].some(c=>!c.classList.contains('open'));
+  cards.forEach(c=>c.classList.toggle('open',anyClosed));
+}
+const ANH_MCQ = [{"u": "U4", "q": "_______ in ASEAN youth volunteer activities helps students improve their leadership skills.", "o": ["Participating", "Participate", "Participated", "To participating"], "a": 0, "e": "V-ing làm chủ ngữ đi với động từ số ít 'helps'."}, {"u": "U4", "q": "We are really looking forward to _______ our friends from Thailand next month.", "o": ["welcome", "welcoming", "welcomed", "be welcomed"], "a": 1, "e": "look forward to + V-ing."}, {"u": "U4", "q": "The ASEAN School Tour Programme involves _______ cultural performances and workshops.", "o": ["organise", "to organise", "organising", "organised"], "a": 2, "e": "involve + V-ing."}, {"u": "U4", "q": "To be _______ for the SSEAYP programme, candidates must be fluent in English.", "o": ["eye-opening", "lunar", "current", "qualified"], "a": 3, "e": "be qualified for: đủ tiêu chuẩn."}, {"u": "U4", "q": "She suggested _______ the welcome event so that absent students could watch online.", "o": ["live-streaming", "live-stream", "to live-stream", "live-streamed"], "a": 0, "e": "suggest + V-ing."}, {"u": "U4", "q": "My brother is very keen on _______ traditional folk games like stilt walking.", "o": ["try", "trying", "tried", "to try"], "a": 1, "e": "be keen on + V-ing."}, {"u": "U4", "q": "Joining the ASEAN Youth Forum was a truly _______ experience for all participants.", "o": ["qualified", "represent", "eye-opening", "contribute"], "a": 2, "e": "eye-opening experience: trải nghiệm mở mang tầm mắt."}, {"u": "U4", "q": "Viet Nam has made many positive _______ to peace and cooperation in Southeast Asia.", "o": ["representatives", "proposals", "themes", "contributions"], "a": 3, "e": "make contributions to: đóng góp cho."}, {"u": "U4", "q": "_______ about current issues in the region is essential for young citizens.", "o": ["Learning", "Learn", "Learnt", "To learning"], "a": 0, "e": "Gerund làm chủ ngữ."}, {"u": "U4", "q": "Do you mind _______ me prepare the proposal for the ASEAN festival?", "o": ["help", "helping", "helped", "to help"], "a": 1, "e": "mind + V-ing."}, {"u": "U4", "q": "Our main goal is _______ mutual understanding among ASEAN member countries.", "o": ["promote", "promoted", "promoting", "promotion of"], "a": 2, "e": "is + V-ing (bổ ngữ chủ ngữ)."}, {"u": "U4", "q": "They succeeded in _______ enough funds for the community project.", "o": ["raise", "to raise", "raised", "raising"], "a": 3, "e": "succeed in + V-ing."}, {"u": "U4", "q": "Who will _______ our school at the upcoming ASEAN Youth Conference?", "o": ["represent", "representative", "representation", "representing"], "a": 0, "e": "will + V nguyên mẫu (represent: đại diện)."}, {"u": "U4", "q": "Traditional festivals in ASEAN often aim to _______ ancestors and pray for good harvests.", "o": ["propose", "honour", "stream", "qualify"], "a": 1, "e": "honour ancestors: tôn kính tổ tiên."}, {"u": "U4", "q": "Instead of _______ at home, we volunteered to clean up the local park.", "o": ["stay", "stayed", "staying", "to stay"], "a": 2, "e": "instead of + V-ing."}, {"u": "U4", "q": "Student A: 'You gave such an impressive speech on ASEAN!' — Student B: '_______'", "o": ["Never mind.", "You're welcome.", "I disagree.", "Thank you. That means a lot to me."], "a": 3, "e": "Đáp lại lời khen (compliment)."}, {"u": "U4", "q": "Which word has an elided vowel /ə/ in fast speech?", "o": ["different", "green", "blue", "high"], "a": 0, "e": "different /ˈdɪfrənt/ (nuốt âm /ə/ ở giữa)."}, {"u": "U4", "q": "Avoid _______ late for the cultural exchange seminar tomorrow morning.", "o": ["arrive", "arriving", "arrived", "to arrive"], "a": 1, "e": "avoid + V-ing."}, {"u": "U4", "q": "She insists on _______ all the ASEAN countries before she turns thirty.", "o": ["visit", "to visit", "visiting", "visited"], "a": 2, "e": "insist on + V-ing."}, {"u": "U4", "q": "The committee approved our _______ to hold a bamboo dancing competition.", "o": ["propose", "proposing", "proposed", "proposal"], "a": 3, "e": "our + danh từ (proposal: bản đề xuất)."}, {"u": "U5", "q": "_______ in huge amounts, carbon dioxide traps heat in the Earth's atmosphere.", "o": ["Released", "Releasing", "Release", "To release"], "a": 0, "e": "CO₂ bị thải ra (bị động) → Past Participle 'Released'."}, {"u": "U5", "q": "_______ for energy, fossil fuels emit large quantities of greenhouse gases.", "o": ["Burning", "Burnt", "Burn", "Having burnt"], "a": 1, "e": "Fossil fuels bị đốt cháy (bị động) → 'Burnt'."}, {"u": "U5", "q": "_______ the serious effects of global warming, many countries are switching to green energy.", "o": ["See", "Seen", "Seeing", "To seeing"], "a": 2, "e": "Many countries chủ động nhận thấy → Present Participle 'Seeing'."}, {"u": "U5", "q": "Methane is a much more powerful _______ gas than carbon dioxide.", "o": ["renewable", "polar", "fossil", "heat-trapping"], "a": 3, "e": "heat-trapping gas: khí giữ nhiệt."}, {"u": "U5", "q": "_______ down for farmland, tropical rainforests can no longer absorb CO₂ effectively.", "o": ["Cut", "Cutting", "To cut", "Being cutting"], "a": 0, "e": "Rainforests bị chặt phá (bị động) → 'Cut' (V3)."}, {"u": "U5", "q": "_______ by rising global temperatures, polar ice caps are melting at an alarming rate.", "o": ["Affecting", "Affected", "Affect", "To affect"], "a": 1, "e": "Polar ice caps bị ảnh hưởng (bị động) → 'Affected'."}, {"u": "U5", "q": "_______ open fires to burn crop waste, farmers release huge amounts of black carbon.", "o": ["Light", "Lit", "Lighting", "To lighting"], "a": 2, "e": "Farmers chủ động đốt lửa → 'Lighting'."}, {"u": "U5", "q": "Black carbon, also known as _______, absorbs sunlight and speeds up ice melting.", "o": ["methane", "leaflet", "fuel", "soot"], "a": 3, "e": "soot = black carbon (muội than)."}, {"u": "U5", "q": "_______ properly, renewable energy sources can dramatically reduce carbon emissions.", "o": ["Used", "Using", "Use", "To use"], "a": 0, "e": "Renewable energy được sử dụng (bị động) → 'Used'."}, {"u": "U5", "q": "_______ out of the classroom, remember to turn off all the fans and lights.", "o": ["Walked", "Walking", "Walk", "To walking"], "a": 1, "e": "Chủ ngữ ngầm (You) chủ động bước ra → 'Walking'."}, {"u": "U5", "q": "Large-scale _______ destroys wildlife habitats and worsens climate change.", "o": ["reforestation", "energy", "deforestation", "emission"], "a": 2, "e": "deforestation: nạn phá rừng."}, {"u": "U5", "q": "Coal, oil, and natural gas are non-renewable _______.", "o": ["leaflets", "impacts", "consequences", "fossil fuels"], "a": 3, "e": "fossil fuels: nhiên liệu hóa thạch."}, {"u": "U5", "q": "_______ in the sun for several hours, the ice blocks completely melted.", "o": ["Left", "Leaving", "Leave", "To leave"], "a": 0, "e": "Ice blocks bị để ngoài nắng (bị động) → 'Left'."}, {"u": "U5", "q": "_______ the leaflet carefully, the residents understood how to reduce waste burning.", "o": ["Read (V3)", "Reading", "To read", "Reads"], "a": 1, "e": "Residents chủ động đọc tờ rơi → 'Reading'."}, {"u": "U5", "q": "A: 'Watch out! The floor is wet and slippery.' — B: '_______'", "o": ["Congratulations!", "Not at all.", "Oh, thanks for warning me!", "That's a great idea."], "a": 2, "e": "Đáp lại lời cảnh báo (warning)."}, {"u": "U5", "q": "Factories must cut down on greenhouse gas _______ to slow global warming.", "o": ["emit", "emitting", "emitted", "emissions"], "a": 3, "e": "greenhouse gas emissions: lượng khí thải nhà kính."}, {"u": "U5", "q": "_______ by human activities, global warming leads to extreme weather events.", "o": ["Caused", "Causing", "Cause", "To cause"], "a": 0, "e": "Global warming bị gây ra bởi con người (bị động) → 'Caused'."}, {"u": "U5", "q": "_______ to save electricity, my family installed solar panels on the roof.", "o": ["Wanted", "Wanting", "Want", "To wanting"], "a": 1, "e": "My family chủ động muốn → 'Wanting'."}, {"u": "U5", "q": "Melting glaciers cause global _______ to rise, threatening coastal cities.", "o": ["crop waste", "fossil fuels", "sea levels", "leaflets"], "a": 2, "e": "sea levels: mực nước biển."}, {"u": "U5", "q": "_______ from livestock farming and landfills, methane warms the planet rapidly.", "o": ["Produce", "Producing", "To produce", "Produced"], "a": 3, "e": "Methane được sinh ra từ chăn nuôi (bị động) → 'Produced'."}, {"u": "U4", "q": "[VietJack U4] \"We'll give four million glasses of milk to thousands of disadvantaged children this year,” a dairy giant in Ha Noi said.", "o": ["A dairy giant in Ha Noi wanted to give four million glasses of milk to thousands of disadvantaged children this year.", "A dairy giant in Ha Noi suggested giving four million glasses of milk to thousands of disadvantaged children that year.", "A dairy giant in Ha Noi ordered to give four million glasses of milk to thousands of disadvantaged children that year.", "A dairy giant in Ha Noi promised to give four million glasses of milk to thousands of disadvantaged children that year."], "a": 3, "e": "Dịch: Một đại gia sữa ở Hà Nội hứa sẽ tặng bốn triệu ly sữa cho hàng ngàn trẻ em có hoàn cảnh khó khăn trong năm đó."}, {"u": "U4", "q": "[VietJack U4] Both disabled and non-disabled people can contribute to our community by doing voluntary work.", "o": ["Doing voluntary work can make contribution to our community by both disabled and non-disabled people.", "Either disabled or non-disabled people can make voluntary contribution to our community.", "Not only disabled people but also non-disabled ones can contribute to our community by doing voluntary work.", "With voluntary work, our community can contribute a lot thanks to both disabled and non-disabled people."], "a": 2, "e": "Dịch: Không chỉ người khuyết tật mà cả những người không khuyết tật cũng có thể đóng góp cho cộng đồng của chúng tôi bằng cách làm việc tự nguyện."}, {"u": "U4", "q": "[VietJack U4] Last week, a team of foreign volunteers launched a campaign to help students with disabilities.", "o": ["Last week, a team of foreign volunteers set up a campaign for students with disabilities to join in.", "Last week, students with disabilities volunteered to launch a campaign with the help of a team of foreign volunteers.", "Last week, a campaign was launched to help students with disabilities by a team of foreign volunteers.", "Last week, both a team of foreign volunteers and students with disabilities launched a campaign."], "a": 2, "e": "Dịch: Tuần trước, một chiến dịch đã được đưa ra để giúp đỡ các học sinh khuyết tật bởi một nhóm tình nguyện viên nước ngoài"}, {"u": "U4", "q": "[VietJack U4] Two European philanthropists have spent more than a year walking from their continent to Asia to raise funds for needy children in Viet Nam", "o": ["Funds were raised for needy children in Viet Nam by a one-year-walk from their continent to Asia by two European philanthropists.", "Two European philanthropists walked from their continent to Asia more than a year ago to raise funds for needy children in Viet Nam.", "Two European philanthropists have been walking from their continent to Asia for more than a year because of needy children in Viet Nam.", "In order to raise funds for needy children in Viet Nam, two European philanthropists have spent more than a year walking from their continent to Asia."], "a": 3, "e": "Dịch: Để gây quỹ cho trẻ em nghèo ở Việt Nam, hai nhà hảo tâm châu Âu đã dành hơn một năm đi bộ từ lục địa của họ đến châu Á."}, {"u": "U4", "q": "[VietJack U4] The program about the campaign drew the participation of 25 companies and sponsors in the city. It was broadcast live on HTV9 channel last night.", "o": ["Although it was broadcast live on HTV9 channel last night, the program about the campaign only drew the participation of 25 companies and sponsors in the city.", "The program about the campaign, which was broadcast live on HTV9 channel last night, drew the participation of 25 companies and sponsors in the city.", "The program about the campaign not only drew the participation of 25 companies and sponsors in the city but it was also broadcast live on HTV9 channel last night.", "The program about the campaign was broadcast live on HTV9 channel last night in order to draw the participation of 25 companies and sponsors in the city."], "a": 1, "e": "Dịch: Chương trình về chiến dịch được phát trực tiếp trên kênh HTV9 tối qua, đã thu hút sự tham gia của 25 công ty và nhà tài trợ trong thành phố."}, {"u": "U4", "q": "[VietJack U4] A Vietnamese ex-student of Oxford University has established a foundation. This aims to construct bridges to facilitate travel in isolated communities.", "o": ["A Vietnamese ex-student of Oxford University who has established a foundation constructed bridges to facilitate travel in isolated communities.", "A Vietnamese ex-student of Oxford University has established a foundation to construct bridges to facilitate travel in isolated communities.", "Bridges are constructed to facilitate travel in isolated communities by a Vietnamese ex-student of Oxford University who has established a foundation.", "If a Vietnamese ex-student of Oxford University has established a foundation, he will construct bridges to facilitate travel in isolated communities."], "a": 1, "e": "Dịch: Một cựu sinh viên Việt Nam của Đại học Oxford đã thành lập một nền tảng để xây dựng những cây cầu để tạo điều kiện đi lại trong các cộng đồng bị cô lập."}, {"u": "U4", "q": "[VietJack U4] A man in Quang Nam has launched a solo effort to fundraise for a young girl. Her parents died in a tragic waterway accident.", "o": ["A man in Quang Nam whose parents died in a tragic waterway accident has launched a solo effort to fundraise for a young girl.", "A man in Quang Nam has launched a solo effort to fundraise for a young girl whose parents died in a tragic waterway accident.", "In order to fundraise for a young girl, a man whose parents died in a tragic waterway accident has launched a solo effort.", "When a man in Quang Nam has launched a solo effort to fundraise for a young girl, her parents died in a tragic waterway accident."], "a": 1, "e": "Dịch: Một người đàn ông ở Quảng Nam đã phát động một nỗ lực cá nhân để gây quỹ cho một cô gái trẻ có cha mẹ đã chết trong một tai nạn đường thủy bi thảm."}, {"u": "U4", "q": "[VietJack U4] They wanted to provide clarity and publicity. Therefore, they listed all donors' names along with their amount of contribution and their photos.", "o": ["In order to list all donors' names along with their amount of contribution and their photos, they wanted to provide clarity and publicity.", "They provided clarity and publicity by listing all donors' names along with their amount of contribution and their photos.", "They either provided clarity and publicity or listed all donors' names along with their amount of contribution and their photos.", "Only when they provided clarity and publicity did they list all donors' names along with their amount of contribution and their photos."], "a": 1, "e": "Dịch: Họ cung cấp sự rõ ràng và công khai bằng cách liệt kê tất cả tên của các nhà tài trợ cùng với số tiền đóng góp và ảnh của họ."}, {"u": "U4", "q": "[VietJack U4] Niggli first visited Viet Nam in 1999. He has been a generous sponsor of underprivileged Vietnamese children since then.", "o": ["Before visiting Viet Nam in 1999, Niggli has been a generous sponsor of underprivileged Vietnamese children.", "When he first visited Viet Nam in 1999, Niggli had been a generous sponsor of underprivileged Vietnamese children.", "Niggli first visited Viet Nam in 1999 when he has been a generous sponsor of underprivileged Vietnamese children.", "Niggli has been a generous sponsor of underprivileged Vietnamese children since his first visit to Viet Nam in 1999."], "a": 3, "e": "Dịch: Niggli là nhà tài trợ hào phóng cho trẻ em Việt Nam kém may mắn kể từ lần đầu tiên đến Việt Nam năm 1999."}, {"u": "U4", "q": "[VietJack U4] I spent a long time getting over the disappointment of losing the match.", "o": ["It took me long to stop disappointing you.", "It took me long to forget the disappointment of losing the match.", "Losing the match disappointed me too much.", "Getting over the disappointment took me a long time than the match."], "a": 1, "e": "Cấu trúc: It takes sb + time + to do sth: Mất bao lâu của ai để làm gì Dịch nghĩa: Tôi đã dành một thời gian dài vượt qua sự thất vọng về việc thua trận đấu."}, {"u": "U4", "q": "[VietJack U4] “If I were you, I would go to the doctor.” David said to Claudia.", "o": ["David advised Claudia not to go to the doctor.", "David told Claudia that he would go to see the doctor.", "David told Claudia to become a doctor.", "David advised Claudia to go to the doctor."], "a": 3, "e": "advise sb to do sth: khuyên ai đó làm gì Dịch nghĩa: \"Nếu tôi là bạn, tôi sẽ đến bác sĩ.\" David nói với Claudia."}, {"u": "U4", "q": "[VietJack U4] The old man is working in this factory. I borrowed his bicycle yesterday.", "o": ["The old man whom I borrowed his bicycle yesterday is working in this factory.", "The old man whom is working in this factory I borrowed his bicycle yesterday.", "The old man whose bicycle I borrowed yesterday is working in this factory.", "The old man is working in this factory which I borrowed his bicycle yesterday"], "a": 2, "e": "Dịch nghĩa: Người đàn ông già làm việc trong nhà máy này. Tôi đã mượn chiếc xe đạp của ông ấy hôm qua."}, {"u": "U4", "q": "[VietJack U4] The girl forgot to set the alarm clock. Therefore, she is in a hurry now.", "o": ["The girl is not in a hurry now although she forgot to set the alarm clock.", "The girl is not in a hurry now in spite of forgetting to set the alarm clock", "The girl is in a hurry now because she forgot to set the alarm clock.", "The girl forgot to set the alarm clock because she is in a hurry now."], "a": 2, "e": "Dịch nghĩa: Cô gái quên đặt đồng hồ báo thức. Vì vậy, cô ấy đang vội vàng bây giờ."}, {"u": "U4", "q": "[VietJack U4] Henry tasted the pleasures of modern city life. Then he found life in his village hard and unattractive.", "o": ["Although Henry tasted the pleasures of modern city life, he found life in his village hard and unattractive.", "After Henry found life in his village hard and unattractive, he tasted the pleasures of modern city life.", "If Henry had tasted the pleasures of modern city life, he would have found life in his village hard and unattractive.", "Having tasted the pleasures of modern city life, Henry found life in his village hard and unattractive."], "a": 3, "e": "Henry đã nếm trải những thú vui của cuộc sống thành thị hiện đại. Sau đó anh ấy cảm thấy cuộc sống ở làng quê anh ấy thật khó khăn và nhàm chán. Kiến thức: Rút gọn hai mệnh đề cùng chủ ngữ, mang nghĩa chủ động, hành động xảy ra trước đưa về dạng “ Having + Ved/ V3”"}, {"u": "U5", "q": "[VietJack U5] A. recovered B. cured C. improved D. remedied", "o": ["recovered", "improved", "cured", "remedied"], "a": 2, "e": "recover (v): khôi phục cure (v): chữa lành improve (v): cải tiến remedy (v): sửa chửa"}, {"u": "U5", "q": "[VietJack U5] A. out B. off C. from D. away", "o": ["out", "off", "from", "away"], "a": 1, "e": "time off: thời gian nghỉ ngơi"}, {"u": "U5", "q": "[VietJack U5] A. opportunity B. benefit C. profit D. advantage", "o": ["opportunity", "advantage", "profit", "benefit"], "a": 1, "e": "take advantage of something/somebody: tận dụng lợi thế của ai/ cái gì"}, {"u": "U5", "q": "[VietJack U5] A. cater B. board C. lodge D. accommodate", "o": ["cater", "board", "lodge", "accommodate"], "a": 3, "e": "cater (v): cung cấp thức ăn đồ uống cho sự kiện board (v): ăn, ở nhà người khác improve (v): cải tiến lodge somebody = accommodate somebody: cung cấp chỗ ở cho ai"}, {"u": "U5", "q": "[VietJack U5] A. for B. on C. in D. to", "o": ["for", "to", "in", "on"], "a": 3, "e": "tobe on offer: được chào bán"}, {"u": "U5", "q": "[VietJack U5] . I said that she should see a doctor.", "o": ["I advised her seeing a doctor.", "I advised her to see a doctor.", "I advised her should see a doctor.", "I advised to see a doctor"], "a": 1, "e": "Dịch: Tôi khuyên cô ấy đi khám bác sĩ."}, {"u": "U5", "q": "[VietJack U5] Ireland doesn't allow people to smoke in bars.", "o": ["Ireland doesn't enjoy smoking in bars.", "Ireland hates smoking in bars.", "Smoking in bars is banned in Ireland.", "You should not smoke in bars in Ireland."], "a": 2, "e": "Dịch: Hút thuốc trong quán bar bị cấm ở Ireland."}, {"u": "U5", "q": "[VietJack U5] Working on the computer is not what she feels like.", "o": ["She doesn't feel like work on the computer.", "She doesn't feel like working on the computer.", "She doesn't feel like to work on the computer.", "She doesn't feel like to working on the computer"], "a": 2, "e": "Dịch: Cô ấy không cảm thấy muốn làm việc trên máy tính."}, {"u": "U5", "q": "[VietJack U5] California doesn't permit people to fish without a fishing license.", "o": ["California can't stand fishing without a fishing license.", "California doesn't encourage fishing without a fishing license.", "California doesn't allow fishing without a fishing license.", "California doesn't mind fishing without a fishing license."], "a": 2, "e": "Dịch: California không cho phép câu cá mà không có giấy phép câu cá."}, {"u": "U5", "q": "[VietJack U5] “Why don't we go for a walk?\" Mary said", "o": ["Mary advised to go for a walk.", "Mary suggested going for a walk.", "Mary asked going for a walk.", "Mary would like going for a walk."], "a": 1, "e": "Dịch: Mary đề nghị đi dạo."}, {"u": "U5", "q": "[VietJack U5] Everyone was all so afraid. Nobody dared to speak anything.", "o": ["Everyone was such afraid that nobody speak anything.", "Everyone was afraid enough to not to speak anything.", "Everyone was too afraid to dare to speak anything", "Nobody was not afraid enough to dare to speak anything."], "a": 2, "e": "Dịch: Ai cũng sợ quá không dám nói gì."}, {"u": "U5", "q": "[VietJack U5] We cannot create a rule-based ASEAN. We don't have means of drafting, interpreting and enforcing rules.", "o": ["Having means of drafting, interpreting and enforcing rules, it is impossible to create a rule-based ASEAN.", "It is impossible to create a rule-based ASEAN community with means of drafting, interpreting and enforcing rules.", "To have means of drafting, interpreting and enforcing rules, we are able to create a rule-based ASEAN.", "Not having means of drafting, interpreting and enforcing rules, we are unable to create a rule-based ASEAN."], "a": 3, "e": "Dịch: Không có phương tiện soạn thảo, giải thích và thực thi các quy tắc, chúng tôi không thể tạo ra một ASEAN dựa trên quy tắc."}, {"u": "U5", "q": "[VietJack U5] Indonesia was influenced by Chinese, European, Indian, and Malay cultures. It is a widely diverse nation with over 300 ethnic groups.", "o": ["To influence by Chinese, European, Indian, and Malay cultures, Indonesia is a widely diverse nation with over 300 ethnic groups.", "To be influenced by Chinese, European, Indian, and Malay cultures, Indonesia is a widely diverse nation with over 300 ethnic groups.", "Being influenced by Chinese, European, Indian, and Malay cultures, Indonesia is a widely diverse nation with over 300 ethnic groups.", "Influencing by Chinese, European, Indian, and Malay cultures, Indonesia is a widely diverse nation with over 300 ethnic groups."], "a": 2, "e": "Dịch: Chịu ảnh hưởng của các nền văn hóa Trung Quốc, Châu Âu, Ấn Độ và Malay, Indonesia là một quốc gia đa dạng rộng rãi với hơn 300 dân tộc."}, {"u": "U5", "q": "[VietJack U5] You come to Ha Noi. You are offered a large number of must-see tourist sites.", "o": ["Come to Ha Noi, you are offered a large number of must-see tourist sites.", "To come to Ha Noi, you are offered a large number of must-see tourist sites", "Having come to Ha Noi, you are offered a large number of must-see tourist sites.", "Coming to Ha Noi, you are offered a large number of must-see tourist sites."], "a": 3, "e": "Dịch: Đến với Hà Nội, bạn được cung cấp một số lượng lớn các địa điểm du lịch phải xem."}, {"u": "U5", "q": "[VietJack U5] There isn't a culture of respecting and following the rule. The ASEAN community's present goal cannot be achieved.", "o": ["Even though there isn't a culture of respecting and following the rule, the ASEAN community's present goal cannot be achieved.", "The ASEAN community's present goal cannot be achieved unless there is a culture of respecting and following the rule.", "Owing to the a culture of respecting and following the rule, the ASEAN community's present goal cannot be achieved.", "Not being a culture of respecting and following the rule, the ASEAN community's present goal cannot be achieved."], "a": 1, "e": "Dịch: Mục tiêu hiện tại của cộng đồng ASEAN không thể đạt được trừ khi có văn hóa tôn trọng và tuân theo quy tắc."}, {"u": "U4", "q": "Viet Nam became the seventh member of ASEAN _______ 28 July 1995.", "o": ["since", "in", "at", "on"], "a": 3, "e": "Ngày cụ thể dùng giới từ \"on\"."}, {"u": "U4", "q": "The ASEAN Youth Volunteer Programme (AYVP) gives young people a chance to _______ to community development.", "o": ["depend", "contribute", "object", "apologize"], "a": 1, "e": "contribute to + V-ing/N: đóng góp vào."}, {"u": "U4", "q": "_______ cultural exchanges helps ASEAN students understand one another better.", "o": ["Promoted", "Promote", "Promoting", "Promotes"], "a": 2, "e": "Gerund (V-ing) làm chủ ngữ của câu."}, {"u": "U4", "q": "She is very keen on _______ in the SSEAYP programme next year.", "o": ["to take part", "take part", "took part", "taking part"], "a": 3, "e": "be keen on + V-ing: say mê, hào hứng làm gì."}, {"u": "U4", "q": "My sister succeeded in _______ a full scholarship to study in Singapore.", "o": ["win", "winning", "won", "to win"], "a": 1, "e": "succeed in + V-ing: thành công trong việc gì."}, {"u": "U4", "q": "Do you mind _______ me prepare the presentation about ASEAN?", "o": ["help", "to help", "helping", "helped"], "a": 2, "e": "mind + V-ing: phiền làm gì."}, {"u": "U4", "q": "To be _______ for the youth leadership programme, applicants must be fluent in English.", "o": ["qualifying", "qualify", "qualification", "qualified"], "a": 3, "e": "be qualified for: đủ tiêu chuẩn/năng lực cho."}, {"u": "U4", "q": "The main _______ of the conference is to strengthen regional solidarity and peace.", "o": ["issue", "goal", "compliment", "ancestor"], "a": 1, "e": "goal (n): mục tiêu."}, {"u": "U4", "q": "Students are looking forward to _______ delegates from other ASEAN countries.", "o": ["met", "meet", "meeting", "to meet"], "a": 2, "e": "look forward to + V-ing: mong đợi làm gì."}, {"u": "U4", "q": "We should avoid _______ stereotypes about people from different cultures.", "o": ["made", "to make", "make", "making"], "a": 3, "e": "avoid + V-ing: tránh làm gì."}, {"u": "U4", "q": "He denied _______ any confidential information from the committee.", "o": ["to leak", "leaking", "leak", "leaked"], "a": 1, "e": "deny + V-ing: phủ nhận đã làm gì."}, {"u": "U4", "q": "The festival aims to honour our _______ and preserve traditional values.", "o": ["representatives", "volunteers", "ancestors", "participants"], "a": 2, "e": "ancestors (n): tổ tiên."}, {"u": "U4", "q": "In Viet Nam, _______ bamboo dancing is a popular traditional activity at cultural festivals.", "o": ["performs", "perform", "performed", "performing"], "a": 3, "e": "Gerund làm chủ ngữ."}, {"u": "U4", "q": "It is no use _______ about the past; let us focus on future cooperation.", "o": ["to complain", "complaining", "complain", "complained"], "a": 1, "e": "It is no use + V-ing: vô ích khi làm gì."}, {"u": "U4", "q": "This exhibition is definitely worth _______ if you love Southeast Asian art.", "o": ["visit", "to visit", "visiting", "visited"], "a": 2, "e": "be worth + V-ing: đáng để làm gì."}, {"u": "U4", "q": "The ASEAN Charter provides a legal and institutional _______ for the bloc.", "o": ["stilt", "issue", "parade", "framework"], "a": 3, "e": "legal framework: khung pháp lý."}, {"u": "U4", "q": "She suggested _______ a workshop on gender equality across ASEAN.", "o": ["to organize", "organizing", "organize", "organized"], "a": 1, "e": "suggest + V-ing: đề xuất làm gì."}, {"u": "U4", "q": "Participants will discuss _______ issues such as climate change and youth employment.", "o": ["dead", "ancient", "current", "tiny"], "a": 2, "e": "current issues: các vấn đề thời sự hiện nay."}, {"u": "U4", "q": "Thank you for _______ us to the ASEAN Cultural Day at your school.", "o": ["to invite", "invite", "invited", "inviting"], "a": 3, "e": "Sau giới từ \"for\" dùng V-ing."}, {"u": "U4", "q": "His dream is _______ a diplomat representing Viet Nam at ASEAN summits.", "o": ["become", "becoming", "became", "becomes"], "a": 1, "e": "Gerund làm bổ ngữ sau động từ \"to be\"."}, {"u": "U4", "q": "The programme helps young leaders develop strong _______ skills.", "o": ["lead", "leader", "leadership", "leading"], "a": 2, "e": "leadership skills: kỹ năng lãnh đạo."}, {"u": "U4", "q": "They insisted on _______ the meeting on time despite the heavy rain.", "o": ["started", "to start", "start", "starting"], "a": 3, "e": "insist on + V-ing: khăng khăng làm gì."}, {"u": "U4", "q": "Many ASEAN countries celebrate the Lunar New Year with colourful _______.", "o": ["emissions", "parades", "pollutants", "crops"], "a": 1, "e": "parades (n): các cuộc diễu hành."}, {"u": "U4", "q": "I cannot help _______ proud whenever I hear about Viet Nam’s achievements in ASEAN.", "o": ["feel", "to feel", "feeling", "felt"], "a": 2, "e": "cannot help + V-ing: không thể không làm gì."}, {"u": "U4", "q": "She is responsible for _______ the cultural exchange event next month.", "o": ["to coordinate", "coordinate", "coordinated", "coordinating"], "a": 3, "e": "be responsible for + V-ing: chịu trách nhiệm làm gì."}, {"u": "U5", "q": "_______ from fossil fuels, carbon dioxide is the primary heat-trapping gas.", "o": ["Releasing", "Released", "Release", "To release"], "a": 1, "e": "Mệnh đề phân từ quá khứ (bị động): CO₂ bị thải ra từ nhiên liệu hóa thạch => Released."}, {"u": "U5", "q": "_______ the danger of global warming, many countries are investing in renewable energy.", "o": ["Realize", "Realized", "Realizing", "To realized"], "a": 2, "e": "Mệnh đề phân từ hiện tại (chủ động): Many countries realize... => Realizing."}, {"u": "U5", "q": "_______ by human activities, deforestation accelerates the rise in global temperatures.", "o": ["Having causing", "Causing", "Cause", "Caused"], "a": 3, "e": "Bị động: Deforestation is caused by human activities => Caused."}, {"u": "U5", "q": "_______ too much coal and oil, factories release tonnes of greenhouse gases into the atmosphere.", "o": ["Burned", "Burning", "Burn", "To burning"], "a": 1, "e": "Chủ động: Factories burn too much coal => Burning."}, {"u": "U5", "q": "Methane is a powerful _______ gas that traps much more heat than carbon dioxide.", "o": ["polar", "renewable", "greenhouse", "organic"], "a": 2, "e": "greenhouse gas: khí nhà kính."}, {"u": "U5", "q": "_______ for farming and timber, large areas of tropical rainforest are disappearing rapidly.", "o": ["To clear", "Clearing", "Clear", "Cleared"], "a": 3, "e": "Bị động: Rainforests are cleared => Cleared."}, {"u": "U5", "q": "Black carbon, also known as _______, absorbs sunlight and speeds up the melting of polar ice.", "o": ["soot", "oxygen", "nitrogen", "steam"], "a": 0, "e": "soot (n): bồ hóng / muội than (black carbon)."}, {"u": "U5", "q": "_______ in large amounts, methane from livestock farming contributes heavily to global warming.", "o": ["Produced", "Producing", "Produce", "To produce"], "a": 0, "e": "Bị động: Methane is produced => Produced."}, {"u": "U5", "q": "Switching to _______ energy sources like wind and solar power helps cut down emissions.", "o": ["renewable", "fossil", "exhaustible", "polluting"], "a": 0, "e": "renewable energy: năng lượng tái tạo."}, {"u": "U5", "q": "_______ to use public transport, citizens can significantly reduce their carbon footprint.", "o": ["Choosing", "Chosen", "Choose", "Chose"], "a": 0, "e": "Chủ động: Citizens choose => Choosing."}, {"u": "U5", "q": "Rising sea levels pose a serious threat to _______ cities and low-lying islands.", "o": ["coastal", "mountainous", "underground", "desert"], "a": 0, "e": "coastal cities: các thành phố ven biển."}, {"u": "U5", "q": "_______ by extreme heatwaves, many farmers lost half of their annual crops.", "o": ["Hit", "Hitting", "To hit", "Hits"], "a": 0, "e": "Bị động: Farmers were hit by heatwaves => Hit (V3)."}, {"u": "U5", "q": "We must reduce our dependence on _______ fuels such as coal, oil, and natural gas.", "o": ["fossil", "solar", "hydro", "nuclear"], "a": 0, "e": "fossil fuels: nhiên liệu hóa thạch."}, {"u": "U5", "q": "_______ along the beach, volunteers collected over 200 kilograms of plastic waste.", "o": ["Walking", "Walked", "Walk", "To walked"], "a": 0, "e": "Chủ động (2 hành động song song): While volunteers were walking => Walking."}, {"u": "U5", "q": "_______ into the atmosphere, heat-trapping pollutants prevent heat from escaping into space.", "o": ["Emitted", "Emitting", "Emit", "Emits"], "a": 0, "e": "Bị động: Pollutants are emitted => Emitted."}, {"u": "U5", "q": "The COP26 summit called on nations to limit global temperature rise to 1.5°C to avoid _______ impacts.", "o": ["catastrophic", "beneficial", "harmless", "trivial"], "a": 0, "e": "catastrophic impacts: tác động thảm khốc."}, {"u": "U5", "q": "_______ with solar panels, the new school building saves 40% of its electricity bill.", "o": ["Equipped", "Equipping", "Equip", "To equip"], "a": 0, "e": "Bị động: The building is equipped with => Equipped."}, {"u": "U5", "q": "Air _______ from traffic and open waste burning causes severe respiratory diseases.", "o": ["pollution", "pollute", "polluted", "pollutant"], "a": 0, "e": "air pollution: ô nhiễm không khí."}, {"u": "U5", "q": "_______ trees in urban areas helps absorb CO₂ and cool down the city.", "o": ["Planting", "Planted", "Plant", "Plants"], "a": 0, "e": "Gerund làm chủ ngữ (Planting trees)."}, {"u": "U5", "q": "_______ for decades, the ice caps in the Arctic are now shrinking faster than ever.", "o": ["Monitored", "Monitoring", "Monitor", "Monitors"], "a": 0, "e": "Bị động: The ice caps have been monitored => Monitored."}, {"u": "U5", "q": "Cutting down trees reduces the Earth’s ability to _______ carbon dioxide from the air.", "o": ["absorb", "emit", "release", "trap"], "a": 0, "e": "absorb CO₂: hấp thụ khí CO₂."}, {"u": "U5", "q": "_______ to protect the environment, the youth club organized a \"Zero Waste\" campaign.", "o": ["Wanting", "Wanted", "Want", "To wanted"], "a": 0, "e": "Chủ động (nguyên nhân): Because the club wanted => Wanting."}, {"u": "U5", "q": "Global warming leads to more frequent _______ weather events like droughts, floods, and storms.", "o": ["extreme", "mild", "pleasant", "gentle"], "a": 0, "e": "extreme weather events: các hiện tượng thời tiết cực đoan."}, {"u": "U5", "q": "_______ by scientists worldwide, the report warns of urgent climate action.", "o": ["Written", "Writing", "Write", "Wrote"], "a": 0, "e": "Bị động: The report was written by scientists => Written."}, {"u": "U5", "q": "Using energy-efficient appliances is a practical way to lower household carbon _______.", "o": ["emissions", "forests", "oceans", "temperatures"], "a": 0, "e": "carbon emissions: lượng khí thải carbon."}];
+
+const ANH_FORM = [{"q": "(Take) {0} part in the ASEAN Youth Forum helped her gain confidence.", "a": ["taking"]}, {"q": "She enjoys (learn) {0} about the history of Southeast Asian nations.", "a": ["learning"]}, {"q": "We look forward to (receive) {0} your proposal soon.", "a": ["receiving"]}, {"q": "My friend suggested (organise) {0} a cultural exchange day at school.", "a": ["organising", "organizing"]}, {"q": "(Burn) {0} for energy, coal releases massive amounts of CO₂.", "a": ["burnt", "burned"]}, {"q": "(Cut) {0} down for farmland, many forests disappear every year.", "a": ["cut"]}, {"q": "(Realise) {0} the harm of soot, farmers stopped burning crop waste.", "a": ["realising", "realizing"]}, {"q": "(Produce) {0} in large quantities, methane traps heat effectively.", "a": ["produced"]}, {"q": "Do you mind (turn) {0} off the air conditioner before leaving?", "a": ["turning"]}, {"q": "(Walk) {0} through the park, we saw many volunteers planting trees.", "a": ["walking"]}, {"q": "Viet Nam has made major (contribute) {0} to ASEAN's development.", "a": ["contributions"]}, {"q": "Only (qualify) {0} applicants will be invited to the interview.", "a": ["qualified"]}, {"q": "(Deforest) {0} is one of the primary causes of global warming.", "a": ["deforestation"]}, {"q": "Solar and wind power are examples of (renew) {0} energy.", "a": ["renewable"]}, {"q": "Cutting greenhouse gas (emit) {0} is urgent for every nation.", "a": ["emissions"]}, {"q": "She was chosen as the youth (represent) {0} of our province.", "a": ["representative"]}, {"q": "We need to raise public (aware) {0} of climate change.", "a": ["awareness"]}, {"q": "(Expose) {0} to high temperatures, polar ice melts faster.", "a": ["exposed"]}, {"q": "He succeeded in (persuade) {0} his neighbours to stop burning trash.", "a": ["persuading"]}, {"q": "(Use) {0} fossil fuels recklessly, humans harm the ecosystem.", "a": ["using"]}, {"q": "(Volunteer) {0} for ASEAN community projects is a rewarding experience.", "a": ["volunteering"]}, {"q": "She is interested in (learn) {0} about Southeast Asian traditions.", "a": ["learning"]}, {"q": "They suggested (hold) {0} an ASEAN cultural festival at our school.", "a": ["holding"]}, {"q": "He apologized for (be) {0} late for the youth forum.", "a": ["being"]}, {"q": "We look forward to (welcome) {0} the delegates from Thailand and Laos.", "a": ["welcoming"]}, {"q": "Would you mind (explain) {0} the goals of the ASEAN Charter again?", "a": ["explaining"]}, {"q": "My brother succeeded in (pass) {0} the interview for the scholarship.", "a": ["passing"]}, {"q": "It is no use (argue) {0} about small differences; teamwork matters more.", "a": ["arguing"]}, {"q": "(Burn) {0} fossil fuels releases massive amounts of carbon dioxide.", "a": ["burning"]}, {"q": "(Cause) {0} by human activities, global warming threatens millions of species.", "a": ["caused"]}, {"q": "(Trap) {0} in the atmosphere, greenhouse gases make the Earth warmer.", "a": ["trapped"]}, {"q": "(Realize) {0} the impacts of climate change, young people joined the green campaign.", "a": ["realizing"]}, {"q": "(Cut) {0} down for farmland, tropical forests can no longer absorb enough CO₂.", "a": ["cut"]}, {"q": "(Use) {0} renewable energy, countries can significantly cut carbon emissions.", "a": ["using"]}, {"q": "(Affect) {0} by severe droughts, farmers struggled to grow enough food.", "a": ["affected"]}, {"q": "(Walk) {0} to school every day, Minh helps reduce air pollution.", "a": ["walking"]}, {"q": "The (emit) {0} of methane from landfills must be strictly controlled.", "a": ["emission", "emissions"]}, {"q": "(Deforest) {0} is one of the main drivers of global warming.", "a": ["deforestation"]}, {"q": "All applicants must show strong (lead) {0} and communication skills.", "a": ["leadership"]}, {"q": "Viet Nam has made significant (contribute) {0} to ASEAN peace and stability.", "a": ["contributions", "contribution"]}];
+const ANH_RW = [{"q": "1. It is rewarding to volunteer for community projects. (Dùng Gerund làm chủ ngữ)", "a": "<strong>Volunteering for community projects is rewarding.</strong>"}, {"q": "2. Could you check the leaflet before we print it? (Dùng Do you mind...)", "a": "<strong>Do you mind checking the leaflet before we print it?</strong>"}, {"q": "3. Let's organise an ASEAN cultural exchange event. (Dùng She suggested...)", "a": "<strong>She suggested organising an ASEAN cultural exchange event.</strong>"}, {"q": "4. Because fossil fuels are burnt for energy, they emit CO₂. (Rút gọn dùng Past Participle)", "a": "<strong>Burnt for energy, fossil fuels emit CO₂.</strong>"}, {"q": "5. When farmers burn crop waste, they release black carbon into the air. (Dùng Present Participle)", "a": "<strong>Burning crop waste, farmers release black carbon into the air.</strong>"}, {"q": "6. Because the forests are cut down for farming, they can no longer absorb CO₂. (Dùng Past Participle)", "a": "<strong>Cut down for farming, the forests can no longer absorb CO₂.</strong>"}, {"q": "7. Since she knew the risks of global warming, she switched to cycling. (Dùng Present Participle)", "a": "<strong>Knowing the risks of global warming, she switched to cycling.</strong>"}, {"q": "8. If solar panels are installed on rooftops, they can save a lot of electricity. (Dùng Past Participle)", "a": "<strong>Installed on rooftops, solar panels can save a lot of electricity.</strong>"}, {"q": "9. He walked out of the room and switched off all the lights. (Dùng Present Participle)", "a": "<strong>Walking out of the room, he switched off all the lights.</strong>"}, {"q": "10. Because CO₂ is released in large amounts, it traps heat in the atmosphere. (Dùng Past Participle)", "a": "<strong>Released in large amounts, CO₂ traps heat in the atmosphere.</strong>"}, {"q": "11. I am excited to meet students from other ASEAN countries. (Dùng look forward to)", "a": "<strong>I look forward to meeting students from other ASEAN countries.</strong>"}, {"q": "12. She is interested in learning traditional ASEAN dances. (Dùng keen on)", "a": "<strong>She is keen on learning traditional ASEAN dances.</strong>"}, {"q": "13. When the ice caps are heated by rising temperatures, they melt rapidly. (Dùng Past Participle)", "a": "<strong>Heated by rising temperatures, the ice caps melt rapidly.</strong>"}, {"q": "14. As we saw the warning sign, we slowed down immediately. (Dùng Present Participle)", "a": "<strong>Seeing the warning sign, we slowed down immediately.</strong>"}, {"q": "15. It is impossible to solve climate change without global cooperation. (Dùng Solving...)", "a": "<strong>Solving climate change without global cooperation is impossible.</strong>"}, {"q": "16. It is important to preserve ASEAN cultural heritage. (Dùng Gerund làm chủ ngữ)", "a": "<strong>Preserving ASEAN cultural heritage is important.</strong>"}, {"q": "17. She likes to take part in youth exchange programmes. (Dùng keen on + V-ing)", "a": "<strong>She is keen on taking part in youth exchange programmes.</strong>"}, {"q": "18. \"Why don’t we organize a clean-up day?\" said Nam. (Dùng suggested + V-ing)", "a": "<strong>Nam suggested organizing a clean-up day.</strong>"}, {"q": "19. He managed to win the ASEAN Youth Scholarship. (Dùng succeeded in + V-ing)", "a": "<strong>He succeeded in winning the ASEAN Youth Scholarship.</strong>"}, {"q": "20. You should not waste electricity when leaving the room. (Dùng avoid + V-ing)", "a": "<strong>You should avoid wasting electricity when leaving the room.</strong>"}, {"q": "21. Because coal is burned in power plants, it releases huge amounts of CO₂. (Dùng Past Participle Clause)", "a": "<strong>Burned in power plants, coal releases huge amounts of CO₂.</strong>"}, {"q": "22. Since they saw the rising sea levels, coastal residents built higher sea walls. (Dùng Present Participle Clause)", "a": "<strong>Seeing the rising sea levels, coastal residents built higher sea walls.</strong>"}, {"q": "23. Because the polar ice caps are melted by global warming, sea levels rise rapidly. (Dùng Past Participle Clause)", "a": "<strong>Melted by global warming, the polar ice caps cause sea levels to rise rapidly.</strong> (hoặc: <em>Melted by global warming, polar ice contributes to rapidly rising sea levels.</em>)"}, {"q": "24. When fossil fuels are burnt for energy, they produce heat-trapping gases. (Dùng Past Participle Clause)", "a": "<strong>Burnt for energy, fossil fuels produce heat-trapping gases.</strong>"}, {"q": "25. As she wanted to cut her carbon footprint, Lan started cycling to school. (Dùng Present Participle Clause)", "a": "<strong>Wanting to cut her carbon footprint, Lan started cycling to school.</strong>"}, {"q": "26. Because the forest was destroyed by wildfires, thousands of animals lost their homes. (Dùng Past Participle Clause)", "a": "<strong>Destroyed by wildfires, the forest could no longer shelter thousands of animals.</strong> (hoặc rút gọn cùng chủ ngữ: <em>Destroyed by wildfires, the forest lost its biodiversity.</em>)"}, {"q": "27. While volunteers were planting trees, they talked about climate solutions. (Dùng Present Participle Clause)", "a": "<strong>Planting trees, volunteers talked about climate solutions.</strong>"}, {"q": "28. Because methane is released from farming and landfills, it warms the planet quickly. (Dùng Past Participle Clause)", "a": "<strong>Released from farming and landfills, methane warms the planet quickly.</strong>"}, {"q": "29. If solar panels are installed on rooftops, they can supply clean electricity. (Dùng Past Participle Clause)", "a": "<strong>Installed on rooftops, solar panels can supply clean electricity.</strong>"}, {"q": "30. Because they use public transport, commuters help reduce traffic emissions. (Dùng Present Participle Clause)", "a": "<strong>Using public transport, commuters help reduce traffic emissions.</strong>"}];
+let curAnh=[], anhAns={};
+function renderAnhMcq(f){
+  anhAns={}; document.getElementById('anhScore').textContent='';
+  curAnh = f==='all' ? ANH_MCQ.slice() : ANH_MCQ.filter(x=>x.u===f);
+  const L=['A','B','C','D'];
+  document.getElementById('anhMcqList').innerHTML=curAnh.map((it,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">Q${i+1}: ${it.q}</div><span class="badge">${it.u}</span></div><div class="opts">${it.o.map((op,oi)=>`<button class="opt-btn" id="am-${i}-${oi}" onclick="pickAnh(${i},${oi})"><strong>${L[oi]}.</strong> ${op}</button>`).join('')}</div><div class="explain" id="ae-${i}"></div></div>`).join('');
+}
+function pickAnh(q,o){anhAns[q]=o;for(let i=0;i<4;i++){const el=document.getElementById(`am-${q}-${i}`);el.classList.remove('selected','correct','wrong');if(i===o)el.classList.add('selected');}}
+function gradeAnhMcq(){
+  let ok=0;const L=['A','B','C','D'];
+  curAnh.forEach((it,i)=>{const p=anhAns[i];for(let j=0;j<4;j++){const el=document.getElementById(`am-${i}-${j}`);el.classList.remove('selected','correct','wrong');if(j===it.a)el.classList.add('correct');else if(j===p)el.classList.add('wrong');}if(p===it.a)ok++;const e=document.getElementById(`ae-${i}`);e.innerHTML=`<strong>${L[it.a]}:</strong> ${it.e}`;e.classList.add('show');});
+  document.getElementById('anhScore').textContent=`Đúng ${ok}/${curAnh.length} (${(ok*10/curAnh.length).toFixed(1)}/10đ)`;
+}
+document.getElementById('anhFormList').innerHTML=ANH_FORM.map((f,i)=>`<div class="q-box"><strong>Q${i+1}:</strong> ${f.q.replace('{0}',`<input type="text" class="blank-input" id="af-${i}" placeholder="Nhập từ...">`)}<div class="explain" id="afe-${i}"></div></div>`).join('');
+function gradeAnhForm(){
+  let ok=0;
+  ANH_FORM.forEach((f,i)=>{const inp=document.getElementById(`af-${i}`),v=inp.value.trim().toLowerCase();const m=f.a.includes(v);inp.classList.remove('ok','no');inp.classList.add(m?'ok':'no');if(m)ok++;const e=document.getElementById(`afe-${i}`);e.innerHTML=`Đáp án: <strong>${f.a[0]}</strong>`;e.classList.add('show');});
+  document.getElementById('anhFormScore').textContent=`Đúng ${ok}/${ANH_FORM.length} câu`;
+}
+function revealAnhForm(){ANH_FORM.forEach((f,i)=>{const inp=document.getElementById(`af-${i}`);inp.value=f.a[0];inp.classList.remove('no');inp.classList.add('ok');const e=document.getElementById(`afe-${i}`);e.innerHTML=`Đáp án: <strong>${f.a[0]}</strong>`;e.classList.add('show');});}
+document.getElementById('anhRewriteList').innerHTML=ANH_RW.map((r,i)=>`<div class="q-box"><div class="q-title">${r.q}</div><textarea class="draft" placeholder="Viết lại câu..."></textarea><button class="btn" onclick="document.getElementById('arw-${i}').classList.toggle('show')">Xem Đáp Án</button><div class="ans-box" id="arw-${i}">${r.a}</div></div>`).join('');
+renderAnhMcq('all');
+
+renderTabs();
+
+
+// === BOTANICAL MULTI-TAB COLOR + MOBILE SUPER-TOOLKIT ===
+(function(){
+  const PAGE_KEY = 'antila_v3_' + (location.pathname.split('/').pop() || 'study');
+  const IS_EN = PAGE_KEY.toLowerCase().includes('tieng_anh');
+  let starred = new Set(JSON.parse(localStorage.getItem(PAGE_KEY + '_stars') || '[]'));
+  let onlyStarred = false;
+  let fontScale = parseFloat(localStorage.getItem('antila_font_scale') || '1');
+  if (fontScale >= 0.85 && fontScale <= 1.3) document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  // 1. Scroll progress bar
+  const prog = document.createElement('div');
+  prog.id = 'scrollProg';
+  document.body.prepend(prog);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+  }, { passive: true });
+
+  // 2. Wrap all tables in responsive scroll container
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('tbl-scroll')) {
+      const w = document.createElement('div');
+      w.className = 'tbl-scroll';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    }
+  });
+
+  // 3. Upgrade renderTabs & switchTab so each tab gets its own unique color theme!
+  function applyTabTheme(id) {
+    const idx = Math.max(0, (typeof TABS !== 'undefined' ? TABS.findIndex(t => t.id === id) : 0));
+    document.body.setAttribute('data-tab-theme', String(idx % 6));
+    const bar = document.getElementById('tabsBar');
+    if (bar && typeof TABS !== 'undefined') {
+      bar.innerHTML = TABS.map((t, i) =>
+        `<button class="tab-btn ${activeTab===t.id?'active':''}" data-ti="${i%6}" onclick="switchTab('${t.id}')"><span class="tab-dot"></span>${t.label}</button>`
+      ).join('');
+      const act = bar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    setTimeout(() => { decorateCards(); applyFilters(); }, 40);
+  }
+  const origSwitch = window.switchTab;
+  window.switchTab = function(id) {
+    if (origSwitch) origSwitch(id);
+    applyTabTheme(id);
+  };
+  window.renderTabs = function() { applyTabTheme(activeTab); };
+
+  // 4. Inject Study HUD (Search + Font A-/A+ + Star Filter + Focus Drill + Timer)
+  const mainEl = document.querySelector('main');
+  const hud = document.createElement('div');
+  hud.className = 'study-hud';
+  hud.innerHTML = `
+    <div class="hud-search">
+      <span>🔍</span>
+      <input id="hudSearchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa, công thức trong tab này..." autocomplete="off">
+      <span id="hudMatchCount" style="font-size:.75rem;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <button class="hud-pill" id="hudStarBtn" onclick="window._toggleStarFilter()">⭐ Đã lưu (<span id="starCount">${starred.size}</span>)</button>
+    <button class="hud-pill" onclick="window._openFocusDrill()">🎯 Luyện từng câu</button>
+    <button class="hud-pill" id="hudTimerBtn" onclick="window._openTimer()">⏱ <span id="hudTimerLbl">15:00</span></button>
+    <button class="hud-pill" onclick="window._stepFont(-0.08)">A-</button>
+    <button class="hud-pill" onclick="window._stepFont(0.08)">A+</button>
+  `;
+  if (mainEl) mainEl.prepend(hud);
+
+  // 5. Inject Fixed Bottom Mobile Action Dock
+  const dock = document.createElement('nav');
+  dock.className = 'mobile-dock';
+  dock.innerHTML = `
+    <button class="dock-btn" onclick="document.getElementById('hudSearchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🔍</span>Tìm</button>
+    <button class="dock-btn" id="dockStar" onclick="window._toggleStarFilter()"><span class="ic">⭐</span>Đã lưu</button>
+    <button class="dock-btn" onclick="window._openFocusDrill()"><span class="ic">🎯</span>Từng câu</button>
+    <button class="dock-btn" onclick="window._openTimer()"><span class="ic">⏱️</span>Đồng hồ</button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⬆️</span>Lên đầu</button>
+  `;
+  document.body.appendChild(dock);
+
+  // 6. Inject Timer Modal + Focus Drill Modal
+  const modalWrap = document.createElement('div');
+  modalWrap.innerHTML = `
+    <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:1.05rem;font-weight:800">⏱️ Đồng Hồ Ôn Thi & Đếm Ngược</h2>
+          <button class="btn" onclick="document.getElementById('timerModal').classList.remove('show')">✕</button>
+        </div>
+        <div class="timer-display" id="timerBig">15:00</div>
+        <div class="filter-bar" style="justify-content:center">
+          <button class="btn" onclick="window._setTimer(900)">15 phút (KT 15p)</button>
+          <button class="btn" onclick="window._setTimer(1500)">25 phút (Pomodoro)</button>
+          <button class="btn" onclick="window._setTimer(2700)">45 phút (Cuối kì)</button>
+          <button class="btn" onclick="window._setTimer(0)">Bấm giờ tăng</button>
+        </div>
+        <div class="filter-bar" style="justify-content:center;margin-top:10px">
+          <button class="btn btn-main" id="timerToggleBtn" onclick="window._toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="window._resetTimer()">↻ Đặt lại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="focusModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card" id="focusCardBody"></div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  // 7. Decorate every .q-box and .fc with Bookmark ⭐ and Speak 🔊 buttons
+  function getItemId(el, idx) {
+    const t = (el.querySelector('.q-title, .fc-q') || el).textContent.trim().slice(0, 55);
+    return activeTab + '::' + t;
+  }
+  function decorateCards() {
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+      if (el.dataset.decorated === '1') return;
+      el.dataset.decorated = '1';
+      const id = getItemId(el, idx);
+      el.dataset.starId = id;
+      if (starred.has(id)) el.classList.add('is-starred');
+      const head = el.querySelector('.q-head, .fc-q');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'q-tools';
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'q-mini-btn star' + (starred.has(id) ? ' on' : '');
+      starBtn.title = 'Đánh dấu câu cần học lại';
+      starBtn.textContent = starred.has(id) ? '★' : '☆';
+      starBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (starred.has(id)) { starred.delete(id); el.classList.remove('is-starred'); starBtn.classList.remove('on'); starBtn.textContent = '☆'; }
+        else { starred.add(id); el.classList.add('is-starred'); starBtn.classList.add('on'); starBtn.textContent = '★'; }
+        localStorage.setItem(PAGE_KEY + '_stars', JSON.stringify([...starred]));
+        document.getElementById('starCount').textContent = starred.size;
+        if (onlyStarred) applyFilters();
+      };
+      const spkBtn = document.createElement('button');
+      spkBtn.type = 'button';
+      spkBtn.className = 'q-mini-btn';
+      spkBtn.title = 'Đọc câu hỏi bằng giọng nói';
+      spkBtn.textContent = '🔊';
+      spkBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const txt = (el.querySelector('.q-title, .fc-q') || el).textContent.replace(/[★☆🔊]/g, '').trim();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = IS_EN ? 'en-US' : 'vi-VN';
+        u.rate = IS_EN ? 0.95 : 1.05;
+        window.speechSynthesis.speak(u);
+      };
+      tools.appendChild(spkBtn);
+      tools.appendChild(starBtn);
+      head.appendChild(tools);
+    });
+  }
+
+  // Observe dynamic re-renders inside panels (e.g. MCQ filter buttons)
+  const obs = new MutationObserver(() => { decorateCards(); });
+  if (mainEl) obs.observe(mainEl, { childList: true, subtree: true });
+
+  // 8. Real-time Search & Star Filter
+  function applyFilters() {
+    const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    if (!nodes.length) {
+      document.getElementById('hudMatchCount').textContent = '';
+      return;
+    }
+    let vis = 0;
+    nodes.forEach(n => {
+      const okQ = !q || n.textContent.toLowerCase().includes(q);
+      const okS = !onlyStarred || n.classList.contains('is-starred');
+      if (okQ && okS) { n.classList.remove('hidden-by-filter'); vis++; }
+      else { n.classList.add('hidden-by-filter'); }
+    });
+    document.getElementById('hudMatchCount').textContent = (q || onlyStarred) ? `${vis}/${nodes.length}` : `${nodes.length} mục`;
+  }
+  document.getElementById('hudSearchInput')?.addEventListener('input', applyFilters);
+
+  window._toggleStarFilter = function() {
+    onlyStarred = !onlyStarred;
+    document.getElementById('hudStarBtn').classList.toggle('on', onlyStarred);
+    document.getElementById('dockStar').classList.toggle('on', onlyStarred);
+    applyFilters();
+  };
+
+  window._stepFont = function(delta) {
+    fontScale = Math.max(0.85, Math.min(1.28, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    localStorage.setItem('antila_font_scale', fontScale);
+  };
+
+  // 9. Study Timer
+  let tSec = 900, tBase = 900, tUp = false, tInt = null;
+  function fmtT(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function updT() {
+    const str = fmtT(tSec);
+    document.getElementById('timerBig').textContent = str;
+    document.getElementById('hudTimerLbl').textContent = str;
+  }
+  window._openTimer = () => document.getElementById('timerModal').classList.add('show');
+  window._setTimer = (sec) => {
+    clearInterval(tInt); tInt = null;
+    tUp = (sec === 0); tBase = sec; tSec = sec;
+    document.getElementById('timerToggleBtn').textContent = '▶ Bắt đầu';
+    updT();
+  };
+  window._resetTimer = () => window._setTimer(tBase);
+  window._toggleTimer = () => {
+    if (tInt) {
+      clearInterval(tInt); tInt = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Tiếp tục';
+    } else {
+      document.getElementById('timerToggleBtn').textContent = '⏸ Tạm dừng';
+      tInt = setInterval(() => {
+        if (tUp) { tSec++; updT(); }
+        else if (tSec > 0) { tSec--; updT(); }
+        else {
+          clearInterval(tInt); tInt = null;
+          document.getElementById('timerToggleBtn').textContent = '✔ Hết giờ!';
+          try { new AudioContext().resume(); } catch(e){}
+          alert('⏰ Hết thời gian làm bài!');
+        }
+      }, 1000);
+    }
+  };
+
+  // 10. Mobile 1-by-1 Focus Drill Mode (for active MCQ or Flashcards!)
+  let focusList = [], focusIdx = 0;
+  function getActiveDrillSource() {
+    // Detect MCQ array on current page
+    const candidates = ['SU_MCQ','HOA_MCQ','ANH_MCQ','LY_MCQ','CN_MCQ'];
+    for (const name of candidates) {
+      try { const arr = eval(name); if (Array.isArray(arr) && arr.length) return arr; } catch(e){}
+    }
+    return [];
+  }
+  function renderFocusCard() {
+    const box = document.getElementById('focusCardBody');
+    if (!focusList.length) {
+      box.innerHTML = `<p>Không có câu hỏi để luyện.</p><button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">Đóng</button>`;
+      return;
+    }
+    const item = focusList[focusIdx];
+    const L = ['A','B','C','D'];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="badge">🎯 Câu ${focusIdx+1} / ${focusList.length}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="window._shuffleFocus()">🔀 Xáo</button>
+          <button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:14px;line-height:1.55">${item.q}</div>
+      <div class="opts" style="grid-template-columns:1fr" id="focusOpts">
+        ${item.o.map((o, i) => `<button class="opt-btn" onclick="window._pickFocus(${i})"><strong>${L[i]}.</strong> ${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="focusExp" style="margin-top:12px">${item.e || ''}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+        <button class="btn" style="flex:1" onclick="window._stepFocus(-1)">◀ Trước</button>
+        <button class="btn btn-main" style="flex:1" onclick="window._stepFocus(1)">Tiếp ▶</button>
+      </div>
+    `;
+  }
+  window._openFocusDrill = () => {
+    focusList = [...getActiveDrillSource()];
+    focusIdx = 0;
+    renderFocusCard();
+    document.getElementById('focusModal').classList.add('show');
+  };
+  window._shuffleFocus = () => {
+    for (let i = focusList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [focusList[i], focusList[j]] = [focusList[j], focusList[i]];
+    }
+    focusIdx = 0;
+    renderFocusCard();
+  };
+  window._pickFocus = (i) => {
+    const item = focusList[focusIdx];
+    const btns = document.querySelectorAll('#focusOpts .opt-btn');
+    btns.forEach((b, idx) => {
+      b.classList.remove('correct', 'wrong');
+      if (idx === item.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    document.getElementById('focusExp').classList.add('show');
+  };
+  window._stepFocus = (d) => {
+    focusIdx = (focusIdx + d + focusList.length) % focusList.length;
+    renderFocusCard();
+  };
+
+  // Init Light Botanical theme on first load!
+  applyTabTheme(typeof activeTab !== 'undefined' ? activeTab : '');
+})();
+
+</script>
+</body>
+</html>

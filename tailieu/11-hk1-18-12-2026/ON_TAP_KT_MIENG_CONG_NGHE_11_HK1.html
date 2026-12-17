@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ôn Kiểm Tra Miệng — Công Nghệ Chăn Nuôi 11 KNTT (Full Chương III: Bài 7–10)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+
+/* === BOTANICAL LIGHT MULTI-TAB THEME + MOBILE SUPER-TOOLKIT === */
+:root {
+  --main: #059669;
+  --main-dark: #047857;
+  --main-light: #ECFDF5;
+  --main-mid: #A7F3D0;
+  --bg: #F6FBF8;
+  --bg-mesh: rgba(16, 185, 129, 0.11);
+  --card: #FFFFFF;
+  --surface: #F0F7F4;
+  --border: #DCEBE4;
+  --text: #0F241D;
+  --muted: #527065;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --err: #E11D48;
+  --err-bg: #FFF1F2;
+  --radius: 16px;
+  --shadow: 0 6px 22px -6px rgba(5, 150, 105, 0.10), 0 2px 6px rgba(15, 36, 29, 0.04);
+  --font-scale: 1;
+}
+
+/* Per-Tab Distinct Bright Palettes (Light Mode) */
+body[data-tab-theme="0"] { --main:#059669; --main-dark:#047857; --main-light:#ECFDF5; --main-mid:#A7F3D0; --bg:#F5FBF8; --bg-mesh:rgba(16,185,129,.12); --border:#D6EBE1; }
+body[data-tab-theme="1"] { --main:#4D7C0F; --main-dark:#3F6212; --main-light:#F7FEE7; --main-mid:#BEF264; --bg:#FAFDF4; --bg-mesh:rgba(132,204,22,.14); --border:#DFECCB; }
+body[data-tab-theme="2"] { --main:#0D9488; --main-dark:#0F766E; --main-light:#F0FDFA; --main-mid:#99F6E4; --bg:#F4FCFB; --bg-mesh:rgba(20,184,166,.13); --border:#CDECE8; }
+body[data-tab-theme="3"] { --main:#0284C7; --main-dark:#0369A1; --main-light:#F0F9FF; --main-mid:#BAE6FD; --bg:#F4FAFF; --bg-mesh:rgba(14,165,233,.12); --border:#D2E8F8; }
+body[data-tab-theme="4"] { --main:#D97706; --main-dark:#B45309; --main-light:#FFFBEB; --main-mid:#FDE68A; --bg:#FFFCF3; --bg-mesh:rgba(245,158,11,.13); --border:#F3E5C2; }
+body[data-tab-theme="5"] { --main:#E11D48; --main-dark:#BE123C; --main-light:#FFF1F2; --main-mid:#FECDD3; --bg:#FFF7F8; --bg-mesh:rgba(244,63,94,.11); --border:#F6D7DF; }
+
+/* Optional Dark Mode (clean emerald slate) */
+body[data-theme="dark"] {
+  --bg: #08120F; --card: #0F1E19; --surface: #142821; --border: #1E382E;
+  --text: #ECFDF5; --muted: #8FB3A5; --ok: #34D399; --ok-bg: #064E3B;
+  --err: #FB7185; --err-bg: #4C0519; --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+body[data-theme="dark"][data-tab-theme="0"] { --main:#34D399; --main-dark:#10B981; --main-light:#064E3B; --main-mid:#065F46; --bg-mesh:rgba(52,211,153,.10); }
+body[data-theme="dark"][data-tab-theme="1"] { --main:#A3E635; --main-dark:#84CC16; --main-light:#1A2E05; --main-mid:#365314; --bg-mesh:rgba(163,230,53,.10); }
+body[data-theme="dark"][data-tab-theme="2"] { --main:#2DD4BF; --main-dark:#14B8A6; --main-light:#042F2E; --main-mid:#115E59; --bg-mesh:rgba(45,212,191,.10); }
+body[data-theme="dark"][data-tab-theme="3"] { --main:#38BDF8; --main-dark:#0EA5E9; --main-light:#082F49; --main-mid:#075985; --bg-mesh:rgba(56,189,248,.10); }
+body[data-theme="dark"][data-tab-theme="4"] { --main:#FBBF24; --main-dark:#F59E0B; --main-light:#451A03; --main-mid:#78350F; --bg-mesh:rgba(251,191,36,.10); }
+body[data-theme="dark"][data-tab-theme="5"] { --main:#FB7185; --main-dark:#F43F5E; --main-light:#4C0519; --main-mid:#881337; --bg-mesh:rgba(251,113,133,.10); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 4%, var(--bg-mesh) 0%, transparent 42%),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.06) 0%, transparent 36%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Scroll Progress Strip */
+#scrollProg {
+  position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+  background: linear-gradient(90deg, var(--main), var(--main-mid));
+  z-index: 999; transition: width 0.08s linear, background 0.25s ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Glassmorphic Header */
+header {
+  position: sticky; top: 0; z-index: 120;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 0 8px;
+  box-shadow: 0 4px 18px -6px rgba(15, 36, 29, 0.07);
+}
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.brand h1 {
+  font-size: clamp(1rem, 3.2vw, 1.24rem); font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 10%, var(--main) 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 8px 13px; min-height: 38px; border-radius: 11px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  touch-action: manipulation;
+}
+.btn:hover { border-color: var(--main); color: var(--main); background: var(--main-light); }
+.btn:active { transform: scale(0.97); }
+.btn-main {
+  background: linear-gradient(135deg, var(--main), var(--main-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--main) 45%, transparent);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.06); background: linear-gradient(135deg, var(--main), var(--main-dark)); }
+
+/* Multi-color Per-Tab Pill Bar */
+.tabs {
+  display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  white-space: nowrap; scroll-snap-align: start;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1); touch-action: manipulation;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.tab-btn[data-ti="0"] .tab-dot { background: #059669; }
+.tab-btn[data-ti="1"] .tab-dot { background: #65A30D; }
+.tab-btn[data-ti="2"] .tab-dot { background: #0D9488; }
+.tab-btn[data-ti="3"] .tab-dot { background: #0284C7; }
+.tab-btn[data-ti="4"] .tab-dot { background: #D97706; }
+.tab-btn[data-ti="5"] .tab-dot { background: #E11D48; }
+
+.tab-btn[data-ti="0"].active { background: linear-gradient(135deg,#059669,#10B981); color:#fff; border-color:#059669; box-shadow:0 5px 14px -4px rgba(5,150,105,.55); }
+.tab-btn[data-ti="1"].active { background: linear-gradient(135deg,#4D7C0F,#65A30D); color:#fff; border-color:#4D7C0F; box-shadow:0 5px 14px -4px rgba(77,124,15,.55); }
+.tab-btn[data-ti="2"].active { background: linear-gradient(135deg,#0D9488,#14B8A6); color:#fff; border-color:#0D9488; box-shadow:0 5px 14px -4px rgba(13,148,136,.55); }
+.tab-btn[data-ti="3"].active { background: linear-gradient(135deg,#0284C7,#0EA5E9); color:#fff; border-color:#0284C7; box-shadow:0 5px 14px -4px rgba(2,132,199,.55); }
+.tab-btn[data-ti="4"].active { background: linear-gradient(135deg,#D97706,#F59E0B); color:#fff; border-color:#D97706; box-shadow:0 5px 14px -4px rgba(217,119,6,.55); }
+.tab-btn[data-ti="5"].active { background: linear-gradient(135deg,#E11D48,#F43F5E); color:#fff; border-color:#E11D48; box-shadow:0 5px 14px -4px rgba(225,29,72,.55); }
+.tab-btn.active .tab-dot { background: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+
+/* Smart Study Toolkit Bar */
+.study-hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  box-shadow: var(--shadow);
+}
+.hud-search {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 11px;
+}
+.hud-search:focus-within { border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.hud-search input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 0.88rem; padding: 9px 0; outline: none;
+}
+.hud-pill {
+  font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.hud-pill.on { background: var(--main); color: #fff; border-color: var(--main); }
+
+main { padding-top: 6px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid var(--main);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); transition: border-color 0.25s ease;
+}
+.card h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 14px 0 6px; color: var(--main); }
+.card h4 { font-size: 0.91rem; font-weight: 700; margin: 10px 0 4px; }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid); }
+.b-warn { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+/* Responsive Tables */
+.tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.87rem; min-width: 480px; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: var(--main-light); color: var(--main-dark); font-weight: 700; }
+
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw { font-weight: 700; color: var(--main); background: var(--main-light); padding: 1px 5px; border-radius: 5px; }
+body.cloze-on .kw { background: var(--main-mid); color: transparent; cursor: pointer; user-select: none; }
+body.cloze-on .kw.revealed { background: #FEF3C7; color: #92400E; }
+
+/* Question Cards */
+.q-box {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); position: relative; transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.q-box.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-title { font-weight: 700; font-size: 0.95rem; line-height: 1.55; flex: 1; }
+.q-tools { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.q-mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.q-mini-btn:hover, .q-mini-btn.on { border-color: var(--main); background: var(--main-light); color: var(--main); }
+.q-mini-btn.star.on { border-color: #F59E0B; background: #FFFBEB; color: #D97706; }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+.opt-btn {
+  text-align: left; padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 1.45;
+  transition: all 0.14s ease; touch-action: manipulation;
+}
+.opt-btn:hover { border-color: var(--main); background: var(--main-light); }
+.opt-btn.selected { border-color: var(--main); background: var(--main-light); color: var(--main-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--main-mid); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+.explain { margin-top: 10px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; background: var(--main-light); border-left: 4px solid var(--main); display: none; }
+.explain.show { display: block; }
+
+.passage { background: var(--main-light); border-left: 4px solid var(--main); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 0.9rem; font-style: italic; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px; border-bottom: 1px dashed var(--border); }
+.tf-row:last-child { border-bottom: none; }
+.tf-text { flex: 1 1 280px; font-size: 0.91rem; }
+.tf-btns { display: flex; gap: 7px; }
+.tf-btn { padding: 8px 16px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; touch-action: manipulation; }
+.tf-btn.sel { background: var(--main-light); border-color: var(--main); color: var(--main-dark); }
+.tf-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tf-btn.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+.blank-input { border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 150px; max-width: 100%; margin: 3px 4px; }
+.blank-input:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.blank-input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.blank-input.no { border-color: var(--err); background: var(--err-bg); }
+
+textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; margin: 8px 0; resize: vertical; }
+.ans-box { display: none; background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 11px; padding: 13px 15px; margin-top: 9px; font-size: 0.9rem; }
+.ans-box.show { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
+
+/* Flashcards */
+.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
+.fc:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
+.fc.open { background: var(--main-light); }
+.fc.open .fc-a { display: block; }
+
+/* Fixed Bottom Mobile Action Dock */
+.mobile-dock {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--border);
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: center; gap: 4px;
+  box-shadow: 0 -6px 24px rgba(15, 36, 29, 0.08);
+}
+.dock-btn {
+  flex: 1; max-width: 110px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 0.7rem; font-weight: 700; transition: all 0.15s; touch-action: manipulation;
+}
+.dock-btn span.ic { font-size: 1.15rem; line-height: 1; }
+.dock-btn:hover, .dock-btn.on { color: var(--main); background: var(--main-light); }
+
+/* Floating Timer & Focus-Card Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 300; background: rgba(15, 36, 29, 0.55);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  background: var(--card); border: 1.5px solid var(--border); border-top: 5px solid var(--main);
+  border-radius: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 800;
+  text-align: center; color: var(--main); margin: 12px 0; letter-spacing: 2px;
+}
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 11px; }
+  header { padding: 10px 0 6px; }
+  .brand p { display: none; }
+  .controls .btn { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .q-box { padding: 14px 13px; border-radius: 14px; }
+  .opts { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-btns { justify-content: flex-end; }
+  .blank-input { width: 100%; margin: 4px 0; }
+}
+
+</style>
+</head>
+<body data-theme="light" data-tab-theme="0">
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Ôn Kiểm Tra Miệng — Công Nghệ Chăn Nuôi 11 KNTT (Full Chương III: Bài 7–10)</h1>
+          <p>Thức ăn, Nhu cầu dinh dưỡng, Chế biến, Bảo quản, Thực hành • 25 Flashcard + 32 TN + 5 ĐS</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnCloze" onclick="toggleCloze()">Che từ khóa: TẮT</button>
+          <button class="btn" onclick="toggleTheme()">🌿 Sáng / Tối</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </header>
+  <main class="wrap">
+<section class="panel active" id="cn-notes">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Toàn Bộ Kiến Thức Chương III: Công Nghệ Thức Ăn Chăn Nuôi (SGK Công Nghệ Chăn Nuôi 11 KNTT — Bài 7 → Bài 10)</h2>
+      <button class="btn btn-main" onclick="toggleCloze()">Bật / Tắt Che Từ Khóa</button>
+    </div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-top:4px;">Phân tích vùng TX trước Cuối Kì 1: Giữa kì 1 đã kiểm tra Chương I &amp; II (Bài 1–6: Giống, Chọn giống, Nhân giống, CNSH) → Kiểm tra miệng &amp; Cuối Kì 1 tập trung 100% vào <strong>Chương III: Bài 7, 8, 9, 10</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Bài 7: Thức Ăn Và Nhu Cầu Dinh Dưỡng Của Vật Nuôi</h2>
+    <ul class="clean">
+      <li><strong>Khái niệm thức ăn chăn nuôi:</strong> Là sản phẩm mà vật nuôi ăn, uống ở dạng <span class="kw">tươi, sống hoặc đã qua chế biến</span> bao gồm thức ăn hỗn hợp hoàn chỉnh, thức ăn đậm đặc, thức ăn bổ sung và thức ăn truyền thống.</li>
+      <li><strong>Thành phần dinh dưỡng của thức ăn:</strong> Gồm <span class="kw">nước</span> và <span class="kw">chất khô</span> (protein, lipid, carbohydrate, khoáng chất, vitamin).</li>
+      <li><strong>5 nhóm thức ăn theo thành phần dinh dưỡng:</strong>
+        <br>1. <strong>Thức ăn giàu năng lượng:</strong> Hàm lượng <span class="kw">tinh bột / carbohydrate hoặc lipid cao</span> (ngô, thóc, gạo, sắn, khoai, cám gạo, dầu thực vật).
+        <br>2. <strong>Thức ăn giàu protein:</strong> Hàm lượng <span class="kw">protein thô cao</span> (bột cá, bột thịt xương, khô dầu đậu tương, khô dầu lạc, men bia).
+        <br>3. <strong>Thức ăn giàu chất xơ (thô xanh):</strong> Hàm lượng <span class="kw">xơ thô cao</span> (cỏ tự nhiên, cỏ voi, rơm rạ, thân cây ngô, lá sắn).
+        <br>4. <strong>Thức ăn giàu khoáng:</strong> Bột xương, bột vỏ sò/tôm/cua/ốc/trứng, đá vôi, muối ăn, <span class="kw">premix khoáng</span>.
+        <br>5. <strong>Thức ăn giàu vitamin:</strong> Rau xanh, củ quả, <span class="kw">premix vitamin</span>.</li>
+      <li><strong>Nhu cầu dinh dưỡng của vật nuôi:</strong> Là lượng chất dinh dưỡng mà vật nuôi cần trong <span class="kw">một ngày đêm</span> để <span class="kw">duy trì hoạt động sống</span> (nhu cầu duy trì) và <span class="kw">sản xuất tạo ra sản phẩm</span> (nhu cầu sản xuất: tăng trọng, đẻ trứng, tiết sữa, sinh sản). Phụ thuộc vào: loài, giống, tuổi, giới tính, trạng thái sinh lí, mục đích sản xuất, môi trường.</li>
+      <li><strong>Tiêu chuẩn ăn:</strong> Là những quy định về <span class="kw">mức ăn cần cung cấp</span> (năng lượng, protein, khoáng, vitamin) cho một vật nuôi trong một ngày đêm để đáp ứng nhu cầu dinh dưỡng.</li>
+      <li><strong>Khẩu phần ăn:</strong> Là <span class="kw">tiêu chuẩn ăn được cụ thể hóa</span> bằng các loại thức ăn cụ thể với <span class="kw">khối lượng và tỉ lệ xác định</span> (đảm bảo tính khoa học, tiết kiệm, phù hợp sinh lí tiêu hóa).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Bài 8: Sản Xuất Và Chế Biến Thức Ăn Chăn Nuôi</h2>
+    <ul class="clean">
+      <li><strong>Mục đích chế biến:</strong> Tăng độ ngon miệng, tăng khả năng tiêu hóa và hấp thu, <span class="kw">khử độc tố</span> (như độc tố trong sắn, đậu tương sống), nâng cao giá trị dinh dưỡng và kéo dài thời gian bảo quản.</li>
+      <li><strong>Các phương pháp chế biến truyền thống &amp; công nghiệp:</strong>
+        <br>– <em>Phương pháp vật lí:</em> <span class="kw">Cắt ngắn, nghiền nhỏ, rang, nấu chín, ép viên</span> (dễ ăn, dễ tiêu, phá vỡ màng tế bào).
+        <br>– <em>Phương pháp hóa học:</em> <span class="kw">Kiềm hóa rơm rạ bằng vôi hoặc urê</span> (làm mềm chất xơ, tăng hàm lượng đạm phi protein cho trâu bò).
+        <br>– <em>Phương pháp sinh học:</em> <span class="kw">Ủ chua</span> thức ăn thô xanh (lên men lactic yếm khí); <span class="kw">ủ men</span> tinh bột (nâng cao protein, tạo hương vị thơm ngon).</li>
+      <li><strong>Ứng dụng công nghệ cao trong chế biến thức ăn:</strong>
+        <br>– <em>Dây chuyền sản xuất tự động quy mô công nghiệp:</em> Nhập liệu → làm sạch → nghiền → cân định lượng tự động → phối trộn → ép viên → làm nguội → đóng bao. Tạo thức ăn <span class="kw">tỉ lệ dinh dưỡng cân đối, đồng đều, an toàn</span>.
+        <br>– <em>Công nghệ vi sinh:</em> Biến đổi thức ăn nghèo protein thành thức ăn <span class="kw">giàu protein</span>, bổ sung lợi khuẩn (probiotic) và enzyme tiêu hóa.
+        <br>– <em>Công nghệ lên men lỏng (cho lợn):</em> Phối trộn thức ăn với nước và vi khuẩn lactic lên men tự động bơm theo đường ống → giảm chi phí, giảm bụi, tăng khả năng tiêu hóa và miễn dịch đường ruột.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Bài 9 &amp; Bài 10: Bảo Quản Thức Ăn &amp; Quy Trình Thực Hành</h2>
+    <ul class="clean">
+      <li><strong>Ý nghĩa bảo quản thức ăn:</strong> (1) Đảm bảo chất lượng, giữ giá trị dinh dưỡng, giảm hư hỏng, an toàn vật nuôi; (2) Dự trữ thức ăn trong thời gian cho phép (chủ động mùa đông/khô hạn); (3) Tiết kiệm chi phí thức ăn. <em>(Lưu ý: Bảo quản KHÔNG làm tăng chất lượng ban đầu, chỉ giữ tối đa chất lượng!)</em></li>
+      <li><strong>Các phương pháp bảo quản:</strong>
+        <br>– <em>Làm khô (phơi nắng, sấy):</em> Giảm độ ẩm xuống mức an toàn (12–14%) → <span class="kw">kìm hãm vi sinh vật và nấm mốc phân giải</span>, dự trữ lâu dài (áp dụng cho hạt, cỏ khô, rơm khô).
+        <br>– <em>Bảo quản trong kho:</em> Kho phải <span class="kw">thoáng mát, khô ráo, chống chuột bọ</span>; <span class="kw">khử trùng, sát khuẩn định kì</span>; bao thức ăn xếp trên <span class="kw">kệ/pallet cách mặt đất và cách tường</span> (nguyên tắc nhập trước – xuất trước).
+        <br>– <em>Bảo quản bằng ủ chua (hầm ủ, túi nilon kín):</em> Tạo môi trường <span class="kw">yếm khí + pH thấp (acid lactic)</span> ức chế vi sinh vật gây thối.
+        <br>– <em>Công nghệ cao:</em> Bảo quản bằng <span class="kw">silo kín tự động</span> (kiểm soát nhiệt độ, độ ẩm bằng cảm biến IoT) hoặc <span class="kw">kho lạnh</span> (cho chế phẩm sinh học, premix, thức ăn tươi).</li>
+      <li><strong>2 Quy trình thực hành chuẩn (Bài 10 — hay hỏi miệng &amp; tự luận):</strong>
+        <br>• <strong>Quy trình ủ chua thức ăn thô, xanh cho bò:</strong>
+          B1: Thu hoạch, phơi tái (độ ẩm ~65–70%), cắt ngắn 3–5 cm →
+          B2: Trộn đều nguyên liệu với <span class="kw">2% đường hoặc rỉ mật + 0,5% muối ăn</span> theo khối lượng →
+          B3: Cho vào hố/túi nilon, <span class="kw">nén thật chặt</span> để đuổi hết không khí rồi buộc/đậy kín →
+          B4: Sau <span class="kw">3 – 4 tuần</span> mở lấy cho ăn theo từng lớp, lấy xong đậy kín ngay; thời hạn dùng <span class="kw">3 – 5 tháng</span>.
+        <br>• <strong>Quy trình ủ men tinh bột cho lợn:</strong>
+          B1: Chuẩn bị bột ngô/cám gạo/sắn →
+          B2: Trộn đều nguyên liệu với men giống theo tỉ lệ <span class="kw">1 kg men giống cho 200 kg thức ăn</span> →
+          B3: Bổ sung nước sạch đủ ẩm, trộn đều, cho vào thùng đậy kín ủ <span class="kw">24 – 48 giờ</span> đến khi có mùi thơm dịu của men rượu → cho lợn ăn.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel" id="cn-fc">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="renderCnFc('all')">Tất cả 25 câu KT Miệng</button>
+      <button class="btn" onclick="renderCnFc('B7')">Bài 7 (9 câu)</button>
+      <button class="btn" onclick="renderCnFc('B8')">Bài 8 (8 câu)</button>
+      <button class="btn" onclick="renderCnFc('B9')">Bài 9 &amp; 10 (8 câu)</button>
+      <button class="btn" onclick="toggleAllFc('cnFcList')">Mở / Đóng Tất Cả</button>
+    </div>
+  </div>
+  <div id="cnFcList"></div>
+</section>
+
+<section class="panel" id="cn-mcq">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="gradeCnMcq()">Chấm Điểm 40 Câu TN</button>
+      <button class="btn" onclick="renderCnMcq()">Làm Lại</button>
+      <span id="cnScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
+    </div>
+  </div>
+  <div id="cnMcqList"></div>
+</section>
+
+<section class="panel" id="cn-tf">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Đúng / Sai — 5 Câu (= 20 Ý Chuẩn Đề Cương HK1 KNTT)</h2>
+      <div><button class="btn btn-main" onclick="gradeCnTf()">Chấm Điểm</button><button class="btn" onclick="resetCnTf()">Làm Lại</button></div>
+    </div>
+    <p id="cnTfScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="cnTfList"></div>
+</section>
+</main>
+<script>
+const TABS = [{id:'cn-notes',label:'1. Toàn Bộ Lý Thuyết (Bài 7–10)'},{id:'cn-fc',label:'2. 40 Flashcard KT Miệng'},{id:'cn-mcq',label:'3. Trắc Nghiệm (40 câu)'},{id:'cn-tf',label:'4. Đúng / Sai (10 câu • 40 ý)'}];
+let activeTab = TABS[0].id;
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderTabs();
+}
+function toggleTheme() {
+  const b = document.body;
+  b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+function toggleCloze() {
+  const on = document.body.classList.toggle('cloze-on');
+  document.getElementById('btnCloze').textContent = 'Che từ khóa: ' + (on ? 'BẬT' : 'TẮT');
+  if (!on) document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+}
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('kw') && document.body.classList.contains('cloze-on')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+function toggleAllFc(id){
+  const cards=document.querySelectorAll('#'+id+' .fc-card');
+  const anyClosed=[...cards].some(c=>!c.classList.contains('open'));
+  cards.forEach(c=>c.classList.toggle('open',anyClosed));
+}
+const CN_MCQ = [{"u": "B7", "q": "Thức ăn chăn nuôi là:", "o": ["Sản phẩm mà vật nuôi ăn, uống ở dạng tươi, sống hoặc đã qua chế biến.", "Chỉ gồm các loại hạt ngũ cốc đã nấu chín.", "Chỉ gồm thức ăn hỗn hợp công nghiệp đóng bao.", "Chỉ gồm cỏ tươi và rơm rạ."], "a": 0, "e": "Khái niệm chuẩn SGK Bài 7."}, {"u": "B7", "q": "Thành phần dinh dưỡng cơ bản trong thức ăn chăn nuôi gồm:", "o": ["Chỉ có nước và muối khoáng.", "Nước và chất khô (protein, lipid, carbohydrate, khoáng, vitamin).", "Chỉ có chất xơ và nước.", "Chỉ có tinh bột và vitamin."], "a": 1, "e": "Gồm nước và chất khô."}, {"u": "B7", "q": "Khô dầu đậu tương (cám đậu tương), bột cá thuộc nhóm thức ăn nào?", "o": ["Thức ăn giàu chất xơ.", "Thức ăn giàu khoáng.", "Thức ăn giàu protein.", "Thức ăn giàu vitamin."], "a": 2, "e": "Đậu tương, bột cá rất giàu protein."}, {"u": "B7", "q": "Cám đậu tương thuộc loại thức ăn protein có nguồn gốc nào?", "o": ["Protein động vật.", "Protein vi sinh vật.", "Protein tổng hợp hóa học.", "Protein thực vật."], "a": 3, "e": "Đậu tương là thực vật → protein thực vật."}, {"u": "B7", "q": "Ngô, khoai, sắn, thóc, cám gạo thuộc nhóm thức ăn nào sau đây?", "o": ["Thức ăn giàu năng lượng (nhóm carbohydrate).", "Thức ăn giàu protein động vật.", "Thức ăn giàu khoáng chất.", "Thức ăn giàu chất xơ thô."], "a": 0, "e": "Ngô, khoai, sắn giàu tinh bột (năng lượng)."}, {"u": "B7", "q": "Bột vỏ tôm, vỏ cua, vỏ ốc, vỏ sò, bột xương, premix khoáng thuộc nhóm thức ăn nào?", "o": ["Thức ăn giàu năng lượng.", "Thức ăn giàu khoáng chất.", "Thức ăn giàu chất xơ.", "Thức ăn giàu lipid."], "a": 1, "e": "Giàu canxi và khoáng chất."}, {"u": "B7", "q": "Nhu cầu dinh dưỡng của vật nuôi là:", "o": ["Lượng nước vật nuôi uống trong một tuần.", "Lượng thức ăn chỉ đủ để vật nuôi không bị chết đói.", "Lượng chất dinh dưỡng vật nuôi cần để duy trì hoạt động sống và sản xuất tạo ra sản phẩm trong một ngày đêm.", "Số lượng thức ăn mua về dự trữ trong kho."], "a": 2, "e": "Gồm cả nhu cầu duy trì + nhu cầu sản xuất trong 1 ngày đêm."}, {"u": "B7", "q": "Khẩu phần ăn của vật nuôi là gì?", "o": ["Quy định chung về năng lượng cần thiết.", "Chỉ là tỉ lệ muối khoáng trong thức ăn.", "Lượng thức ăn thừa sau mỗi bữa ăn.", "Tiêu chuẩn ăn được cụ thể hóa bằng các loại thức ăn cụ thể với khối lượng và tỉ lệ xác định."], "a": 3, "e": "Khẩu phần ăn cụ thể hóa tiêu chuẩn ăn."}, {"u": "B7", "q": "Gà đẻ trứng có hiện tượng vỏ trứng mỏng, dễ vỡ nên bổ sung loại thức ăn nào?", "o": ["Thức ăn giàu canxi (bột xương, bột vỏ sò, premix khoáng chứa Ca).", "Rơm khô và thân cây ngô.", "Chỉ tăng thêm nước uống.", "Chỉ tăng thêm bột sắn."], "a": 0, "e": "Bổ sung Ca giúp vỏ trứng cứng chắc."}, {"u": "B7", "q": "Nhu cầu dinh dưỡng của vật nuôi gồm hai phần chính nào?", "o": ["Nhu cầu nước và nhu cầu vitamin.", "Nhu cầu duy trì và nhu cầu sản xuất.", "Nhu cầu ngủ nghỉ và nhu cầu vận động.", "Nhu cầu mùa hè và nhu cầu mùa đông."], "a": 1, "e": "Nhu cầu duy trì + Nhu cầu sản xuất."}, {"u": "B8", "q": "Mục đích KHÔNG đúng của việc chế biến thức ăn chăn nuôi là:", "o": ["Tăng độ ngon miệng và khả năng tiêu hóa.", "Khử bỏ các chất độc hại có trong nguyên liệu.", "Làm giảm hoàn toàn giá trị dinh dưỡng của thức ăn.", "Kéo dài thời gian sử dụng và bảo quản."], "a": 2, "e": "Chế biến nhằm nâng cao/giữ giá trị dinh dưỡng, không làm giảm."}, {"u": "B8", "q": "Cắt ngắn cỏ voi, nghiền nhỏ hạt ngô, ép viên thức ăn thuộc nhóm phương pháp chế biến nào?", "o": ["Phương pháp hóa học.", "Phương pháp sinh học.", "Phương pháp nhiệt lạnh.", "Phương pháp vật lí (cơ học)."], "a": 3, "e": "Cắt, nghiền, ép viên là phương pháp vật lí."}, {"u": "B8", "q": "Kiềm hóa rơm rạ bằng urê hoặc nước vôi để làm mềm xơ cho trâu bò thuộc phương pháp chế biến nào?", "o": ["Phương pháp hóa học.", "Phương pháp vật lí.", "Phương pháp phơi khô.", "Phương pháp đóng băng."], "a": 0, "e": "Dùng urê/vôi biến đổi cấu trúc xơ là phương pháp hóa học."}, {"u": "B8", "q": "Ủ chua thức ăn thô xanh và ủ men tinh bột thuộc nhóm phương pháp chế biến nào?", "o": ["Phương pháp cơ học.", "Phương pháp sinh học.", "Phương pháp hóa học.", "Phương pháp sấy khô."], "a": 1, "e": "Nhờ hoạt động của vi sinh vật (lactic, nấm men) → phương pháp sinh học."}, {"u": "B8", "q": "Chế biến thức ăn nhờ công nghệ vi sinh giúp tạo ra biến đổi nổi bật nào?", "o": ["Biến thức ăn giàu năng lượng thành chất xơ.", "Làm giảm mùi thơm của thức ăn.", "Biến đổi thức ăn nghèo protein thành thức ăn giàu protein, dễ tiêu hóa.", "Loại bỏ hoàn toàn nước trong thức ăn."], "a": 2, "e": "Công nghệ vi sinh làm giàu protein cho thức ăn."}, {"u": "B8", "q": "Ưu điểm lớn nhất của dây chuyền chế biến thức ăn tự động quy mô công nghiệp là gì?", "o": ["Không cần bất kỳ nguyên liệu đầu vào nào.", "Chỉ dùng được cho hộ gia đình nuôi 1–2 con.", "Không cần kiểm soát độ ẩm.", "Tạo ra thức ăn có tỉ lệ dinh dưỡng cân đối, đồng đều, năng suất cao và an toàn cho vật nuôi."], "a": 3, "e": "Dây chuyền tự động đảm bảo đồng đều, cân đối, an toàn."}, {"u": "B8", "q": "Công nghệ lên men lỏng trong chế biến thức ăn thường được ứng dụng rất hiệu quả cho đối tượng vật nuôi nào?", "o": ["Lợn.", "Gà công nghiệp đẻ trứng.", "Chim cút.", "Ong mật."], "a": 0, "e": "Lên men lỏng ứng dụng phổ biến cho lợn."}, {"u": "B8", "q": "Nhiệt luyện (rang, nấu chín) đậu tương sống trước khi cho vật nuôi ăn nhằm mục đích chính nào?", "o": ["Tăng hàm lượng nước.", "Khử các chất kháng dinh dưỡng/độc tố (ức chế trypsin) và tăng mùi thơm.", "Làm cứng hạt đậu tương.", "Giảm hàm lượng protein."], "a": 1, "e": "Khử độc tố/chất kháng dinh dưỡng."}, {"u": "B9", "q": "Ý nào KHÔNG PHẢI là ý nghĩa của việc bảo quản thức ăn chăn nuôi?", "o": ["Giữ được giá trị dinh dưỡng, hạn chế hư hỏng.", "Dự trữ thức ăn chủ động cho các mùa khan hiếm.", "Làm tăng thêm hàm lượng dinh dưỡng cao hơn ban đầu.", "Tiết kiệm chi phí thức ăn trong chăn nuôi."], "a": 2, "e": "Bảo quản chỉ GIỮ chất lượng, không làm TĂNG chất lượng."}, {"u": "B9", "q": "Phương pháp làm khô (phơi, sấy) giúp bảo quản thức ăn lâu dài vì:", "o": ["Tạo môi trường acid pH rất thấp.", "Tăng độ ẩm lên trên 70%.", "Tiêu diệt hết toàn bộ chất xơ.", "Giảm độ ẩm, kìm hãm sự phát triển và phân giải của vi sinh vật, nấm mốc."], "a": 3, "e": "Độ ẩm thấp ức chế vi sinh vật/nấm mốc."}, {"u": "B9", "q": "Loại thức ăn nào sau đây rất phù hợp để bảo quản bằng phương pháp làm khô?", "o": ["Cỏ, rơm, hạt ngô, thóc, sắn lát.", "Sữa tươi.", "Thức ăn lên men lỏng.", "Mật rỉ đường."], "a": 0, "e": "Cỏ, rơm, hạt ngũ cốc bảo quản khô rất tốt."}, {"u": "B9", "q": "Yêu cầu quan trọng khi bảo quản thức ăn đóng bao trong kho là gì?", "o": ["Xếp trực tiếp bao xuống nền xi măng ẩm cho mát.", "Kho thoáng mát, khử trùng định kì, xếp bao trên kệ cách mặt đất và cách tường.", "Đóng kín cửa không bao giờ vệ sinh kho.", "Để lẫn chung với thuốc trừ sâu."], "a": 1, "e": "Chống ẩm mốc từ nền/tường và sát trùng định kì."}, {"u": "B9", "q": "Trong bảo quản bằng phương pháp ủ chua, yếu tố nào giúp ức chế vi sinh vật gây thối hỏng?", "o": ["Ánh sáng mặt trời chiếu trực tiếp.", "Oxy không khí lưu thông mạnh.", "Môi trường yếm khí (kín khí) và pH thấp do acid lactic sinh ra.", "Nhiệt độ đóng băng dưới 0°C."], "a": 2, "e": "Yếm khí + pH acid lactic ức chế VSV gây thối."}, {"u": "B9", "q": "Thiết bị bảo quản thức ăn công nghệ cao dạng tháp kín tự động kiểm soát nhiệt độ, độ ẩm bằng cảm biến gọi là gì?", "o": ["Phễu chiết.", "Lò sấy thủ công.", "Thùng gỗ hở.", "Silo bảo quản."], "a": 3, "e": "Silo kín tự động."}, {"u": "B9", "q": "Bảo quản lạnh thường được áp dụng cho loại thức ăn hoặc phụ gia nào?", "o": ["Chế phẩm sinh học, premix vitamin, thức ăn tươi dễ hỏng.", "Rơm rạ khô.", "Cỏ khô đóng bánh.", "Bột đá vôi."], "a": 0, "e": "Premix vitamin, chế phẩm sinh học, thức ăn tươi cần kho lạnh."}, {"u": "B10", "q": "Trong quy trình ủ chua thức ăn thô xanh cho bò, tỉ lệ phụ gia bổ sung chuẩn theo khối lượng thức ăn là:", "o": ["2% đường (hoặc rỉ mật) + 0,5% muối ăn.", "20% đường + 10% muối ăn.", "50% nước + 5% vôi sống.", "Chỉ dùng 10% muối ăn."], "a": 1, "e": "Chuẩn quy trình: 2% đường/rỉ mật + 0,5% muối ăn."}, {"u": "B10", "q": "Sau khi ủ chua thức ăn thô xanh cho bò, sau bao lâu thì có thể mở ra cho gia súc ăn và thời hạn sử dụng là bao lâu?", "o": ["Ủ 1 ngày, dùng trong 2 ngày.", "Ủ 6 tháng, dùng trong 1 tuần.", "Ủ 3 – 4 tuần, thời hạn sử dụng 3 – 5 tháng.", "Ủ 1 năm, dùng vĩnh viễn."], "a": 2, "e": "3–4 tuần lấy ra ăn, dùng 3–5 tháng."}, {"u": "B10", "q": "Khi mở hố/túi ủ chua lấy thức ăn cho bò hằng ngày, thao tác bắt buộc là gì?", "o": ["Mở toang cả hố phơi nắng cho khô.", "Xới tung toàn bộ hố ủ lên.", "Trộn thêm nước lạnh vào hố ủ.", "Lấy theo từng lớp từ trên xuống, lấy xong phải đậy thật kín ngay."], "a": 3, "e": "Tránh oxy xâm nhập gây thối mốc phần còn lại."}, {"u": "B10", "q": "Trong quy trình ủ chua, vì sao phải NÉN THẬT CHẶT nguyên liệu trước khi đậy kín?", "o": ["Để đuổi hết không khí (oxy), tạo điều kiện yếm khí cho vi khuẩn lactic phát triển.", "Để làm vỡ nát hoàn toàn chất xơ.", "Để nguyên liệu nóng lên 100°C.", "Để tăng độ ẩm của cỏ."], "a": 0, "e": "Vi khuẩn lactic hoạt động tốt nhất trong điều kiện yếm khí."}, {"u": "B10", "q": "Trong quy trình ủ men tinh bột cho lợn, tỉ lệ trộn men giống chuẩn là bao nhiêu?", "o": ["1 kg men cho 10 kg thức ăn.", "1 kg men giống cho 200 kg thức ăn.", "10 kg men cho 20 kg thức ăn.", "1 kg men cho 1000 kg thức ăn."], "a": 1, "e": "Tỉ lệ chuẩn: 1 kg men giống / 200 kg thức ăn."}, {"u": "B10", "q": "Dấu hiệu nhận biết thức ăn ủ chua đạt chất lượng tốt là gì?", "o": ["Màu đen thẫm, nhớt, mùi thối khắm.", "Mốc trắng dày đặc, mùi khai.", "Màu vàng rơm/vàng xanh, mùi thơm chua dịu (mùi dưa muối), không nhớt mốc.", "Khô cứng và không có mùi."], "a": 2, "e": "Vàng xanh/vàng rơm, mùi chua dịu dễ chịu."}, {"u": "B10", "q": "Mục đích bổ sung 2% đường hoặc rỉ mật vào nguyên liệu khi ủ chua cỏ xanh là gì?", "o": ["Để làm cỏ cứng hơn.", "Để tiêu diệt vi khuẩn lactic.", "Để giữ nguyên độ pH trung tính.", "Cung cấp nguồn đường dễ lên men cho vi khuẩn lactic phát triển nhanh, tạo acid lactic hạ pH."], "a": 3, "e": "Đường/rỉ mật là thức ăn cho vi khuẩn lactic lên men nhanh."}, {"u": "Đề TN 26-27 (CN11)", "q": "Loại nguyên liệu nào sau đây thuộc nhóm thức ăn giàu khoáng dùng trong chăn nuôi?", "o": ["Khô dầu lạc.", "Bột cá.", "Bột xương.", "Hạt ngô."], "a": 2, "e": "Đề thi thử TN THPT 2026–2027 (Câu 5): Bột xương thuộc nhóm thức ăn giàu khoáng (Ca, P); khô dầu lạc & bột cá giàu protein; hạt ngô giàu năng lượng."}, {"u": "Đề TN 26-27 (CN11)", "q": "Trong công tác giống vật nuôi, kĩ thuật nào sau đây giúp giảm số lượng vật nuôi đực giống cần nuôi?", "o": ["Chọn giống bằng chỉ thị phân tử.", "Cấy truyền phôi.", "Xác định tính phôi.", "Thụ tinh nhân tạo."], "a": 3, "e": "Đề thi thử TN THPT 2026–2027 (Câu 6): Thụ tinh nhân tạo khai thác và pha loãng tinh dịch từ 1 đực giống cho nhiều cái giống, giúp giảm số lượng đực giống cần nuôi."}, {"u": "Đề TN 26-27 (CN11)", "q": "Trong chăn nuôi thông minh, người chăn nuôi lập kế hoạch chăm sóc vật nuôi chủ yếu dựa vào nguồn thông tin nào sau đây?", "o": ["Lịch chăm sóc mẫu do cơ sở giống cung cấp.", "Dữ liệu thu được từ hệ thống giám sát trang trại.", "Báo cáo kết quả sản xuất của các lứa trước.", "Tài liệu hướng dẫn chăm sóc chung của từng loài."], "a": 1, "e": "Đề thi thử TN THPT 2026–2027 (Câu 7): Chăn nuôi thông minh dùng cảm biến/IoT thu thập dữ liệu giám sát thời gian thực tại trang trại để lập kế hoạch chăm sóc."}, {"u": "Đề TN 26-27 (CN11)", "q": "Biểu hiện nào sau đây thuộc quá trình phát dục của vật nuôi?", "o": ["Gà mái tơ bắt đầu đẻ trứng.", "Bê con tăng chiều cao và vòng ngực.", "Vịt con tăng dần chiều dài thân.", "Gà thịt tăng nhanh khối lượng cơ thể."], "a": 0, "e": "Đề thi thử TN THPT 2026–2027 (Câu 8): Phát dục là biến đổi về chất lượng/chức năng sinh lí cơ quan (gà mái tơ đẻ trứng); tăng chiều cao/dài/khối lượng là sinh trưởng."}, {"u": "Đề TN 26-27 (CN11)", "q": "Để tăng số lượng của một đàn gà giống cao sản mà vẫn giữ được các đặc tính tốt của giống, cần áp dụng phương pháp nào sau đây?", "o": ["Chọn lọc hàng loạt.", "Lai kinh tế đơn giản.", "Lai cải tạo.", "Nhân giống thuần chủng."], "a": 3, "e": "Đề thi thử TN THPT 2026–2027 (Câu 9): Nhân giống thuần chủng ghép đôi cá thể cùng giống để tăng số lượng mà vẫn giữ nguyên đặc tính di truyền tốt của giống."}, {"u": "Đề TN 26-27 (CN11)", "q": "Gà đẻ trứng nuôi trên nền có mật độ thích hợp từ 3 đến 3,5 con/m². Nuôi gà với mật độ 6 con/m² dễ dẫn đến hậu quả nào sau đây?", "o": ["Gà đẻ trứng vỏ mỏng do khẩu phần thiếu calcium.", "Gà tiêu tốn nhiều năng lượng do vận động quá mức.", "Gà dễ bị lạnh do chuồng thoát nhiệt nhiều.", "Gà dễ mắc bệnh do chuồng ẩm bẩn, nhiều khí độc."], "a": 3, "e": "Đề thi thử TN THPT 2026–2027 (Câu 10): Mật độ quá dày (6 con/m²) làm chất thải tích tụ, chuồng ẩm bẩn, nhiều khí độc NH₃/H₂S khiến gà dễ mắc bệnh."}, {"u": "Đề TN 26-27 (CN11)", "q": "Một con bò trong đàn nghi mắc bệnh lở mồm, long móng, trong khi các hộ trong thôn vẫn thả bò chung một bãi chăn. Để hạn chế lây lan dịch bệnh, cần thực hiện biện pháp nào sau đây?", "o": ["Nhốt riêng con bò nghi bệnh, vẫn thả các con khác ra bãi chung.", "Bán ngay con bò nghi bệnh, giữ các con còn lại tại chuồng.", "Cách li con bò nghi bệnh, giữ đàn tại chuồng và báo cho thú y.", "Giữ cả đàn tại chuồng, tự mua kháng sinh tiêm cho bò nghi bệnh."], "a": 2, "e": "Đề thi thử TN THPT 2026–2027 (Câu 11): Phải cách li cá thể nghi bệnh, không thả chung đàn ra bãi chăn, giữ đàn tại chuồng theo dõi và báo ngay cơ quan thú y."}, {"u": "Đề TN 26-27 (CN11)", "q": "Một trang trại phun thuốc khử trùng chuồng lợn định kì nhưng phun trực tiếp lên nền chuồng còn nhiều phân, rác; đàn lợn vẫn thường xuyên mắc bệnh. Để tăng hiệu quả khử trùng, cần thực hiện biện pháp nào sau đây?", "o": ["Đổi sang loại thuốc khử trùng mạnh hơn, giữ nguyên lịch phun.", "Quét dọn, rửa sạch nền chuồng trước khi phun thuốc khử trùng.", "Rắc vôi bột lên nền chuồng trước khi phun thuốc khử trùng.", "Phun thuốc khử trùng hằng ngày thay cho lịch phun định kì."], "a": 1, "e": "Đề thi thử TN THPT 2026–2027 (Câu 12): Chất hữu cơ (phân, rác) làm giảm/mất tác dụng thuốc sát trùng nên bắt buộc phải quét dọn, rửa sạch nền chuồng trước khi phun."}, {"u": "B7", "q": "[VietJack B7] Thức ăn chăn nuôi tồn tại ở dạng", "o": ["tươi.", "tươi, sống, đã qua chế biến.", "đã qua chế biến.", "sống."], "a": 1, "e": "Thức ăn chăn nuôi là sản phẩm mà vật nuôi ăn, uống ở dạng tươi, sống hoặc đã qua chế biến."}, {"u": "B7", "q": "[VietJack B7] Thức ăn chăn nuôi được chia làm mấy loại?", "o": ["1", "4", "3", "2"], "a": 1, "e": "Thức ăn chăn nuôi được chia làm 4 loại: - Thức ăn hỗn hợp hoàn chỉnh. - Thức ăn đậm đặc. - Thức ăn bổ sung. - Thức ăn truyền thống."}, {"u": "B7", "q": "[VietJack B7] Thức ăn có vai trò gì?", "o": ["Cung cấp năng lượng cho cơ thể hoạt động.", "Cung cấp năng lượng cho cơ thể hoạt động; tạo các sản phẩm chăn nuôi; cung cấp các chất dinh dưỡng cần thiết để sinh trưởng, phát triển.", "Cung cấp các chất dinh dưỡng cần thiết để sinh trưởng, phát triển.", "Tạo các sản phẩm chăn nuôi."], "a": 1, "e": "Vai trò của chăn nuôi là: - Cung cấp năng lượng cho cơ thể hoạt động. - Tạo các sản phẩm chăn nuôi. - Cung cấp các chất dinh dưỡng cần thiết để sinh trưởng, phát triển."}, {"u": "B7", "q": "[VietJack B7] Thức ăn chăn nuôi có chứa", "o": ["nước.", "nước và chất khô.", "chất khô.", "Đáp án khác."], "a": 1, "e": "Thức ăn chăn nuôi chứa nước và chất khô."}, {"u": "B7", "q": "[VietJack B7] Nhu cầu dinh dưỡng của vật nuôi có", "o": ["Nhu cầu duy trì.", "Nhu cầu sản xuất.", "Nhu cầu duy trì và nhu cầu sản xuất.", "Đáp án khác."], "a": 2, "e": "Nhu cầu dinh dưỡng của vật nuôi gồm: - Nhu cầu duy trì. - Nhu cầu sản xuất."}, {"u": "B7", "q": "[VietJack B7] Khoáng đa lượng có nguyên tố nào dưới đây?", "o": ["Cu.", "Fe.", "Ca.", "Mn"], "a": 2, "e": "Khoáng đa lượng có nguyên tố: Ca, P, Mg, Na, Cl, ..."}, {"u": "B7", "q": "[VietJack B7] Khoáng vi lượng có nguyên tố nào dưới đây?", "o": ["P.", "Zn.", "Na.", "Cl"], "a": 1, "e": "Khoáng vi lượng có nguyên tố: Fe, Cu, Mn, Zn, ..."}, {"u": "B7", "q": "[VietJack B7] Nguồn cung cấp năng lượng chủ yếu cho vật nuôi là gì?", "o": ["Protein.", "Lipid.", "Carbohydrate.", "Carbohydrate, lopid, protein."], "a": 2, "e": "Carbohydrate, lopid, protein là những chất cung cấp năng lượng cho vật nuôi. Trong đó, carbohydrate là nguồn cung cấp năng lượng chủ yếu cho vật nuôi."}, {"u": "B7", "q": "[VietJack B7] Khẩu phần ăn gồm có mấy loại?", "o": ["1", "3", "2", "4"], "a": 2, "e": "Khẩu phần ăn gồm có 2 loại: - Khẩu phần duy trì. - Khẩu phần sản xuất."}, {"u": "B7", "q": "[VietJack B7] Khẩu phần ăn có loại nào?", "o": ["Khẩu phần duy trì.", "Khẩu phần duy trì, khẩu phần sản xuất.", "Khẩu phần sản xuất.", "Đáp án khác."], "a": 1, "e": "Khẩu phần ăn gồm có 2 loại: - Khẩu phần duy trì. - Khẩu phần sản xuất."}, {"u": "B8", "q": "[VietJack B8] Có mấy phương pháp sản xuất thức ăn chăn nuôi?", "o": ["1", "3", "2", "4"], "a": 2, "e": "Có 2 phương pháp sản xuất thức ăn chăn nuôi: - Phương pháp sản xuất thức ăn truyền thống. - Phương pháp sản xuất thức ăn hỗn hợp hoàn chỉnh."}, {"u": "B8", "q": "[VietJack B8] Thức ăn truyền thống được sử dụng như thế nào?", "o": ["Trực tiếp.", "Trực tiếp, phơi khô, nghiền nhỏ.", "Nghiền nhỏ.", "Phơi khô."], "a": 1, "e": "Thức ăn truyển thống có thể được sử dụng trực tiếp cho vật nuôi ăn, hoặc phơi khô, nghiền nhỏ cho phù hợp với mục đích sử dụng và đối tượng vật nuôi."}, {"u": "B8", "q": "[VietJack B8] Thức ăn hỗn hợp hoàn chỉnh có mấy dạng phổ biến?", "o": ["1", "2", "3", "4"], "a": 1, "e": "Thức ăn hỗn hợp hoàn chỉnh có 2 dạng phổ biến: - Dạng bột. - Dạng viên."}, {"u": "B8", "q": "[VietJack B8] Quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột gồm mấy bước?", "o": ["1", "4", "3", "2"], "a": 1, "e": "Quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột gồm 4 bước: - Bước 1: Lựa chọn nguyên liệu. - Bước 2: Làm sạch, sấy khô, nghiền nhỏ nguyên liệu. - Bước 3: Phối trộn nguyên liệu. - Bước 4: Đóng bao, bảo quản, tiêu thụ sản phẩm."}, {"u": "B8", "q": "[VietJack B8] Bước 1 của quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột là gì?", "o": ["Đóng bao, bảo quản, tiêu thụ sản phẩm.", "Làm sạch, sấy khô, nghiền nhỏ nguyên liệu.", "Phối trộn nguyên liệu.", "Lựa chọn nguyên liệu."], "a": 3, "e": "Quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột gồm 4 bước: - Bước 1: Lựa chọn nguyên liệu. - Bước 2: Làm sạch, sấy khô, nghiền nhỏ nguyên liệu. - Bước 3: Phối trộn nguyên liệu. - Bước 4: Đóng bao, bảo quản, tiêu thụ sản phẩm."}, {"u": "B8", "q": "[VietJack B8] Bước 2 của quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột là gì?", "o": ["Lựa chọn nguyên liệu.", "Phối trộn nguyên liệu.", "Làm sạch, sấy khô, nghiền nhỏ nguyên liệu.", "Đóng bao, bảo quản, tiêu thụ sản phẩm."], "a": 2, "e": "Quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng bột gồm 4 bước: - Bước 1: Lựa chọn nguyên liệu. - Bước 2: Làm sạch, sấy khô, nghiền nhỏ nguyên liệu. - Bước 3: Phối trộn nguyên liệu. - Bước 4: Đóng bao, bảo quản, tiêu thụ sản phẩm."}, {"u": "B8", "q": "[VietJack B8] Có mấy phương pháp chế biến thức ăn chăn nuôi?", "o": ["1", "3", "2", "4"], "a": 1, "e": "Có 3 phương pháp chế biến thức ăn chăn nuôi: - Phương pháp vật lí. - Phương pháp hóa học. - Phương pháp sử dụng vi sinh vật."}, {"u": "B8", "q": "[VietJack B8] Đâu là phương pháp chế biến thức ăn chăn nuôi?", "o": ["Phương pháp vật lí.", "Phương pháp hóa học.", "Phương pháp vật lí, phương pháp hóa học, phương pháp sử dụng vi sinh vật.", "Phương pháp sử dụng vi sinh vật."], "a": 2, "e": "Có 3 phương pháp chế biến thức ăn chăn nuôi: - Phương pháp vật lí. - Phương pháp hóa học. - Phương pháp sử dụng vi sinh vật."}, {"u": "B8", "q": "[VietJack B8] Đâu là phương pháp vật lí trong chế biến thức ăn chăn nuôi?", "o": ["Cắt ngắn, đường hóa, xử lí kiềm.", "Đường hóa.", "Xử lí kiềm.", "Cắt ngắn."], "a": 3, "e": "Các phương pháp vật lí là: - Cắt ngắn. - Nấu chín. - Nghiền nhỏ."}, {"u": "B8", "q": "[VietJack B8] Đâu là phương pháp hóa học trong chế biến thức ăn chăn nuôi?", "o": ["Nghiền nhỏ.", "Cắt ngắn.", "Nấu chín.", "Đường hóa."], "a": 3, "e": "Các phương phấp hóa học là: - Đường hóa. - Xử lí kiềm."}, {"u": "B9", "q": "[VietJack B9] Bảo quản thức ăn chăn nuôi là", "o": ["ngăn chặn quá trình giảm chất lượng thức ăn.", "ngăn chặn quá trình giảm chất lượng thức ăn, ngăn chặn quá trình hư hỏng thức ăn, làm chậm quá trình hư hỏng thức ăn.", "làm chậm quá trình hư hỏng thức ăn.", "ngăn chặn quá trình hư hỏng thức ăn."], "a": 1, "e": "Bảo quản thức ăn chăn nuôi làquá trình xử lí nhằm ngăn chặn hoặc làm chậm quá trình giảm chất lượng hoặc hư hỏng thức ăn trong khoảng thời gian nhất định."}, {"u": "B9", "q": "[VietJack B9] Ý nghĩa của bảo quản thức ăn chăn nuôi là gì?", "o": ["Làm giảm quá trình oxi hóa của lipid.", "Ngăn chặn sự phát triển của các loại vi khuẩn.", "Hạn chế sự phát triển của sâu, mọt.", "Làm giảm quá trình oxi hóa của lipid, ngăn chặn sự phát triển của các loại vi khuẩn, hạn chế sự phát triển của sâu, mọt."], "a": 3, "e": "Các phương pháp bảo quản thức ăn chăn nuôi thường làm giảm quá trình oxi hóa của lipid; ngăn chặn sự phát triển của các loại vi khuẩn, nấm men, nấm mốc gây hại; hạn chế sự phá hoại của sâu, mọt và các loài gặm nhấm."}, {"u": "B9", "q": "[VietJack B9] Kho bảo quản thức ăn chăn nuôi trong kho cần ngăn chặn được những con vật nào?", "o": ["Chuột.", "Kiến.", "Gián.", "Chuột, kiến, gián."], "a": 3, "e": "Kho bảo quản thức ăn chăn nuôi trong kho cần ngăn chặn được chuột, kiến, gián."}, {"u": "B9", "q": "[VietJack B9] Chất liệu làm bao đóng thức ăn trong kho phải đảm bảo yêu cầu gì?", "o": ["Đủ bền.", "An toàn.", "Có khả năng chống ẩm.", "Đủ bền, an toàn, có khả năng chống ẩm."], "a": 3, "e": "Chất liệu làm bao đóng thức ăn trong kho phải đảm bảo yêu cầu đủ bền, an toàn, có khả năng chống ẩm."}, {"u": "B9", "q": "[VietJack B9] Vị trí đặt bao đóng thức ăn trong kho như thế nào?", "o": ["Xếp lên kệ.", "Không để trực tiếp lên sàn.", "Không kê sát tường.", "Xếp lên kệ, không để trực tiếp lên sàn, không kê sát tường."], "a": 3, "e": "Bao đựng thức ăn cần xếp lên kệ, không để trực tiếp lên sàn, không kê sát tường, không để lẫn bao thức ăn cũ với bao thức ăn mới."}, {"u": "B9", "q": "[VietJack B9] Sự phân hủy của vi sinh vật sẽ bị kìm hãm khi lượng nước trong thức ăn còn khoảng bao nhiêu phần trăm?", "o": ["10%", "15%", "20%", "10% - 15%."], "a": 3, "e": "Khi lượng nước trong thức ăn chăn nuôi chỉ còn khaongr 10 – 15% sẽ kìm hãm sự hoạt động của các enzyme có trong tế bào thực vật và sự phân hủy của vi sinh vật."}, {"u": "B9", "q": "[VietJack B9] Để làm giảm lượng nước trong thức ăn chăn nuôi cần tiến hành", "o": ["phơi.", "sấy.", "phơi hoặc sấy.", "làm lạnh."], "a": 2, "e": "Tiến hành phơi hoặc sấy để làm giảm lượng nước có trong thức ăn chăn nuôi."}, {"u": "B9", "q": "[VietJack B9] Ưu điểm của phương pháp làm khô là gì?", "o": ["Dễ thực hiện.", "Ít tốn kém.", "Dễ thực hiện, ít tốn kém, thuận lợi.", "Thuận lợi."], "a": 2, "e": "Phương pháp này dễ thực hiện, ít tốn kém và thuận lợi cho việc bảo quản."}, {"u": "B9", "q": "[VietJack B9] Quy trình bảo quản thức ăn chăn nuôi bằng silo gồm mấy bước?", "o": ["1", "3", "7", "5"], "a": 3, "e": "Quy trình bảo quản thức ăn chăn nuôi bằng silo gồm 5 bước: - Bước 1: Thu hoạch nguyên liệu thô. - Bước 2: Phơi héo, cắt ngắn, làm giàu dinh dưỡng. - Bước 3: Thiết lập mô hình lên men, lên men. - Bước 4: Đưa vào silo. - Bước 5: Đánh giá chất lượng sản phẩm và sử dụng."}, {"u": "B9", "q": "[VietJack B9] Bước 1 của quy trình bảo quản thức ăn chăn nuôi bằng silo là gì?", "o": ["Thiết lập mô hình lên men, lên men.", "Phơi héo, cắt ngắn, làm giàu dinh dưỡng.", "Thu hoạch nguyên liệu thô.", "Đưa vào silo."], "a": 2, "e": "Quy trình bảo quản thức ăn chăn nuôi bằng silo gồm 5 bước: - Bước 1: Thu hoạch nguyên liệu thô. - Bước 2: Phơi héo, cắt ngắn, làm giàu dinh dưỡng. - Bước 3: Thiết lập mô hình lên men, lên men. - Bước 4: Đưa vào silo. - Bước 5: Đánh giá chất lượng sản phẩm và sử dụng."}, {"u": "B7", "q": "Tiêu chuẩn ăn của vật nuôi là gì?", "o": ["Tỉ lệ nước pha vào thức ăn hỗn hợp trước khi cho ăn.", "Tổng lượng thức ăn mua dự trữ cho cả năm của trang trại.", "Mức ăn cần cung cấp cho một vật nuôi trong 1 ngày đêm để đáp ứng nhu cầu dinh dưỡng của nó.", "Lượng thức ăn còn thừa lại trong máng sau mỗi bữa ăn."], "a": 2, "e": "SGK Bài 7: Tiêu chuẩn ăn là mức ăn cần cung cấp cho 1 vật nuôi trong 1 ngày đêm."}, {"u": "B7", "q": "Khẩu phần ăn của vật nuôi là sự cụ thể hóa của đại lượng nào?", "o": ["Cụ thể hóa tốc độ tăng trưởng của giống vật nuôi.", "Cụ thể hóa diện tích chuồng nuôi theo từng lứa tuổi.", "Cụ thể hóa quy trình tiêm phòng vaccine.", "Cụ thể hóa tiêu chuẩn ăn bằng những loại thức ăn xác định với khối lượng/tỉ lệ nhất định."], "a": 3, "e": "Khẩu phần ăn cụ thể hóa tiêu chuẩn ăn bằng các loại thức ăn cụ thể có khối lượng/tỉ lệ xác định."}, {"u": "B7", "q": "Căn cứ vào nguồn gốc, thức ăn chăn nuôi được chia thành các nhóm nào?", "o": ["Thức ăn tươi sống và thức ăn đóng hộp.", "Thức ăn nguồn gốc thực vật, động vật, khoáng vật và tổng hợp (vi sinh vật/hóa học).", "Thức ăn cho gia súc và thức ăn cho gia cầm.", "Thức ăn nhập khẩu và thức ăn nội địa."], "a": 1, "e": "Theo nguồn gốc: thực vật, động vật, khoáng vật, sản phẩm công nghiệp/tổng hợp."}, {"u": "B7", "q": "Nhóm thức ăn giàu năng lượng thường chứa nhiều thành phần dinh dưỡng nào?", "o": ["Muối khoáng Ca, P như bột xương, vỏ sò.", "Chất xơ thô trên 30% như rơm khô.", "Tinh bột (carbohydrate) và chất béo (lipid), như ngô, cám gạo, sắn, thóc.", "Vitamin A, D, E dạng premix."], "a": 2, "e": "Thức ăn giàu năng lượng (hạt ngũ cốc, củ quả, cám) giàu tinh bột và lipid."}, {"u": "B7", "q": "Nhóm thức ăn giàu protein gồm những loại tiêu biểu nào?", "o": ["Sắn lát khô, khoai lang, rỉ mật đường.", "Rơm lúa, thân cây ngô khô, cỏ voi già.", "Đá vôi nghiền, muối ăn NaCl, vỏ hàu.", "Bột cá, bột thịt xương, khô dầu đậu tương, khô dầu lạc, giun quế."], "a": 3, "e": "Thức ăn giàu protein: bột cá, bột đậu tương/khô dầu đậu tương, bột thịt, đậu đỗ."}, {"u": "B7", "q": "Nhóm thức ăn thô xanh (cỏ tươi, thân lá cây, rơm khô) có đặc điểm nổi bật là gì?", "o": ["Hàm lượng protein trên 60% dùng thay thế hoàn toàn bột cá.", "Hàm lượng chất xơ cao, rất cần thiết cho gia súc nhai lại (trâu, bò, dê).", "Không chứa nước và chất xơ.", "Chỉ dùng cho gia cầm đẻ trứng."], "a": 1, "e": "Thức ăn thô xanh giàu chất xơ, là nguồn thức ăn chủ yếu của gia súc ăn cỏ/nhai lại."}, {"u": "B7", "q": "Vai trò chính của chất khoáng (Ca, P, Na, Fe...) đối với vật nuôi là gì?", "o": ["Tạo mùi thơm kích thích vật nuôi ăn nhiều hơn.", "Cung cấp nguồn năng lượng chính thay cho tinh bột.", "Cấu tạo bộ xương, vỏ trứng, điều hòa áp suất thẩm thấu và hoạt động sinh lí cơ thể.", "Thay thế hoàn toàn protein trong khẩu phần."], "a": 2, "e": "Khoáng đa lượng (Ca, P) tạo xương, vỏ trứng; khoáng vi lượng tham gia enzyme, tạo máu (Fe)."}, {"u": "B7", "q": "Nguyên tắc xây dựng khẩu phần ăn khoa học cần đảm bảo yêu cầu nào?", "o": ["Không cần quan tâm đến độ tuổi hay giai đoạn sinh lí của vật nuôi.", "Chỉ dùng duy nhất 1 loại thức ăn đắt tiền nhất.", "Cho ăn càng nhiều chất đạm càng tốt bất kể chi phí.", "Đủ năng lượng và các chất dinh dưỡng theo tiêu chuẩn ăn, phù hợp đặc điểm tiêu hóa, tận dụng thức ăn địa phương và giá thành hợp lí."], "a": 3, "e": "Khẩu phần khoa học: đủ dinh dưỡng, cân đối, phù hợp tiêu hóa và kinh tế."}, {"u": "B8", "q": "Thức ăn hỗn hợp hoàn chỉnh là loại thức ăn có đặc điểm gì?", "o": ["Chỉ chứa vitamin và khoáng vi lượng, phải trộn thêm 95% ngô cám.", "Đã phối trộn đầy đủ các chất dinh dưỡng theo tiêu chuẩn ăn, dùng cho vật nuôi ăn trực tiếp không cần trộn thêm thức ăn khác.", "Chưa qua xử lí, chỉ gồm rơm khô và cỏ tươi.", "Chỉ dùng để ủ chua trước khi cho ăn 30 ngày."], "a": 1, "e": "Thức ăn hỗn hợp hoàn chỉnh dùng trực tiếp; còn thức ăn đậm đặc phải trộn thêm thức ăn giàu năng lượng (ngô, cám)."}, {"u": "B8", "q": "Thức ăn đậm đặc khi sử dụng cho vật nuôi cần phải làm gì?", "o": ["Ngâm nước sôi 24 giờ rồi bỏ phần bã.", "Cho vật nuôi ăn trực tiếp 100% không cần trộn.", "Phối trộn thêm với các loại thức ăn giàu năng lượng (ngô, cám, sắn...) theo tỉ lệ hướng dẫn.", "Phơi nắng 7 ngày để bay hết mùi."], "a": 2, "e": "Thức ăn đậm đặc giàu protein, khoáng, vitamin -> phải trộn thêm nguyên liệu giàu năng lượng."}, {"u": "B8", "q": "Trong quy trình sản xuất thức ăn hỗn hợp công nghiệp (dạng viên), công đoạn ép viên có tác dụng gì?", "o": ["Làm giảm hoàn toàn giá trị dinh dưỡng của thức ăn.", "Làm tăng độ ẩm thức ăn lên trên 40%.", "Tách riêng từng hạt ngô và bột cá để vật nuôi tự chọn.", "Giúp thức ăn đồng nhất, giảm rơi vãi, hạn chế vật nuôi kén ăn, tiêu diệt bớt vi sinh vật có hại nhờ nhiệt và dễ bảo quản/vận chuyển."], "a": 3, "e": "Ép viên (hấp hơi nước + ép khuôn) giúp tăng độ đồng đều, giảm bụi/rơi vãi, tăng khả năng tiêu hóa và dễ bảo quản."}, {"u": "B8", "q": "Phương pháp chế biến vật lí (cắt ngắn, nghiền nhỏ, trộn đều, ép viên) nhằm mục đích chính là gì?", "o": ["Biến đổi hoàn toàn tinh bột thành đường đơn bằng axit mạnh.", "Làm giảm kích thước, tăng diện tích tiếp xúc với dịch tiêu hóa, giúp vật nuôi dễ ăn, dễ tiêu hóa và hạn chế kén ăn.", "Tạo ra kháng sinh tự nhiên trong thức ăn.", "Làm tăng hàm lượng chất xơ khó tiêu."], "a": 1, "e": "Chế biến cơ học/vật lí thay đổi hình dạng, kích thước, tăng khả năng thu nhận và tiêu hóa."}, {"u": "B8", "q": "Xử lí nhiệt (nấu chín, hấp, rang) đậu tương trước khi cho lợn, gà ăn nhằm mục đích quan trọng nhất nào?", "o": ["Làm giảm hàm lượng protein xuống mức thấp nhất.", "Tăng hàm lượng nước trong hạt đậu.", "Khử chất kháng dinh dưỡng (chất ức chế trypsin) và tăng khả năng tiêu hóa protein.", "Biến hạt đậu thành thức ăn thô xanh."], "a": 2, "e": "Đậu tương sống chứa chất ức chế enzyme trypsin -> xử lí nhiệt giúp khử độc/chất kháng dinh dưỡng."}, {"u": "B8", "q": "Phương pháp đường hóa (hồ hóa tinh bột rồi ủ với men/malt) thường áp dụng cho loại thức ăn nào?", "o": ["Muối khoáng và đá vôi.", "Rơm khô và bã mía.", "Bột cá và bột xương.", "Thức ăn giàu tinh bột (cám, bột ngô, sắn) để chuyển một phần tinh bột thành đường, tăng độ ngon miệng và dễ tiêu."], "a": 3, "e": "Đường hóa áp dụng cho thức ăn giàu tinh bột, đặc biệt tốt cho lợn con."}, {"u": "B8", "q": "Kiềm hóa rơm rạ bằng dung dịch urê (hoặc nước vôi) có tác dụng gì?", "o": ["Làm mềm sợi xơ (phá vỡ liên kết lignin – cellulose), tăng tỉ lệ tiêu hóa và bổ sung đạm phi protein (NPN) cho trâu bò.", "Biến rơm thành thức ăn cho gà con mới nở.", "Giảm độ pH của rơm xuống dưới 3,0.", "Loại bỏ hoàn toàn nước trong rơm."], "a": 0, "e": "Ủ urê 4% giúp mềm xơ, tăng độ ngon miệng, tăng tiêu hóa và cung cấp thêm nguồn nitơ cho vi sinh vật dạ cỏ."}, {"u": "B8", "q": "Bản chất của phương pháp ủ chua thức ăn xanh (cỏ voi, thân cây ngô) là gì?", "o": ["Lên men yếm khí nhờ vi khuẩn lactic chuyển đường thành acid lactic, hạ pH xuống khoảng 4,0–4,5 để ức chế vi khuẩn gây thối.", "Lên men hiếu khí ngoài trời nắng để làm khô cỏ.", "Đun sôi cỏ với muối ăn ở 100°C.", "Phơi khô cỏ đến độ ẩm dưới 10%."], "a": 0, "e": "Ủ chua = lên men lactic trong điều kiện yếm khí (nén chặt, đậy kín), pH ~ 4,0–4,5 bảo quản được nhiều tháng."}, {"u": "B9", "q": "Mục đích chính của việc bảo quản thức ăn chăn nuôi là gì?", "o": ["Ngăn chặn hư hỏng, nấm mốc, sâu mọt, giữ nguyên giá trị dinh dưỡng và kéo dài thời gian sử dụng.", "Làm tăng khối lượng thức ăn lên gấp đôi.", "Thay đổi hoàn toàn thành phần hóa học của thức ăn.", "Biến thức ăn thô thành thức ăn tinh."], "a": 0, "e": "SGK Bài 9: Bảo quản giúp duy trì chất lượng, hạn chế hao hụt dinh dưỡng, phòng độc tố nấm mốc, chủ động nguồn thức ăn quanh năm."}, {"u": "B9", "q": "Độ ẩm an toàn để bảo quản hạt ngũ cốc, thức ăn tinh dạng khô trong kho thường là bao nhiêu?", "o": ["Dưới 13% – 14%.", "Khoảng 35% – 45%.", "Trên 60%.", "Khoảng 25% – 30%."], "a": 0, "e": "Độ ẩm hạt/thức ăn khô < 13–14% giúp ức chế nấm mốc (sinh độc tố aflatoxin) và sâu mọt phát triển."}, {"u": "B9", "q": "Vì sao khi bảo quản thức ăn bao trong kho phải đặt trên kệ/pallet cách mặt đất và cách tường?", "o": ["Tránh hút ẩm từ nền và tường kho, giúp không khí lưu thông, ngăn nấm mốc và chuột bọ phá hoại.", "Để kho trông đẹp mắt hơn khi tham quan.", "Để thức ăn nhanh bị khô cứng hơn.", "Để dễ dàng tưới nước làm mát bao thức ăn."], "a": 0, "e": "Kê pallet cách nền 15–20 cm, cách tường 30–50 cm giúp chống ẩm mốc và thông thoáng."}, {"u": "B9", "q": "Bảo quản thức ăn chăn nuôi bằng silo (tháp chứa kín) có ưu điểm nổi bật nào?", "o": ["Chứa được số lượng lớn, tự động hóa nhập – xuất, kín đáo chống mưa nắng, chuột bọ, kiểm soát nhiệt độ – độ ẩm tốt.", "Chi phí đầu tư ban đầu cực thấp, phù hợp hộ nuôi 2–3 con gà.", "Chỉ dùng để chứa cỏ tươi chưa phơi.", "Không cần vệ sinh silo giữa các đợt chứa."], "a": 0, "e": "Silo là công nghệ bảo quản hiện đại quy mô công nghiệp/trang trại lớn, chống thất thoát và ẩm mốc hiệu quả."}, {"u": "B9", "q": "Nguyên tắc xuất kho thức ăn chăn nuôi đúng kĩ thuật là gì?", "o": ["Nhập trước – xuất trước (FIFO), kiểm tra hạn sử dụng và tình trạng bao bì định kì.", "Nhập sau – xuất trước để giữ bao cũ lại lâu hơn.", "Trộn lẫn thức ăn đã mốc với thức ăn mới để tiết kiệm.", "Xuất ngẫu nhiên bao nào gần cửa nhất bất kể ngày sản xuất."], "a": 0, "e": "Nguyên tắc FIFO (First In, First Out) tránh để thức ăn tồn đọng quá hạn, biến chất, mốc."}, {"u": "B9", "q": "Độc tố nguy hiểm thường sinh ra khi ngô, lạc, thức ăn hỗn hợp bị ẩm mốc là gì?", "o": ["Độc tố nấm mốc Aflatoxin (gây hại gan, giảm năng suất, có thể gây chết vật nuôi).", "Vitamin C tổng hợp.", "Acid lactic có lợi.", "Enzyme amylase tiêu hóa tinh bột."], "a": 0, "e": "Nấm mốc Aspergillus flavus sinh Aflatoxin rất độc cho gan gia súc, gia cầm."}, {"u": "B9", "q": "Thức ăn ủ chua đạt chất lượng tốt có dấu hiệu cảm quan như thế nào?", "o": ["Màu vàng xanh hoặc vàng rơm, mùi thơm chua nhẹ dễ chịu (mùi dưa chua), không nhớt, không mốc đen/trắng.", "Màu đen sẫm, mùi hôi thối nồng nặc, chảy nhớt.", "Khô giòn như rơm phơi nắng, không có mùi.", "Có nhiều đốm mốc xanh và mùi khai của amoniac."], "a": 0, "e": "Thức ăn ủ chua tốt: màu vàng xanh, mùi thơm chua dịu (acid lactic), pH ~4,0–4,5, không nhớt mốc."}, {"u": "B10", "q": "Trong thực hành ủ chua thức ăn xanh, vì sao phải cắt ngắn nguyên liệu (2–5 cm) và nén thật chặt?", "o": ["Để đẩy hết không khí ra ngoài tạo môi trường yếm khí tối đa cho vi khuẩn lactic phát triển, ngăn nấm mốc hiếu khí.", "Để vi khuẩn hiếu khí phát triển thật nhanh làm nóng hố ủ.", "Để cỏ nhanh bị khô thành cỏ khô.", "Để tăng lượng oxy hòa tan trong hố ủ."], "a": 0, "e": "Cắt ngắn + nén chặt = loại bỏ O₂ -> lên men lactic yếm khí thành công, không bị thối mốc."}, {"u": "B10", "q": "Trong quy trình ủ chua thức ăn xanh, việc bổ sung thêm rỉ mật đường (hoặc bột ngô/cám gạo) và một ít muối ăn (0,5%) nhằm mục đích gì?", "o": ["Cung cấp nguồn đường dễ lên men cho vi khuẩn lactic sinh acid nhanh và ức chế vi sinh vật gây thối.", "Làm tăng độ mặn để vật nuôi uống nhiều nước hơn.", "Tạo màu đen cho thức ăn ủ chua.", "Thay thế hoàn toàn việc đậy kín hố ủ."], "a": 0, "e": "Rỉ mật/cám cung cấp đường cho vi khuẩn lactic; muối ăn 0,5% giúp ức chế vi khuẩn có hại và tăng vị ngon."}, {"u": "B10", "q": "Khi chế biến thức ăn giàu tinh bột bằng phương pháp lên men (ủ men rượu/men vi sinh), yếu tố nào cần kiểm soát chặt chẽ?", "o": ["Độ ẩm nguyên liệu (khoảng 55–65%), nhiệt độ ủ (25–35°C) và thời gian ủ (24–48 giờ).", "Đun sôi liên tục ở 100°C trong suốt quá trình ủ.", "Phơi nguyên liệu dưới nắng gắt 45°C.", "Trộn thêm 20% muối ăn vào hỗn hợp."], "a": 0, "e": "Vi sinh vật lên men cần độ ẩm ~60% và nhiệt độ ấm 25–35°C; quá nóng sẽ làm chết men."}, {"u": "B10", "q": "Sau khi ủ chua thức ăn xanh đúng quy trình, sau khoảng bao lâu có thể mở ra cho gia súc nhai lại ăn?", "o": ["Khoảng 3 – 4 tuần (21 – 30 ngày).", "Sau đúng 2 giờ.", "Sau 1 ngày.", "Phải chờ đủ 1 năm."], "a": 0, "e": "Thức ăn ủ chua thường chín sau 21–30 ngày và có thể bảo quản sử dụng nhiều tháng nếu giữ kín."}, {"u": "B10", "q": "Khi lấy thức ăn ủ chua từ hố/túi cho trâu bò ăn hằng ngày, cần thao tác như thế nào để tránh hỏng phần còn lại?", "o": ["Lấy gọn từng lớp từ trên xuống (hoặc một mặt cắt), lấy xong lập tức nén lại và đậy/buộc thật kín miệng hố/túi.", "Mở tung toàn bộ hố ủ ra phơi thoáng cho bay hết mùi chua.", "Xới tung từ đáy hố lên trên cho đều.", "Đổ thêm nước lã vào hố sau mỗi lần lấy."], "a": 0, "e": "Tránh không khí (O₂) xâm nhập gây mốc hỏng lớp thức ăn còn lại."}, {"u": "B8", "q": "Ứng dụng công nghệ sinh học (enzyme tiêu hóa, chế phẩm probiotic/men vi sinh) trong sản xuất thức ăn chăn nuôi mang lại lợi ích gì?", "o": ["Tăng khả năng tiêu hóa hấp thu, cải thiện hệ vi sinh đường ruột, giảm mùi hôi chất thải và hạn chế dùng kháng sinh.", "Làm tăng lượng khí thải độc hại trong chuồng nuôi.", "Chỉ làm tăng giá thành mà không cải thiện năng suất.", "Tiêu diệt toàn bộ vi khuẩn có lợi trong dạ dày vật nuôi."], "a": 0, "e": "Enzyme + probiotic là xu hướng chăn nuôi công nghệ cao, an toàn sinh học và bền vững."}];
+
+const CN_FC = [{"c": "B7", "t": "Bài 7", "q": "1. Thức ăn chăn nuôi là gì? Vai trò của thức ăn đối với vật nuôi?", "a": "Là sản phẩm vật nuôi ăn, uống ở dạng tươi, sống hoặc đã qua chế biến. Vai trò: cung cấp năng lượng và chất dinh dưỡng để duy trì hoạt động sống và tạo ra các sản phẩm chăn nuôi (thịt, trứng, sữa...)."}, {"c": "B7", "t": "Bài 7", "q": "2. Thành phần dinh dưỡng của thức ăn gồm những gì?", "a": "Gồm <strong>nước</strong> và <strong>chất khô</strong> (protein, lipid, carbohydrate, khoáng chất và vitamin)."}, {"c": "B7", "t": "Bài 7", "q": "3. Kể tên 5 nhóm thức ăn theo thành phần dinh dưỡng và cho ví dụ mỗi nhóm.", "a": "(1) Giàu năng lượng (ngô, khoai, sắn, cám gạo); (2) Giàu protein (bột cá, khô dầu đậu tương); (3) Giàu chất xơ (cỏ voi, rơm rạ); (4) Giàu khoáng (bột xương, vỏ sò, premix khoáng); (5) Giàu vitamin (rau xanh, premix vitamin)."}, {"c": "B7", "t": "Bài 7", "q": "4. Nhu cầu dinh dưỡng của vật nuôi là gì? Gồm những loại nhu cầu nào?", "a": "Là lượng chất dinh dưỡng vật nuôi cần trong 1 ngày đêm gồm: <strong>Nhu cầu duy trì</strong> (duy trì sự sống) và <strong>Nhu cầu sản xuất</strong> (tăng trọng, đẻ trứng, tiết sữa, sinh sản)."}, {"c": "B7", "t": "Bài 7", "q": "5. Nhu cầu dinh dưỡng phụ thuộc vào những yếu tố nào?", "a": "Loài, giống, độ tuổi, giới tính, khối lượng, trạng thái sinh lí (mang thai, cho sữa), mục đích sản xuất và điều kiện môi trường."}, {"c": "B7", "t": "Bài 7", "q": "6. Phân biệt Tiêu chuẩn ăn và Khẩu phần ăn của vật nuôi.", "a": "• <strong>Tiêu chuẩn ăn:</strong> Quy định mức chất dinh dưỡng (năng lượng, protein, khoáng, vitamin) cần cho 1 vật nuôi/ngày đêm.<br>• <strong>Khẩu phần ăn:</strong> Là tiêu chuẩn ăn được <em>cụ thể hóa</em> bằng các loại thức ăn cụ thể với khối lượng, tỉ lệ xác định."}, {"c": "B7", "t": "Bài 7", "q": "7. Chỉ cung cấp thức ăn đủ cho nhu cầu duy trì có được không? Vì sao?", "a": "<strong>KHÔNG.</strong> Vì nếu chỉ đủ duy trì sự sống thì vật nuôi không thể tăng trọng, đẻ trứng hay tiết sữa → không có năng suất kinh tế."}, {"c": "B7", "t": "Bài 7", "q": "8. Nêu 3 nguyên tắc khi xây dựng khẩu phần ăn cho vật nuôi.", "a": "(1) Đảm bảo tính khoa học (đủ chất, cân đối dinh dưỡng); (2) Phù hợp đặc điểm tiêu hóa &amp; ngon miệng; (3) Tận dụng nguyên liệu sẵn có, tiết kiệm chi phí."}, {"c": "B7", "t": "Bài 7", "q": "9. Gà đẻ trứng vỏ mỏng dễ vỡ là thiếu chất gì? Khắc phục thế nào?", "a": "Thiếu <strong>Canxi (Ca)</strong>. Khắc phục: bổ sung bột xương, bột vỏ sò/ốc/trứng, calcium phosphate hoặc premix khoáng giàu Ca."}, {"c": "B8", "t": "Bài 8", "q": "10. Nêu 4 mục đích của việc chế biến thức ăn chăn nuôi.", "a": "(1) Tăng độ ngon miệng; (2) Tăng tỉ lệ tiêu hóa và hấp thu; (3) Khử bỏ chất độc hại/kháng dinh dưỡng; (4) Nâng cao giá trị dinh dưỡng và dễ bảo quản."}, {"c": "B8", "t": "Bài 8", "q": "11. Phân biệt 3 nhóm phương pháp chế biến: Vật lí, Hóa học, Sinh học.", "a": "• Vật lí: cắt, nghiền, nấu, rang, ép viên.<br>• Hóa học: kiềm hóa rơm bằng urê/vôi.<br>• Sinh học: ủ chua (lactic), ủ men tinh bột (vi sinh vật)."}, {"c": "B8", "t": "Bài 8", "q": "12. Nêu quy trình cơ bản của dây chuyền sản xuất thức ăn hỗn hợp công nghiệp.", "a": "Tiếp nhận nguyên liệu → Làm sạch → Nghiền nhỏ → Cân định lượng tự động → Phối trộn đều → Ép viên → Làm nguội/sàng → Đóng bao."}, {"c": "B8", "t": "Bài 8", "q": "13. Công nghệ vi sinh trong chế biến thức ăn mang lại lợi ích nổi bật nào?", "a": "Biến đổi thức ăn nghèo protein thành thức ăn <strong>giàu protein</strong>, tăng vitamin/enzyme tiêu hóa và bổ sung lợi khuẩn bảo vệ đường ruột vật nuôi."}, {"c": "B8", "t": "Bài 8", "q": "14. Ưu điểm của chế biến thức ăn bằng dây chuyền tự động công nghiệp?", "a": "Tạo ra thức ăn có tỉ lệ dinh dưỡng cân đối, đồng đều, năng suất rất cao, đảm bảo vệ sinh an toàn thực phẩm cho vật nuôi."}, {"c": "B8", "t": "Bài 8", "q": "15. Trình bày nguyên lí và lợi ích của công nghệ lên men lỏng cho lợn.", "a": "Trộn thức ăn với nước + vi khuẩn lactic lên men tự động trong bồn, bơm qua đường ống vào máng. Lợi ích: tăng tiêu hóa, giảm bụi, tăng miễn dịch đường ruột, giảm chi phí nhân công."}, {"c": "B8", "t": "Bài 8", "q": "16. Vì sao phải băm nhỏ hoặc kiềm hóa rơm rạ bằng urê trước khi cho trâu bò ăn?", "a": "Vì rơm rạ cứng, nhiều xơ khó tiêu và nghèo đạm; băm nhỏ giúp dễ ăn, kiềm hóa bằng urê làm mềm cấu trúc xơ và bổ sung thêm nguồn đạm cho vi sinh vật dạ cỏ."}, {"c": "B8", "t": "Bài 8", "q": "17. Vì sao đậu tương sống và củ sắn tươi cần qua xử lí nhiệt hoặc phơi khô trước khi cho lợn ăn?", "a": "Để khử chất kháng dinh dưỡng (chất ức chế trypsin trong đậu tương sống) và độc tố HCN (trong vỏ/nhựa sắn tươi)."}, {"c": "B9", "t": "Bài 9", "q": "18. Nêu 3 ý nghĩa quan trọng của việc bảo quản thức ăn chăn nuôi.", "a": "(1) Giữ nguyên giá trị dinh dưỡng, hạn chế hư hỏng nấm mốc, an toàn vật nuôi; (2) Dự trữ thức ăn chủ động trong thời gian cho phép; (3) Tiết kiệm chi phí chăn nuôi."}, {"c": "B9", "t": "Bài 9", "q": "19. Cơ chế của phương pháp làm khô thức ăn là gì? Có làm suy giảm chút dinh dưỡng nào không?", "a": "Giảm độ ẩm xuống thấp (12–14%) để kìm hãm VSV phân giải, dự trữ lâu dài. Lưu ý: phơi sấy ở nhiệt độ cao vẫn có thể làm suy giảm nhẹ một số vitamin nhạy nhiệt (như vitamin A, C)."}, {"c": "B9", "t": "Bài 9", "q": "20. Nêu các yêu cầu bắt buộc khi bảo quản thức ăn trong kho.", "a": "Kho khô ráo, thoáng mát, chống dột/chuột bọ; khử trùng sát khuẩn định kì; bao thức ăn đặt trên kệ cách nền &amp; tường; xuất kho theo nguyên tắc nhập trước – xuất trước."}, {"c": "B9", "t": "Bài 9", "q": "21. So sánh bảo quản bằng Silo tự động và Kho bảo quản truyền thống.", "a": "Silo kín hoàn toàn, tích hợp cảm biến nhiệt độ–độ ẩm tự động thông gió, chống chuột mọt tuyệt đối và xuất nhập liệu cơ giới hóa nhanh hơn kho truyền thống."}, {"c": "B9", "t": "Bài 10", "q": "22. Trình bày đủ 4 bước của Quy trình ủ chua thức ăn thô xanh cho bò.", "a": "B1: Cắt ngắn cỏ/thân ngô 3–5 cm, phơi tái (ẩm ~65–70%).<br>B2: Trộn đều với <strong>2% đường/rỉ mật + 0,5% muối ăn</strong>.<br>B3: Nén thật chặt vào hố/túi nilon đuổi hết khí, đậy/buộc kín.<br>B4: Ủ <strong>3–4 tuần</strong> mở lấy theo từng lớp rồi đậy kín; dùng trong <strong>3–5 tháng</strong>."}, {"c": "B9", "t": "Bài 10", "q": "23. Trình bày các bước cơ bản của Quy trình ủ men tinh bột cho lợn.", "a": "B1: Chuẩn bị bột ngô/cám gạo/sắn.<br>B2: Trộn men giống theo tỉ lệ <strong>1 kg men / 200 kg thức ăn</strong>.<br>B3: Thêm nước sạch vừa ẩm, trộn đều, ủ kín 24–48 giờ đến khi thơm dịu rồi cho ăn."}, {"c": "B9", "t": "Bài 10", "q": "24. Tại sao khi ủ chua phải nén thật chặt và bổ sung đường/rỉ mật?", "a": "Nén chặt để loại bỏ oxy (tạo môi trường yếm khí); bổ sung 2% đường/rỉ mật cung cấp thức ăn cho vi khuẩn lactic phát triển nhanh sinh acid lactic hạ pH, chống thối mốc."}, {"c": "B9", "t": "Bài 10", "q": "25. Đề xuất giải pháp tận dụng phụ phẩm nông nghiệp ở địa phương làm thức ăn chăn nuôi hiệu quả.", "a": "Tận dụng rơm rạ, thân cây ngô, bã sắn, cám gạo → áp dụng <strong>ủ chua</strong> (cho bò) hoặc <strong>ủ men vi sinh / lên men lỏng</strong> (cho lợn) giúp giảm chi phí thức ăn 20–30% và giảm ô nhiễm đốt rơm rạ."}, {"c": "B7", "t": "Bài 7", "q": "26. Phân biệt nhu cầu duy trì và nhu cầu sản xuất của vật nuôi?", "a": "<strong>Nhu cầu duy trì:</strong> dinh dưỡng để giữ thân nhiệt, hô hấp, tuần hoàn, duy trì sự sống (không tăng/giảm khối lượng). <strong>Nhu cầu sản xuất:</strong> dinh dưỡng để tạo thịt, trứng, sữa, sinh sản, cày kéo."}, {"c": "B7", "t": "Bài 7", "q": "27. Nêu 5 nhóm thức ăn chăn nuôi phân loại theo thành phần dinh dưỡng chủ yếu?", "a": "(1) Giàu năng lượng (ngô, cám, sắn); (2) Giàu protein (bột cá, khô dầu đậu tương); (3) Thô xanh/giàu xơ (cỏ, rơm); (4) Giàu khoáng (bột xương, vỏ sò, muối); (5) Giàu vitamin & phụ gia."}, {"c": "B7", "t": "Bài 7", "q": "28. Tiêu chuẩn ăn thường được biểu thị bằng những chỉ tiêu dinh dưỡng nào?", "a": "Năng lượng trao đổi (ME, kcal/ngày), Protein thô (g hoặc %), các amino acid thiết yếu (lysine, methionine), khoáng (Ca, P), vitamin và chất khô."}, {"c": "B7", "t": "Bài 7", "q": "29. Vì sao gia súc nhai lại (trâu, bò) tiêu hóa được rơm rạ, cỏ già còn lợn, gà thì không?", "a": "Vì trâu, bò có dạ dày 4 túi (đặc biệt là <strong>dạ cỏ</strong> chứa hệ vi sinh vật tiết enzyme cellulase phân giải chất xơ cellulose)."}, {"c": "B8", "t": "Bài 8", "q": "30. Phân biệt thức ăn hỗn hợp hoàn chỉnh và thức ăn đậm đặc?", "a": "<strong>Hỗn hợp hoàn chỉnh:</strong> đủ mọi chất, cho ăn trực tiếp. <strong>Đậm đặc:</strong> giàu đạm, khoáng, vitamin -> phải trộn thêm ngô, cám, sắn mới cho ăn."}, {"c": "B8", "t": "Bài 8", "q": "31. Kể tên 5 bước chính trong dây chuyền sản xuất thức ăn hỗn hợp dạng viên công nghiệp?", "a": "(1) Tiếp nhận & làm sạch nguyên liệu → (2) Cân định lượng & nghiền nhỏ → (3) Phối trộn đều → (4) Hấp hơi nước & ép viên → (5) Làm nguội, sàng lọc & đóng bao."}, {"c": "B8", "t": "Bài 8", "q": "32. Vì sao phải rang/hấp chín hạt đậu tương trước khi làm thức ăn cho lợn, gà?", "a": "Để <strong>phá hủy chất kháng dinh dưỡng</strong> (chất ức chế enzyme trypsin) giúp vật nuôi tiêu hóa protein hiệu quả, không bị rối loạn tiêu hóa."}, {"c": "B8", "t": "Bài 8", "q": "33. Ủ rơm khô với urê (kiềm hóa) mang lại 2 lợi ích chính nào cho trâu bò?", "a": "(1) Làm mềm vách tế bào xơ (phá vỡ liên kết lignin–cellulose) giúp tăng tỉ lệ tiêu hóa; (2) Bổ sung nguồn đạm phi protein (NPN) cho vi sinh vật dạ cỏ tổng hợp protein."}, {"c": "B9", "t": "Bài 9", "q": "34. Kể tên 3 phương pháp bảo quản thức ăn chăn nuôi phổ biến nhất hiện nay?", "a": "(1) Bảo quản khô (phơi/sấy khô < 13–14% ẩm, để kho/silo); (2) Bảo quản lạnh; (3) Bảo quản bằng phương pháp ủ chua (lên men lactic yếm khí)."}, {"c": "B9", "t": "Bài 9", "q": "35. Nêu 4 yêu cầu kĩ thuật khi bảo quản thức ăn đóng bao trong kho?", "a": "(1) Kho khô ráo, thoáng mát, chống dột/ẩm; (2) Kê trên kệ/pallet cách nền và cách tường; (3) Thực hiện nguyên tắc nhập trước – xuất trước (FIFO); (4) Phòng chống chuột bọ, sâu mọt, kiểm tra định kì."}, {"c": "B9", "t": "Bài 9", "q": "36. Tác hại của việc cho vật nuôi ăn thức ăn bị ẩm mốc?", "a": "Nấm mốc làm giảm giá trị dinh dưỡng và sinh ra <strong>độc tố nấm mốc (như Aflatoxin)</strong> gây tổn thương gan, suy giảm miễn dịch, còi cọc, thậm chí gây ngộ độc chết vật nuôi."}, {"c": "B9", "t": "Bài 9", "q": "37. Ưu điểm của bảo quản thức ăn trong silo (tháp chứa kín) ở trang trại công nghiệp?", "a": "Chứa khối lượng lớn, tự động hóa nạp – xuất nối trực tiếp hệ thống cho ăn, chống ẩm mốc/chuột bọ tuyệt đối, tiết kiệm diện tích và nhân công."}, {"c": "B10", "t": "Bài 10", "q": "38. Nêu 5 bước của quy trình thực hành ủ chua thức ăn xanh (cỏ voi, thân ngô)?", "a": "(1) Thu hoạch & phơi héo nhẹ (độ ẩm ~65–70%); (2) Cắt ngắn 2–5 cm; (3) Trộn phụ gia (rỉ mật/bột ngô 3–5% + muối ăn 0,5%); (4) Cho vào túi/hố ủ, nén thật chặt đẩy hết khí; (5) Đậy/buộc kín, ủ 21–30 ngày."}, {"c": "B10", "t": "Bài 10", "q": "39. Dấu hiệu nhận biết mẻ thức ăn ủ chua thành công và mẻ bị hỏng?", "a": "<strong>Thành công:</strong> màu vàng xanh/vàng rơm, mùi thơm chua nhẹ (dưa chua), pH ~4,0–4,5, không nhớt mốc. <strong>Hỏng:</strong> màu đen nâu, mùi hôi thối/khai, chảy nhớt, có mốc trắng/xanh -> tuyệt đối không cho ăn."}, {"c": "B10", "t": "Bài 10", "q": "40. Vì sao trong thực hành ủ chua không được để nguyên liệu quá ướt (>80% ẩm) hoặc nén lỏng tay?", "a": "Quá ướt dễ sinh nước rỉ, lên men thối (vi khuẩn butyric); nén lỏng còn nhiều không khí (O₂) làm nấm mốc hiếu khí phát triển gây hỏng toàn bộ mẻ ủ."}];
+const CN_TF = [{"b": "Bài 7 — Thức ăn & Nhu cầu dinh dưỡng", "passage": "Khi nói về thức ăn và nhu cầu dinh dưỡng của vật nuôi:", "items": [{"t": "Thức ăn cung cấp năng lượng cho cơ thể và nguyên liệu tạo các sản phẩm chăn nuôi.", "a": true, "e": "Đúng."}, {"t": "Thành phần dinh dưỡng có trong thức ăn gồm nước và chất khô.", "a": true, "e": "Đúng."}, {"t": "Bột vỏ tôm, vỏ cua, vỏ ốc, vỏ trứng, bột xương, premix là thức ăn chứa nhiều khoáng chất cho vật nuôi.", "a": true, "e": "Đúng."}, {"t": "Chỉ cần cung cấp thức ăn đủ đáp ứng nhu cầu duy trì hoạt động sống của vật nuôi là đủ.", "a": false, "e": "Sai — Phải đáp ứng cả nhu cầu duy trì VÀ nhu cầu sản xuất."}]}, {"b": "Bài 7 — Tiêu chuẩn ăn & Khẩu phần ăn", "passage": "Khi nói về tiêu chuẩn ăn và khẩu phần ăn của vật nuôi:", "items": [{"t": "Tiêu chuẩn ăn chỉ là lượng thức ăn để duy trì sự sống, không tính đến sản xuất.", "a": false, "e": "Sai — Tiêu chuẩn ăn đáp ứng đủ nhu cầu dinh dưỡng (cả duy trì và sản xuất)."}, {"t": "Khẩu phần ăn là tiêu chuẩn ăn được cụ thể hóa bằng các loại thức ăn cụ thể với khối lượng, tỉ lệ xác định.", "a": true, "e": "Đúng."}, {"t": "Xây dựng khẩu phần ăn cần chú ý tính khoa học và tính kinh tế để vật nuôi phát triển tốt.", "a": true, "e": "Đúng."}, {"t": "Khẩu phần ăn của mọi độ tuổi lợn đều giống hệt nhau về tỉ lệ protein và năng lượng.", "a": false, "e": "Sai — Nhu cầu dinh dưỡng thay đổi theo độ tuổi, giai đoạn sinh trưởng."}]}, {"b": "Bài 8 — Công nghệ cao chế biến thức ăn", "passage": "Khi nói về ứng dụng công nghệ cao trong chế biến thức ăn chăn nuôi:", "items": [{"t": "Chế biến thức ăn nhờ công nghệ vi sinh giúp biến đổi thức ăn nghèo protein thành thức ăn giàu protein.", "a": true, "e": "Đúng."}, {"t": "Chế biến thức ăn bằng dây chuyền tự động quy mô công nghiệp tạo ra thức ăn có tỉ lệ dinh dưỡng cân đối, an toàn.", "a": true, "e": "Đúng."}, {"t": "Chỉ cần nghiền ngô, khoai, sắn trên dây chuyền cơ học sẽ tự biến đổi chúng thành thức ăn giàu protein.", "a": false, "e": "Sai — Nghiền cơ học chỉ thay đổi kích thước (vật lí), không tăng hàm lượng protein."}, {"t": "Các loại phụ phẩm sau khi nghiền có thể phối trộn, ép viên và đóng gói theo dây chuyền công nghiệp.", "a": true, "e": "Đúng."}]}, {"b": "Bài 9 — Bảo quản trong kho", "passage": "Khi nói về phương pháp bảo quản thức ăn chăn nuôi trong kho:", "items": [{"t": "Kho bảo quản thức ăn chỉ cần rộng rãi, không cần quan tâm đến độ ẩm hay chuột bọ.", "a": false, "e": "Sai — Phải khô ráo, thoáng mát, chống ẩm, chống chuột bọ và côn trùng."}, {"t": "Cần tổ chức khử trùng, sát khuẩn định kì kho bảo quản thức ăn chăn nuôi.", "a": true, "e": "Đúng."}, {"t": "Các bao thức ăn nên xếp lên kệ/pallet cách mặt đất và cách tường để tránh hút ẩm mốc.", "a": true, "e": "Đúng."}, {"t": "Bảo quản thức ăn tốt sẽ giúp giữ được giá trị dinh dưỡng và tiết kiệm chi phí chăn nuôi.", "a": true, "e": "Đúng."}]}, {"b": "Bài 9 & 10 — Làm khô & Ủ chua", "passage": "Khi nói về bảo quản thức ăn bằng cách làm khô và ủ chua:", "items": [{"t": "Hoạt động làm khô giúp giảm độ ẩm, kìm hãm quá trình phân giải của vi sinh vật trong thức ăn.", "a": true, "e": "Đúng."}, {"t": "Các loại thức ăn giàu chất xơ như cỏ, rơm có thể bảo quản lâu dài bằng cách làm khô.", "a": true, "e": "Đúng."}, {"t": "Phương pháp làm khô tuyệt đối không bao giờ làm suy giảm bất kỳ vitamin nào trong thức ăn.", "a": false, "e": "Sai — Phơi nắng hoặc sấy nhiệt cao vẫn làm hao hụt một số vitamin nhạy nhiệt."}, {"t": "Ủ chua thức ăn thô xanh cho bò cần bổ sung 2% đường/rỉ mật, 0,5% muối ăn, nén chặt và ủ kín 3–4 tuần.", "a": true, "e": "Đúng."}]}, {"b": "Bài 7 — Phân loại Thức ăn & Khẩu phần ăn", "passage": "Một trang trại chăn nuôi lợn thịt đang phối trộn khẩu phần ăn từ ngô, cám gạo, khô dầu đậu tương, bột cá và premix khoáng – vitamin.", "items": [{"t": "Ngô và cám gạo thuộc nhóm thức ăn giàu năng lượng (giàu tinh bột).", "e": "Đúng.", "a": true}, {"t": "Khô dầu đậu tương và bột cá thuộc nhóm thức ăn giàu protein.", "e": "Đúng.", "a": true}, {"t": "Khẩu phần ăn của lợn con mới cai sữa và lợn thịt giai đoạn vỗ béo là hoàn toàn giống nhau.", "e": "Sai: mỗi giai đoạn sinh lí/lứa tuổi có tiêu chuẩn ăn và khẩu phần ăn khác nhau.", "a": false}, {"t": "Premix khoáng – vitamin bổ sung các chất vi lượng giúp tăng sức đề kháng và tốc độ tăng trưởng.", "e": "Đúng.", "a": true}]}, {"b": "Bài 8 — Sản xuất Thức ăn Hỗn hợp Công nghiệp", "passage": "Xét quy trình sản xuất thức ăn hỗn hợp hoàn chỉnh dạng viên tại nhà máy thức ăn chăn nuôi:", "items": [{"t": "Thức ăn hỗn hợp hoàn chỉnh có thể dùng cho vật nuôi ăn trực tiếp mà không cần phối trộn thêm ngô, cám.", "e": "Đúng.", "a": true}, {"t": "Công đoạn ép viên giúp hạn chế vật nuôi chọn lọc thức ăn, giảm rơi vãi và tăng hiệu quả sử dụng thức ăn.", "e": "Đúng.", "a": true}, {"t": "Trong sản xuất thức ăn chăn nuôi, người ta không cần làm nguội viên thức ăn sau khi ép nóng mà đóng bao kín ngay lập tức.", "e": "Sai: đóng bao khi còn nóng sẽ đọng hơi nước gây ẩm mốc nhanh chóng -> bắt buộc phải làm nguội.", "a": false}, {"t": "Ứng dụng enzyme tiêu hóa và chế phẩm vi sinh (probiotic) giúp tăng khả năng hấp thu và giảm ô nhiễm môi trường chăn nuôi.", "e": "Đúng.", "a": true}]}, {"b": "Bài 8 — Chế biến Thức ăn bằng Nhiệt, Kiềm hóa & Sinh học", "passage": "Xét các phương pháp chế biến thức ăn chăn nuôi ở quy mô nông hộ và trang trại:", "items": [{"t": "Rang hoặc hấp chín hạt đậu tương giúp khử chất kháng dinh dưỡng, tăng hiệu quả sử dụng protein cho lợn, gà.", "e": "Đúng.", "a": true}, {"t": "Ủ rơm khô với dung dịch urê giúp làm mềm xơ và bổ sung đạm phi protein cho trâu, bò.", "e": "Đúng.", "a": true}, {"t": "Đường hóa thức ăn giàu tinh bột giúp chuyển hóa một phần tinh bột thành đường, làm thức ăn thơm ngon và dễ tiêu hóa hơn.", "e": "Đúng.", "a": true}, {"t": "Thức ăn ủ urê rất thích hợp để làm thức ăn chính cho gà con và lợn sữa.", "e": "Sai: thức ăn ủ urê chỉ dùng cho gia súc nhai lại (trâu, bò, dê), có thể gây ngộ độc cho lợn, gà.", "a": false}]}, {"b": "Bài 9 — Bảo quản Thức ăn Chăn nuôi (Kho & Silo)", "passage": "Một trang trại chăn nuôi gà công nghiệp nhập 10 tấn thức ăn hỗn hợp đóng bao và có hệ thống silo chứa cám.", "items": [{"t": "Độ ẩm an toàn của thức ăn tinh dạng khô khi đưa vào bảo quản cần ở mức dưới 13–14%.", "e": "Đúng.", "a": true}, {"t": "Bao thức ăn trong kho cần được kê trên pallet cách nền và cách tường để chống ẩm mốc.", "e": "Đúng.", "a": true}, {"t": "Nên áp dụng nguyên tắc xuất kho “nhập sau – xuất trước” để bao cũ nằm yên dưới đáy kho.", "e": "Sai: phải áp dụng “nhập trước – xuất trước” (FIFO) để tránh quá hạn, ẩm mốc.", "a": false}, {"t": "Bảo quản thức ăn trong silo kín giúp tự động hóa khâu cho ăn và hạn chế tối đa chuột bọ, ẩm mốc.", "e": "Đúng.", "a": true}]}, {"b": "Bài 10 — Thực hành Ủ chua Thức ăn Xanh", "passage": "Nhóm học sinh thực hành ủ chua thân cây ngô sau thu hoạch bắp để dự trữ thức ăn mùa đông cho bò sữa:", "items": [{"t": "Cần cắt ngắn thân cây ngô kích thước khoảng 2–5 cm để dễ nén chặt và tăng diện tích tiếp xúc với vi khuẩn lactic.", "e": "Đúng.", "a": true}, {"t": "Bổ sung rỉ mật đường (hoặc bột ngô/cám gạo) nhằm cung cấp nguồn đường cho vi khuẩn lactic lên men tạo acid nhanh.", "e": "Đúng.", "a": true}, {"t": "Quá trình ủ chua cần mở nắp hố ủ mỗi ngày để đảo trộn cho nhiều oxy vào bên trong.", "e": "Sai: ủ chua là lên men YẾM KHÍ, phải nén thật chặt và đậy kín tuyệt đối trong suốt 21–30 ngày.", "a": false}, {"t": "Thức ăn ủ chua đạt chuẩn có màu vàng xanh, mùi thơm chua dịu, không nhớt và không có nấm mốc.", "e": "Đúng.", "a": true}]}];
+function renderCnFc(f){
+  const list = f==='all'?CN_FC:CN_FC.filter(x=>x.c===f);
+  document.getElementById('cnFcList').innerHTML=list.map(it=>`<div class="fc-card" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;gap:8px;"><div class="fc-q">${it.q}</div><span class="badge">${it.t}</span></div><div class="fc-hint">Bấm để mở đáp án trả lời miệng...</div><div class="fc-a">${it.a}</div></div>`).join('');
+}
+let cnAns={};
+function renderCnMcq(){
+  cnAns={}; document.getElementById('cnScore').textContent='';
+  const L=['A','B','C','D'];
+  document.getElementById('cnMcqList').innerHTML=CN_MCQ.map((it,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${i+1}: ${it.q}</div><span class="badge">${it.u}</span></div><div class="opts">${it.o.map((op,oi)=>`<button class="opt-btn" id="cm-${i}-${oi}" onclick="pickCn(${i},${oi})"><strong>${L[oi]}.</strong> ${op}</button>`).join('')}</div><div class="explain" id="ce-${i}"></div></div>`).join('');
+}
+function pickCn(q,o){cnAns[q]=o;for(let i=0;i<4;i++){const el=document.getElementById(`cm-${q}-${i}`);el.classList.remove('selected','correct','wrong');if(i===o)el.classList.add('selected');}}
+function gradeCnMcq(){
+  let ok=0;const L=['A','B','C','D'];
+  CN_MCQ.forEach((it,i)=>{const p=cnAns[i];for(let j=0;j<4;j++){const el=document.getElementById(`cm-${i}-${j}`);el.classList.remove('selected','correct','wrong');if(j===it.a)el.classList.add('correct');else if(j===p)el.classList.add('wrong');}if(p===it.a)ok++;const e=document.getElementById(`ce-${i}`);e.innerHTML=`<strong>${L[it.a]}:</strong> ${it.e}`;e.classList.add('show');});
+  document.getElementById('cnScore').textContent=`Đúng ${ok}/${CN_MCQ.length} (${(ok*10/CN_MCQ.length).toFixed(1)}/10đ)`;
+}
+const tfPicks={};
+function renderCnTf(){
+  document.getElementById('cnTfList').innerHTML=CN_TF.map((q,qi)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${qi+1}</div><span class="badge">${q.b}</span></div><div class="passage">${q.passage}</div>${q.items.map((it,ii)=>{const k=`cn-${qi}-${ii}`;return `<div class="tf-row"><div class="tf-text"><strong>${['a','b','c','d'][ii]})</strong> ${it.t}<div class="explain" id="exp-${k}"></div></div><div class="tf-btns"><button class="tf-btn" id="btn-${k}-T" onclick="pickTf('${k}',true)">Đúng</button><button class="tf-btn" id="btn-${k}-F" onclick="pickTf('${k}',false)">Sai</button></div></div>`;}).join('')}</div>`).join('');
+}
+function pickTf(k,v){tfPicks[k]=v;document.getElementById(`btn-${k}-T`).className='tf-btn'+(v===true?' sel':'');document.getElementById(`btn-${k}-F`).className='tf-btn'+(v===false?' sel':'');}
+function gradeCnTf(){
+  let sc=0,r=0;const S=[0,0.1,0.25,0.5,1.0];
+  CN_TF.forEach((q,qi)=>{let qr=0;q.items.forEach((it,ii)=>{const k=`cn-${qi}-${ii}`,p=tfPicks[k],bT=document.getElementById(`btn-${k}-T`),bF=document.getElementById(`btn-${k}-F`);bT.className='tf-btn';bF.className='tf-btn';if(it.a)bT.classList.add('ok');else bF.classList.add('ok');if(p!==undefined&&p!==it.a){if(p)bT.classList.add('no');else bF.classList.add('no');}if(p===it.a){qr++;r++;}const e=document.getElementById(`exp-${k}`);e.innerHTML=it.e;e.classList.add('show');});sc+=S[qr];});
+  document.getElementById('cnTfScore').textContent=`Đúng ${r}/${CN_TF.length*4} ý • Điểm: ${sc.toFixed(2)}/${CN_TF.length}.00đ`;
+}
+function resetCnTf(){Object.keys(tfPicks).forEach(k=>delete tfPicks[k]);document.getElementById('cnTfScore').textContent='';renderCnTf();}
+renderCnFc('all'); renderCnMcq(); renderCnTf();
+
+renderTabs();
+
+
+// === BOTANICAL MULTI-TAB COLOR + MOBILE SUPER-TOOLKIT ===
+(function(){
+  const PAGE_KEY = 'antila_v3_' + (location.pathname.split('/').pop() || 'study');
+  const IS_EN = PAGE_KEY.toLowerCase().includes('tieng_anh');
+  let starred = new Set(JSON.parse(localStorage.getItem(PAGE_KEY + '_stars') || '[]'));
+  let onlyStarred = false;
+  let fontScale = parseFloat(localStorage.getItem('antila_font_scale') || '1');
+  if (fontScale >= 0.85 && fontScale <= 1.3) document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  // 1. Scroll progress bar
+  const prog = document.createElement('div');
+  prog.id = 'scrollProg';
+  document.body.prepend(prog);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+  }, { passive: true });
+
+  // 2. Wrap all tables in responsive scroll container
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('tbl-scroll')) {
+      const w = document.createElement('div');
+      w.className = 'tbl-scroll';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    }
+  });
+
+  // 3. Upgrade renderTabs & switchTab so each tab gets its own unique color theme!
+  function applyTabTheme(id) {
+    const idx = Math.max(0, (typeof TABS !== 'undefined' ? TABS.findIndex(t => t.id === id) : 0));
+    document.body.setAttribute('data-tab-theme', String(idx % 6));
+    const bar = document.getElementById('tabsBar');
+    if (bar && typeof TABS !== 'undefined') {
+      bar.innerHTML = TABS.map((t, i) =>
+        `<button class="tab-btn ${activeTab===t.id?'active':''}" data-ti="${i%6}" onclick="switchTab('${t.id}')"><span class="tab-dot"></span>${t.label}</button>`
+      ).join('');
+      const act = bar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    setTimeout(() => { decorateCards(); applyFilters(); }, 40);
+  }
+  const origSwitch = window.switchTab;
+  window.switchTab = function(id) {
+    if (origSwitch) origSwitch(id);
+    applyTabTheme(id);
+  };
+  window.renderTabs = function() { applyTabTheme(activeTab); };
+
+  // 4. Inject Study HUD (Search + Font A-/A+ + Star Filter + Focus Drill + Timer)
+  const mainEl = document.querySelector('main');
+  const hud = document.createElement('div');
+  hud.className = 'study-hud';
+  hud.innerHTML = `
+    <div class="hud-search">
+      <span>🔍</span>
+      <input id="hudSearchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa, công thức trong tab này..." autocomplete="off">
+      <span id="hudMatchCount" style="font-size:.75rem;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <button class="hud-pill" id="hudStarBtn" onclick="window._toggleStarFilter()">⭐ Đã lưu (<span id="starCount">${starred.size}</span>)</button>
+    <button class="hud-pill" onclick="window._openFocusDrill()">🎯 Luyện từng câu</button>
+    <button class="hud-pill" id="hudTimerBtn" onclick="window._openTimer()">⏱ <span id="hudTimerLbl">15:00</span></button>
+    <button class="hud-pill" onclick="window._stepFont(-0.08)">A-</button>
+    <button class="hud-pill" onclick="window._stepFont(0.08)">A+</button>
+  `;
+  if (mainEl) mainEl.prepend(hud);
+
+  // 5. Inject Fixed Bottom Mobile Action Dock
+  const dock = document.createElement('nav');
+  dock.className = 'mobile-dock';
+  dock.innerHTML = `
+    <button class="dock-btn" onclick="document.getElementById('hudSearchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🔍</span>Tìm</button>
+    <button class="dock-btn" id="dockStar" onclick="window._toggleStarFilter()"><span class="ic">⭐</span>Đã lưu</button>
+    <button class="dock-btn" onclick="window._openFocusDrill()"><span class="ic">🎯</span>Từng câu</button>
+    <button class="dock-btn" onclick="window._openTimer()"><span class="ic">⏱️</span>Đồng hồ</button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⬆️</span>Lên đầu</button>
+  `;
+  document.body.appendChild(dock);
+
+  // 6. Inject Timer Modal + Focus Drill Modal
+  const modalWrap = document.createElement('div');
+  modalWrap.innerHTML = `
+    <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:1.05rem;font-weight:800">⏱️ Đồng Hồ Ôn Thi & Đếm Ngược</h2>
+          <button class="btn" onclick="document.getElementById('timerModal').classList.remove('show')">✕</button>
+        </div>
+        <div class="timer-display" id="timerBig">15:00</div>
+        <div class="filter-bar" style="justify-content:center">
+          <button class="btn" onclick="window._setTimer(900)">15 phút (KT 15p)</button>
+          <button class="btn" onclick="window._setTimer(1500)">25 phút (Pomodoro)</button>
+          <button class="btn" onclick="window._setTimer(2700)">45 phút (Cuối kì)</button>
+          <button class="btn" onclick="window._setTimer(0)">Bấm giờ tăng</button>
+        </div>
+        <div class="filter-bar" style="justify-content:center;margin-top:10px">
+          <button class="btn btn-main" id="timerToggleBtn" onclick="window._toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="window._resetTimer()">↻ Đặt lại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="focusModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card" id="focusCardBody"></div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  // 7. Decorate every .q-box and .fc with Bookmark ⭐ and Speak 🔊 buttons
+  function getItemId(el, idx) {
+    const t = (el.querySelector('.q-title, .fc-q') || el).textContent.trim().slice(0, 55);
+    return activeTab + '::' + t;
+  }
+  function decorateCards() {
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+      if (el.dataset.decorated === '1') return;
+      el.dataset.decorated = '1';
+      const id = getItemId(el, idx);
+      el.dataset.starId = id;
+      if (starred.has(id)) el.classList.add('is-starred');
+      const head = el.querySelector('.q-head, .fc-q');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'q-tools';
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'q-mini-btn star' + (starred.has(id) ? ' on' : '');
+      starBtn.title = 'Đánh dấu câu cần học lại';
+      starBtn.textContent = starred.has(id) ? '★' : '☆';
+      starBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (starred.has(id)) { starred.delete(id); el.classList.remove('is-starred'); starBtn.classList.remove('on'); starBtn.textContent = '☆'; }
+        else { starred.add(id); el.classList.add('is-starred'); starBtn.classList.add('on'); starBtn.textContent = '★'; }
+        localStorage.setItem(PAGE_KEY + '_stars', JSON.stringify([...starred]));
+        document.getElementById('starCount').textContent = starred.size;
+        if (onlyStarred) applyFilters();
+      };
+      const spkBtn = document.createElement('button');
+      spkBtn.type = 'button';
+      spkBtn.className = 'q-mini-btn';
+      spkBtn.title = 'Đọc câu hỏi bằng giọng nói';
+      spkBtn.textContent = '🔊';
+      spkBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const txt = (el.querySelector('.q-title, .fc-q') || el).textContent.replace(/[★☆🔊]/g, '').trim();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = IS_EN ? 'en-US' : 'vi-VN';
+        u.rate = IS_EN ? 0.95 : 1.05;
+        window.speechSynthesis.speak(u);
+      };
+      tools.appendChild(spkBtn);
+      tools.appendChild(starBtn);
+      head.appendChild(tools);
+    });
+  }
+
+  // Observe dynamic re-renders inside panels (e.g. MCQ filter buttons)
+  const obs = new MutationObserver(() => { decorateCards(); });
+  if (mainEl) obs.observe(mainEl, { childList: true, subtree: true });
+
+  // 8. Real-time Search & Star Filter
+  function applyFilters() {
+    const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    if (!nodes.length) {
+      document.getElementById('hudMatchCount').textContent = '';
+      return;
+    }
+    let vis = 0;
+    nodes.forEach(n => {
+      const okQ = !q || n.textContent.toLowerCase().includes(q);
+      const okS = !onlyStarred || n.classList.contains('is-starred');
+      if (okQ && okS) { n.classList.remove('hidden-by-filter'); vis++; }
+      else { n.classList.add('hidden-by-filter'); }
+    });
+    document.getElementById('hudMatchCount').textContent = (q || onlyStarred) ? `${vis}/${nodes.length}` : `${nodes.length} mục`;
+  }
+  document.getElementById('hudSearchInput')?.addEventListener('input', applyFilters);
+
+  window._toggleStarFilter = function() {
+    onlyStarred = !onlyStarred;
+    document.getElementById('hudStarBtn').classList.toggle('on', onlyStarred);
+    document.getElementById('dockStar').classList.toggle('on', onlyStarred);
+    applyFilters();
+  };
+
+  window._stepFont = function(delta) {
+    fontScale = Math.max(0.85, Math.min(1.28, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    localStorage.setItem('antila_font_scale', fontScale);
+  };
+
+  // 9. Study Timer
+  let tSec = 900, tBase = 900, tUp = false, tInt = null;
+  function fmtT(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function updT() {
+    const str = fmtT(tSec);
+    document.getElementById('timerBig').textContent = str;
+    document.getElementById('hudTimerLbl').textContent = str;
+  }
+  window._openTimer = () => document.getElementById('timerModal').classList.add('show');
+  window._setTimer = (sec) => {
+    clearInterval(tInt); tInt = null;
+    tUp = (sec === 0); tBase = sec; tSec = sec;
+    document.getElementById('timerToggleBtn').textContent = '▶ Bắt đầu';
+    updT();
+  };
+  window._resetTimer = () => window._setTimer(tBase);
+  window._toggleTimer = () => {
+    if (tInt) {
+      clearInterval(tInt); tInt = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Tiếp tục';
+    } else {
+      document.getElementById('timerToggleBtn').textContent = '⏸ Tạm dừng';
+      tInt = setInterval(() => {
+        if (tUp) { tSec++; updT(); }
+        else if (tSec > 0) { tSec--; updT(); }
+        else {
+          clearInterval(tInt); tInt = null;
+          document.getElementById('timerToggleBtn').textContent = '✔ Hết giờ!';
+          try { new AudioContext().resume(); } catch(e){}
+          alert('⏰ Hết thời gian làm bài!');
+        }
+      }, 1000);
+    }
+  };
+
+  // 10. Mobile 1-by-1 Focus Drill Mode (for active MCQ or Flashcards!)
+  let focusList = [], focusIdx = 0;
+  function getActiveDrillSource() {
+    // Detect MCQ array on current page
+    const candidates = ['SU_MCQ','HOA_MCQ','ANH_MCQ','LY_MCQ','CN_MCQ'];
+    for (const name of candidates) {
+      try { const arr = eval(name); if (Array.isArray(arr) && arr.length) return arr; } catch(e){}
+    }
+    return [];
+  }
+  function renderFocusCard() {
+    const box = document.getElementById('focusCardBody');
+    if (!focusList.length) {
+      box.innerHTML = `<p>Không có câu hỏi để luyện.</p><button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">Đóng</button>`;
+      return;
+    }
+    const item = focusList[focusIdx];
+    const L = ['A','B','C','D'];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="badge">🎯 Câu ${focusIdx+1} / ${focusList.length}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="window._shuffleFocus()">🔀 Xáo</button>
+          <button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:14px;line-height:1.55">${item.q}</div>
+      <div class="opts" style="grid-template-columns:1fr" id="focusOpts">
+        ${item.o.map((o, i) => `<button class="opt-btn" onclick="window._pickFocus(${i})"><strong>${L[i]}.</strong> ${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="focusExp" style="margin-top:12px">${item.e || ''}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+        <button class="btn" style="flex:1" onclick="window._stepFocus(-1)">◀ Trước</button>
+        <button class="btn btn-main" style="flex:1" onclick="window._stepFocus(1)">Tiếp ▶</button>
+      </div>
+    `;
+  }
+  window._openFocusDrill = () => {
+    focusList = [...getActiveDrillSource()];
+    focusIdx = 0;
+    renderFocusCard();
+    document.getElementById('focusModal').classList.add('show');
+  };
+  window._shuffleFocus = () => {
+    for (let i = focusList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [focusList[i], focusList[j]] = [focusList[j], focusList[i]];
+    }
+    focusIdx = 0;
+    renderFocusCard();
+  };
+  window._pickFocus = (i) => {
+    const item = focusList[focusIdx];
+    const btns = document.querySelectorAll('#focusOpts .opt-btn');
+    btns.forEach((b, idx) => {
+      b.classList.remove('correct', 'wrong');
+      if (idx === item.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    document.getElementById('focusExp').classList.add('show');
+  };
+  window._stepFocus = (d) => {
+    focusIdx = (focusIdx + d + focusList.length) % focusList.length;
+    renderFocusCard();
+  };
+
+  // Init Light Botanical theme on first load!
+  applyTabTheme(typeof activeTab !== 'undefined' ? activeTab : '');
+})();
+
+</script>
+</body>
+</html>

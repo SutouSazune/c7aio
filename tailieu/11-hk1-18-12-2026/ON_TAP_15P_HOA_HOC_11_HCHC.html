@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ôn Kiểm Tra 15 Phút — Hóa Học 11 (Toàn Diện Đại Cương HCHC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+
+/* === BOTANICAL LIGHT MULTI-TAB THEME + MOBILE SUPER-TOOLKIT === */
+:root {
+  --main: #059669;
+  --main-dark: #047857;
+  --main-light: #ECFDF5;
+  --main-mid: #A7F3D0;
+  --bg: #F6FBF8;
+  --bg-mesh: rgba(16, 185, 129, 0.11);
+  --card: #FFFFFF;
+  --surface: #F0F7F4;
+  --border: #DCEBE4;
+  --text: #0F241D;
+  --muted: #527065;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --err: #E11D48;
+  --err-bg: #FFF1F2;
+  --radius: 16px;
+  --shadow: 0 6px 22px -6px rgba(5, 150, 105, 0.10), 0 2px 6px rgba(15, 36, 29, 0.04);
+  --font-scale: 1;
+}
+
+/* Per-Tab Distinct Bright Palettes (Light Mode) */
+body[data-tab-theme="0"] { --main:#059669; --main-dark:#047857; --main-light:#ECFDF5; --main-mid:#A7F3D0; --bg:#F5FBF8; --bg-mesh:rgba(16,185,129,.12); --border:#D6EBE1; }
+body[data-tab-theme="1"] { --main:#4D7C0F; --main-dark:#3F6212; --main-light:#F7FEE7; --main-mid:#BEF264; --bg:#FAFDF4; --bg-mesh:rgba(132,204,22,.14); --border:#DFECCB; }
+body[data-tab-theme="2"] { --main:#0D9488; --main-dark:#0F766E; --main-light:#F0FDFA; --main-mid:#99F6E4; --bg:#F4FCFB; --bg-mesh:rgba(20,184,166,.13); --border:#CDECE8; }
+body[data-tab-theme="3"] { --main:#0284C7; --main-dark:#0369A1; --main-light:#F0F9FF; --main-mid:#BAE6FD; --bg:#F4FAFF; --bg-mesh:rgba(14,165,233,.12); --border:#D2E8F8; }
+body[data-tab-theme="4"] { --main:#D97706; --main-dark:#B45309; --main-light:#FFFBEB; --main-mid:#FDE68A; --bg:#FFFCF3; --bg-mesh:rgba(245,158,11,.13); --border:#F3E5C2; }
+body[data-tab-theme="5"] { --main:#E11D48; --main-dark:#BE123C; --main-light:#FFF1F2; --main-mid:#FECDD3; --bg:#FFF7F8; --bg-mesh:rgba(244,63,94,.11); --border:#F6D7DF; }
+
+/* Optional Dark Mode (clean emerald slate) */
+body[data-theme="dark"] {
+  --bg: #08120F; --card: #0F1E19; --surface: #142821; --border: #1E382E;
+  --text: #ECFDF5; --muted: #8FB3A5; --ok: #34D399; --ok-bg: #064E3B;
+  --err: #FB7185; --err-bg: #4C0519; --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+body[data-theme="dark"][data-tab-theme="0"] { --main:#34D399; --main-dark:#10B981; --main-light:#064E3B; --main-mid:#065F46; --bg-mesh:rgba(52,211,153,.10); }
+body[data-theme="dark"][data-tab-theme="1"] { --main:#A3E635; --main-dark:#84CC16; --main-light:#1A2E05; --main-mid:#365314; --bg-mesh:rgba(163,230,53,.10); }
+body[data-theme="dark"][data-tab-theme="2"] { --main:#2DD4BF; --main-dark:#14B8A6; --main-light:#042F2E; --main-mid:#115E59; --bg-mesh:rgba(45,212,191,.10); }
+body[data-theme="dark"][data-tab-theme="3"] { --main:#38BDF8; --main-dark:#0EA5E9; --main-light:#082F49; --main-mid:#075985; --bg-mesh:rgba(56,189,248,.10); }
+body[data-theme="dark"][data-tab-theme="4"] { --main:#FBBF24; --main-dark:#F59E0B; --main-light:#451A03; --main-mid:#78350F; --bg-mesh:rgba(251,191,36,.10); }
+body[data-theme="dark"][data-tab-theme="5"] { --main:#FB7185; --main-dark:#F43F5E; --main-light:#4C0519; --main-mid:#881337; --bg-mesh:rgba(251,113,133,.10); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 4%, var(--bg-mesh) 0%, transparent 42%),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.06) 0%, transparent 36%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Scroll Progress Strip */
+#scrollProg {
+  position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+  background: linear-gradient(90deg, var(--main), var(--main-mid));
+  z-index: 999; transition: width 0.08s linear, background 0.25s ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Glassmorphic Header */
+header {
+  position: sticky; top: 0; z-index: 120;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 0 8px;
+  box-shadow: 0 4px 18px -6px rgba(15, 36, 29, 0.07);
+}
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.brand h1 {
+  font-size: clamp(1rem, 3.2vw, 1.24rem); font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 10%, var(--main) 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 8px 13px; min-height: 38px; border-radius: 11px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  touch-action: manipulation;
+}
+.btn:hover { border-color: var(--main); color: var(--main); background: var(--main-light); }
+.btn:active { transform: scale(0.97); }
+.btn-main {
+  background: linear-gradient(135deg, var(--main), var(--main-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--main) 45%, transparent);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.06); background: linear-gradient(135deg, var(--main), var(--main-dark)); }
+
+/* Multi-color Per-Tab Pill Bar */
+.tabs {
+  display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  white-space: nowrap; scroll-snap-align: start;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1); touch-action: manipulation;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.tab-btn[data-ti="0"] .tab-dot { background: #059669; }
+.tab-btn[data-ti="1"] .tab-dot { background: #65A30D; }
+.tab-btn[data-ti="2"] .tab-dot { background: #0D9488; }
+.tab-btn[data-ti="3"] .tab-dot { background: #0284C7; }
+.tab-btn[data-ti="4"] .tab-dot { background: #D97706; }
+.tab-btn[data-ti="5"] .tab-dot { background: #E11D48; }
+
+.tab-btn[data-ti="0"].active { background: linear-gradient(135deg,#059669,#10B981); color:#fff; border-color:#059669; box-shadow:0 5px 14px -4px rgba(5,150,105,.55); }
+.tab-btn[data-ti="1"].active { background: linear-gradient(135deg,#4D7C0F,#65A30D); color:#fff; border-color:#4D7C0F; box-shadow:0 5px 14px -4px rgba(77,124,15,.55); }
+.tab-btn[data-ti="2"].active { background: linear-gradient(135deg,#0D9488,#14B8A6); color:#fff; border-color:#0D9488; box-shadow:0 5px 14px -4px rgba(13,148,136,.55); }
+.tab-btn[data-ti="3"].active { background: linear-gradient(135deg,#0284C7,#0EA5E9); color:#fff; border-color:#0284C7; box-shadow:0 5px 14px -4px rgba(2,132,199,.55); }
+.tab-btn[data-ti="4"].active { background: linear-gradient(135deg,#D97706,#F59E0B); color:#fff; border-color:#D97706; box-shadow:0 5px 14px -4px rgba(217,119,6,.55); }
+.tab-btn[data-ti="5"].active { background: linear-gradient(135deg,#E11D48,#F43F5E); color:#fff; border-color:#E11D48; box-shadow:0 5px 14px -4px rgba(225,29,72,.55); }
+.tab-btn.active .tab-dot { background: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+
+/* Smart Study Toolkit Bar */
+.study-hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  box-shadow: var(--shadow);
+}
+.hud-search {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 11px;
+}
+.hud-search:focus-within { border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.hud-search input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 0.88rem; padding: 9px 0; outline: none;
+}
+.hud-pill {
+  font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.hud-pill.on { background: var(--main); color: #fff; border-color: var(--main); }
+
+main { padding-top: 6px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid var(--main);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); transition: border-color 0.25s ease;
+}
+.card h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 14px 0 6px; color: var(--main); }
+.card h4 { font-size: 0.91rem; font-weight: 700; margin: 10px 0 4px; }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid); }
+.b-warn { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+/* Responsive Tables */
+.tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.87rem; min-width: 480px; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: var(--main-light); color: var(--main-dark); font-weight: 700; }
+
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw { font-weight: 700; color: var(--main); background: var(--main-light); padding: 1px 5px; border-radius: 5px; }
+body.cloze-on .kw { background: var(--main-mid); color: transparent; cursor: pointer; user-select: none; }
+body.cloze-on .kw.revealed { background: #FEF3C7; color: #92400E; }
+
+/* Question Cards */
+.q-box {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); position: relative; transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.q-box.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-title { font-weight: 700; font-size: 0.95rem; line-height: 1.55; flex: 1; }
+.q-tools { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.q-mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.q-mini-btn:hover, .q-mini-btn.on { border-color: var(--main); background: var(--main-light); color: var(--main); }
+.q-mini-btn.star.on { border-color: #F59E0B; background: #FFFBEB; color: #D97706; }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+.opt-btn {
+  text-align: left; padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 1.45;
+  transition: all 0.14s ease; touch-action: manipulation;
+}
+.opt-btn:hover { border-color: var(--main); background: var(--main-light); }
+.opt-btn.selected { border-color: var(--main); background: var(--main-light); color: var(--main-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--main-mid); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+.explain { margin-top: 10px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; background: var(--main-light); border-left: 4px solid var(--main); display: none; }
+.explain.show { display: block; }
+
+.passage { background: var(--main-light); border-left: 4px solid var(--main); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 0.9rem; font-style: italic; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px; border-bottom: 1px dashed var(--border); }
+.tf-row:last-child { border-bottom: none; }
+.tf-text { flex: 1 1 280px; font-size: 0.91rem; }
+.tf-btns { display: flex; gap: 7px; }
+.tf-btn { padding: 8px 16px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; touch-action: manipulation; }
+.tf-btn.sel { background: var(--main-light); border-color: var(--main); color: var(--main-dark); }
+.tf-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tf-btn.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+.blank-input { border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 150px; max-width: 100%; margin: 3px 4px; }
+.blank-input:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.blank-input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.blank-input.no { border-color: var(--err); background: var(--err-bg); }
+
+textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; margin: 8px 0; resize: vertical; }
+.ans-box { display: none; background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 11px; padding: 13px 15px; margin-top: 9px; font-size: 0.9rem; }
+.ans-box.show { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
+
+/* Flashcards */
+.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
+.fc:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
+.fc.open { background: var(--main-light); }
+.fc.open .fc-a { display: block; }
+
+/* Fixed Bottom Mobile Action Dock */
+.mobile-dock {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--border);
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: center; gap: 4px;
+  box-shadow: 0 -6px 24px rgba(15, 36, 29, 0.08);
+}
+.dock-btn {
+  flex: 1; max-width: 110px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 0.7rem; font-weight: 700; transition: all 0.15s; touch-action: manipulation;
+}
+.dock-btn span.ic { font-size: 1.15rem; line-height: 1; }
+.dock-btn:hover, .dock-btn.on { color: var(--main); background: var(--main-light); }
+
+/* Floating Timer & Focus-Card Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 300; background: rgba(15, 36, 29, 0.55);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  background: var(--card); border: 1.5px solid var(--border); border-top: 5px solid var(--main);
+  border-radius: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 800;
+  text-align: center; color: var(--main); margin: 12px 0; letter-spacing: 2px;
+}
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 11px; }
+  header { padding: 10px 0 6px; }
+  .brand p { display: none; }
+  .controls .btn { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .q-box { padding: 14px 13px; border-radius: 14px; }
+  .opts { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-btns { justify-content: flex-end; }
+  .blank-input { width: 100%; margin: 4px 0; }
+}
+
+</style>
+</head>
+<body data-theme="light" data-tab-theme="0">
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Ôn Kiểm Tra 15 Phút — Hóa Học 11 (Toàn Diện Đại Cương HCHC)</h1>
+          <p>35 Điền khuyết → 20 Trả lời ngắn → 8 Đúng/Sai (32 ý) → 8 Tự luận + 32 TN bổ trợ</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnCloze" onclick="toggleCloze()">Che từ khóa: TẮT</button>
+          <button class="btn" onclick="toggleTheme()">🌿 Sáng / Tối</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </header>
+  <main class="wrap">
+<section class="panel active" id="hoa-notes">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Toàn Bộ Kiến Thức Chương Đại Cương Về Hóa Học Hữu Cơ (Bài 10 → Bài 13 SGK KNTT) <span class="badge">Đầy đủ 100%</span></h2>
+      <button class="btn btn-main" onclick="toggleCloze()">Bật / Tắt Che Từ Khóa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Bài 10: Hợp Chất Hữu Cơ, Nhóm Chức &amp; Phổ Hồng Ngoại (IR)</h2>
+    <ul class="clean">
+      <li><strong>Khái niệm:</strong> Hợp chất hữu cơ là hợp chất của <span class="kw">carbon</span> (trừ <span class="kw">CO, CO₂, muối carbonate, cyanide, carbide,...</span>).</li>
+      <li><strong>Đặc điểm chung:</strong>
+        <br>– <em>Thành phần:</em> Nhất thiết phải chứa <span class="kw">C</span>, thường có H, O, N, halogen, S, P.
+        <br>– <em>Liên kết:</em> Chủ yếu là liên kết <span class="kw">cộng hóa trị</span>.
+        <br>– <em>Tính chất vật lí:</em> Nhiệt độ nóng chảy, nhiệt độ sôi <span class="kw">thấp</span> (dễ bay hơi); thường <span class="kw">không tan hoặc ít tan trong nước</span>, tan nhiều trong dung môi hữu cơ.
+        <br>– <em>Tính chất hóa học:</em> Kém bền nhiệt, <span class="kw">dễ cháy</span>; phản ứng thường xảy ra <span class="kw">chậm, không hoàn toàn, không theo một hướng nhất định</span> (thường cần đun nóng/xúc tác).</li>
+      <li><strong>Phân loại:</strong> <span class="kw">Hydrocarbon</span> (chỉ gồm C và H) và <span class="kw">Dẫn xuất của hydrocarbon</span> (ngoài C, H còn có O, N, halogen...).</li>
+      <li><strong>Nhóm chức:</strong> Là nguyên tử hoặc nhóm nguyên tử gây ra những <span class="kw">tính chất hóa học đặc trưng</span> của hợp chất hữu cơ.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Loại hợp chất</th><th>Nhóm chức</th><th>Ví dụ</th><th>Số sóng hấp thụ đặc trưng trên phổ IR (cm⁻¹)</th></tr></thead>
+      <tbody>
+        <tr><td>Alcohol</td><td class="mono">-OH</td><td class="mono">CH₃-CH₂-OH</td><td>Liên kết O–H: <span class="kw">3600 – 3200</span> (peak rộng, tù)</td></tr>
+        <tr><td>Phenol</td><td class="mono">-OH (gắn vòng benzene)</td><td class="mono">C₆H₅-OH</td><td>Liên kết O–H: <span class="kw">3600 – 3200</span></td></tr>
+        <tr><td>Ether</td><td class="mono">-O-</td><td class="mono">CH₃-O-CH₃</td><td>Liên kết C–O: 1300 – 1000 (không có peak O–H)</td></tr>
+        <tr><td>Aldehyde</td><td class="mono">-CH=O</td><td class="mono">CH₃-CHO</td><td>C=O: <span class="kw">1740 – 1670</span>; C–H (-CHO): <span class="kw">2850 – 2700</span> (peak đôi)</td></tr>
+        <tr><td>Ketone</td><td class="mono">-CO-</td><td class="mono">CH₃-CO-CH₃</td><td>C=O: <span class="kw">1715 – 1666</span> (không có peak 2850–2700)</td></tr>
+        <tr><td>Carboxylic acid</td><td class="mono">-COOH</td><td class="mono">CH₃-COOH</td><td>O–H: <span class="kw">3300 – 2500</span> (rất rộng); C=O: <span class="kw">1760 – 1690</span></td></tr>
+        <tr><td>Ester</td><td class="mono">-COO-</td><td class="mono">CH₃-COO-CH₃</td><td>C=O: <span class="kw">1750 – 1715</span>; C–O: 1300 – 1000</td></tr>
+        <tr><td>Amine</td><td class="mono">-NH₂, -NH-, -N-</td><td class="mono">CH₃-NH₂</td><td>N–H: <span class="kw">3500 – 3300</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Bài 11: Phương Pháp Tách Biệt &amp; Tinh Chế Hợp Chất Hữu Cơ</h2>
+    <table>
+      <thead><tr><th>Phương pháp</th><th>Nguyên tắc vật lí</th><th>Dụng cụ / Cách tiến hành</th><th>Ứng dụng thực tế chuẩn SGK</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Chưng cất</strong></td><td>Dựa vào sự khác nhau về <span class="kw">nhiệt độ sôi</span> của các chất trong hỗn hợp lỏng.</td><td>Bình cầu, ống sinh hàn, nhiệt kế, bình hứng. Chất có <span class="kw">t° sôi thấp bay hơi trước</span> rồi ngưng tụ.</td><td>Nấu rượu gạo (tách ethanol 78,3°C khỏi nước 100°C); chưng cất <span class="kw">lôi cuốn hơi nước</span> tách tinh dầu sả/bưởi/quế.</td></tr>
+        <tr><td><strong>2. Chiết</strong></td><td>Dựa vào sự <span class="kw">hòa tan khác nhau</span> của chất trong 2 dung môi không trộn lẫn (lỏng–lỏng) hoặc hòa tan từ chất rắn (lỏng–rắn).</td><td><span class="kw">Phễu chiết</span> (chiết lỏng–lỏng: chất nặng ở dưới xả ra trước); ngâm/hãm bằng dung môi (lỏng–rắn).</td><td>Tách dầu ăn/tinh dầu khỏi nước; <span class="kw">ngâm rượu thuốc, pha trà, sắc thuốc Bắc</span>, chiết curcumin từ củ nghệ bằng ethanol.</td></tr>
+        <tr><td><strong>3. Kết tinh</strong></td><td>Dựa vào <span class="kw">độ tan khác nhau và sự thay đổi độ tan theo nhiệt độ</span> của chất rắn.</td><td>Hòa tan bão hòa ở nhiệt độ cao → lọc nóng → <span class="kw">làm lạnh chậm</span> cho chất rắn kết tinh tách ra.</td><td>Làm <span class="kw">đường cát, đường phèn</span> từ nước mía; làm muối ăn; tinh chế benzoic acid / mì chính.</td></tr>
+        <tr><td><strong>4. Sắc kí cột</strong></td><td>Dựa vào <span class="kw">tốc độ dịch chuyển khác nhau</span> (do khả năng <span class="kw">hấp phụ trên pha tĩnh</span> và <span class="kw">hòa tan trong pha động</span> khác nhau).</td><td>Cột nhồi <span class="kw">pha tĩnh</span> (silica gel, Al₂O₃); cho hỗn hợp lên đỉnh cột rồi rót <span class="kw">pha động</span> (dung môi) chạy qua. Chất bị hấp phụ <span class="kw">yếu hơn</span> ra khỏi cột trước.</td><td>Tách hỗn hợp sắc tố thực vật (β-carotene, chlorophyll), tách chất màu thực phẩm, dược chất tinh khiết.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Bài 12: Công Thức Phân Tử &amp; Phổ Khối Lượng (MS)</h2>
+    <ul class="clean">
+      <li><strong>Công thức đơn giản nhất (CTĐGN):</strong> Biểu thị <span class="kw">tỉ lệ tối giản</span> về số lượng nguyên tử các nguyên tố: <span class="mono">x : y : z = (%C/12) : (%H/1) : (%O/16) = nC : nH : nO</span>.</li>
+      <li><strong>Công thức phân tử (CTPT):</strong> Biểu thị <span class="kw">số lượng nguyên tử thực tế</span> của mỗi nguyên tố trong phân tử: <span class="mono">CTPT = (CTĐGN)ₙ</span>.</li>
+      <li><strong>Phổ khối lượng (MS):</strong> Xác định phân tử khối <span class="kw">M</span> thông qua giá trị <span class="kw">m/z lớn nhất</span> của mảnh ion phân tử <span class="kw">[M⁺]</span>.</li>
+      <li><strong>Công thức đốt cháy:</strong> <span class="mono">nC = nCO₂</span>; <span class="mono">nH = 2·nH₂O</span>; <span class="mono">mO = m(HCHC) - 12·nC - 1·nH</span>.</li>
+      <li><strong>Độ bất bão hòa (k):</strong> Với <span class="mono">CₓHᵧO𝓏</span>: <span class="kw mono">k = (2x + 2 - y) / 2 = số liên kết π + số vòng</span>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Bài 13: Cấu Tạo Hóa Học, Đồng Đẳng &amp; Đồng Phân</h2>
+    <ul class="clean">
+      <li><strong>Thuyết cấu tạo hóa học (Butlerov — 3 ý cốt lõi):</strong>
+        <br>1. Các nguyên tử liên kết với nhau theo <span class="kw">đúng hóa trị</span> (C: <span class="kw">IV</span>, H: I, O: II, N: III) và theo một <span class="kw">thứ tự nhất định</span>.
+        <br>2. Nguyên tử carbon không chỉ liên kết với nguyên tử nguyên tố khác mà còn <span class="kw">liên kết trực tiếp với nhau tạo thành mạch carbon</span> (không nhánh, nhánh, vòng).
+        <br>3. Tính chất của các chất phụ thuộc vào <span class="kw">thành phần phân tử</span> và <span class="kw">cấu tạo hóa học</span>.</li>
+      <li><strong>3 cách biểu diễn CTCT:</strong> Công thức cấu tạo <span class="kw">đầy đủ</span> (vẽ hết nét gạch), <span class="kw">thu gọn</span> (<span class="mono">CH₃-CH₂-OH</span>), <span class="kw">khung phân tử</span> (đường gấp khúc, không ghi C và H gắn với C).</li>
+      <li><strong>Đồng đẳng:</strong> Hơn kém nhau <span class="kw">một hay nhiều nhóm -CH₂-</span> VÀ có <span class="kw">cấu tạo, tính chất hóa học tương tự nhau</span>. (Chú ý: hơn kém -CH₂- nhưng khác loại nhóm chức thì KHÔNG phải đồng đẳng!).</li>
+      <li><strong>Đồng phân:</strong> Có <span class="kw">cùng công thức phân tử</span> nhưng <span class="kw">cấu tạo hóa học khác nhau</span>. Gồm:
+        <br>– <em>Đồng phân cấu tạo:</em> (1) Đồng phân <span class="kw">mạch carbon</span>; (2) Đồng phân <span class="kw">vị trí</span> liên kết bội / nhóm chức; (3) Đồng phân <span class="kw">loại nhóm chức</span> (alcohol–ether, aldehyde–ketone, acid–ester).
+        <br>– <em>Đồng phân lập thể (hình học cis–trans):</em> Điều kiện có nối đôi <span class="mono">abC=Ccd</span> với <span class="kw">a ≠ b và c ≠ d</span> (VD: but-2-ene có 1 đồng phân cis, 1 đồng phân trans).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel" id="hoa-fill">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Phần 1: Điền Khuyết — 35 Câu Phủ Kín Từng Chi Tiết Bài 10–13 <span class="badge">Gõ &amp; Chấm Ngay</span></h2>
+      <div>
+        <button class="btn btn-main" onclick="gradeHoaFill()">Chấm Điểm 35 Câu</button>
+        <button class="btn" onclick="revealHoaFill()">Hiện Toàn Bộ Đáp Án</button>
+      </div>
+    </div>
+    <p id="hoaFillScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="hoaFillList"></div>
+</section>
+
+<section class="panel" id="hoa-short">
+  <div class="card"><h2>Phần 2: Trả Lời Câu Hỏi Ngắn — 20 Câu Lý Thuyết &amp; Tính Nhanh</h2></div>
+  <div id="hoaShortList"></div>
+</section>
+
+<section class="panel" id="hoa-tf">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Phần 3: Đúng / Sai — 8 Câu (= 32 Ý) <span class="badge">Thang chuẩn Bộ GD</span></h2>
+      <div>
+        <button class="btn btn-main" onclick="gradeHoaTf()">Chấm Điểm</button>
+        <button class="btn" onclick="resetHoaTf()">Làm Lại</button>
+      </div>
+    </div>
+    <p id="hoaTfScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="hoaTfList"></div>
+</section>
+
+<section class="panel" id="hoa-essay">
+  <div class="card"><h2>Phần 4: Tự Luận — 8 Bài Giải Chi Tiết Chuẩn Kiểm Tra 15 Phút</h2></div>
+  <div id="hoaEssayList"></div>
+</section>
+
+<section class="panel" id="hoa-mcq">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="gradeHoaMcq()">Chấm Điểm 32 Câu TN</button>
+      <button class="btn" onclick="renderHoaMcq()">Làm Lại</button>
+      <span id="hoaMcqScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
+    </div>
+  </div>
+  <div id="hoaMcqList"></div>
+</section>
+</main>
+<script>
+const TABS = [{id:'hoa-notes',label:'0. Lý Thuyết Đầy Đủ (B10–13)'},{id:'hoa-fill',label:'1. Điền Khuyết (35)'},{id:'hoa-short',label:'2. Trả Lời Ngắn (20)'},{id:'hoa-tf',label:'3. Đúng / Sai (8 câu - 32 ý)'},{id:'hoa-essay',label:'4. Tự Luận (12 bài)'},{id:'hoa-mcq',label:'5. Trắc Nghiệm (104 câu + VietJack)'}];
+let activeTab = TABS[0].id;
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderTabs();
+}
+function toggleTheme() {
+  const b = document.body;
+  b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+function toggleCloze() {
+  const on = document.body.classList.toggle('cloze-on');
+  document.getElementById('btnCloze').textContent = 'Che từ khóa: ' + (on ? 'BẬT' : 'TẮT');
+  if (!on) document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+}
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('kw') && document.body.classList.contains('cloze-on')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+const HOA_MCQ = [{"u": "B10", "q": "Dãy chất nào sau đây gồm toàn các hợp chất hữu cơ?", "o": ["CH₄, C₂H₅OH, CH₃COOH, C₆H₆.", "CO₂, CH₄, C₂H₄, Na₂CO₃.", "CaC₂, CH₃Cl, HCOOH, HCN.", "C₂H₂, NH₄HCO₃, CH₃NH₂, KCN."], "a": 0, "e": "CO₂, Na₂CO₃, CaC₂, HCN, NH₄HCO₃, KCN là hợp chất vô cơ."}, {"u": "B10", "q": "Liên kết hóa học chủ yếu trong phân tử các hợp chất hữu cơ là gì?", "o": ["Liên kết ion.", "Liên kết cộng hóa trị.", "Liên kết kim loại.", "Liên kết hydrogen."], "a": 1, "e": "Đặc điểm chung của HCHC là liên kết cộng hóa trị."}, {"u": "B10", "q": "Đặc điểm nào KHÔNG đúng với đa số các hợp chất hữu cơ?", "o": ["Thường có nhiệt độ nóng chảy, nhiệt độ sôi thấp.", "Đa số kém bền nhiệt và dễ cháy.", "Phản ứng hữu cơ luôn xảy ra rất nhanh, hoàn toàn và theo một hướng duy nhất.", "Thường ít tan trong nước, tan tốt trong dung môi hữu cơ."], "a": 2, "e": "Phản ứng hữu cơ xảy ra CHẬM, không hoàn toàn, theo nhiều hướng."}, {"u": "B10", "q": "Chất nào sau đây thuộc loại hydrocarbon?", "o": ["CH₃-CH₂-OH.", "CH₃-COOH.", "CH₃-Cl.", "CH₃-CH=CH₂."], "a": 3, "e": "Hydrocarbon chỉ chứa 2 nguyên tố C và H."}, {"u": "B10", "q": "Nhóm chức -CHO đặc trưng cho loại hợp chất hữu cơ nào?", "o": ["Aldehyde.", "Ketone.", "Alcohol.", "Ester."], "a": 0, "e": "-CHO là nhóm chức aldehyde."}, {"u": "B10", "q": "Nhóm chức -COO- đặc trưng cho loại hợp chất hữu cơ nào?", "o": ["Ether.", "Ester.", "Carboxylic acid.", "Amine."], "a": 1, "e": "-COO- là ester."}, {"u": "B10", "q": "Trên phổ hồng ngoại (IR), peak rộng đặc trưng cho liên kết O–H của alcohol nằm ở vùng số sóng nào?", "o": ["1750 – 1650 cm⁻¹.", "2850 – 2700 cm⁻¹.", "3600 – 3200 cm⁻¹.", "1300 – 1000 cm⁻¹."], "a": 2, "e": "O–H alcohol hấp thụ ở 3600–3200 cm⁻¹."}, {"u": "B10", "q": "Trên phổ hồng ngoại (IR), chất nào sau đây xuất hiện đồng thời peak mạnh ở ~1715 cm⁻¹ (C=O) và dải rất rộng ở 3300–2500 cm⁻¹ (O–H)?", "o": ["CH₃-CH₂-OH.", "CH₃-O-CH₃.", "CH₃-CO-CH₃.", "CH₃-COOH."], "a": 3, "e": "Carboxylic acid (-COOH) có cả C=O và O–H rất rộng 3300–2500 cm⁻¹."}, {"u": "B11", "q": "Phương pháp chưng cất dựa trên sự khác nhau về tính chất vật lí nào của các chất lỏng?", "o": ["Nhiệt độ sôi.", "Khối lượng riêng.", "Màu sắc.", "Độ tan trong nước."], "a": 0, "e": "Chưng cất dựa vào sự khác nhau về nhiệt độ sôi."}, {"u": "B11", "q": "Để tách riêng hỗn hợp dầu ăn và nước (hai chất lỏng không trộn lẫn), người ta dùng dụng cụ và phương pháp nào?", "o": ["Ống sinh hàn — Chưng cất.", "Phễu chiết — Chiết lỏng–lỏng.", "Cột silica gel — Sắc kí cột.", "Bát sứ — Kết tinh."], "a": 1, "e": "Hai chất lỏng không trộn lẫn dùng phễu chiết (chiết lỏng–lỏng)."}, {"u": "B11", "q": "Việc ngâm củ nghệ trong ethanol để thu lấy dung dịch chứa curcumin thuộc phương pháp tách biệt nào?", "o": ["Chưng cất thường.", "Kết tinh.", "Chiết lỏng – rắn.", "Sắc kí cột."], "a": 2, "e": "Dung môi lỏng hòa tan hoạt chất từ nguyên liệu rắn = chiết lỏng–rắn."}, {"u": "B11", "q": "Sản xuất đường cát, đường phèn từ nước mía là ứng dụng của phương pháp nào?", "o": ["Chưng cất lôi cuốn hơi nước.", "Chiết lỏng – lỏng.", "Sắc kí cột.", "Kết tinh."], "a": 3, "e": "Làm đường cát/phèn là phương pháp kết tinh."}, {"u": "B11", "q": "Trong phương pháp sắc kí cột, chất nào sẽ di chuyển nhanh hơn và ra khỏi cột trước?", "o": ["Chất bị hấp phụ yếu hơn trên pha tĩnh và tan tốt hơn trong pha động.", "Chất bị hấp phụ mạnh nhất trên pha tĩnh.", "Chất có nhiệt độ sôi thấp nhất.", "Chất không tan trong pha động."], "a": 0, "e": "Hấp phụ yếu trên pha tĩnh + tan tốt trong pha động → ra trước."}, {"u": "B11", "q": "Chưng cất lôi cuốn hơi nước thường được ứng dụng để tách chất nào sau đây?", "o": ["Muối ăn khỏi nước biển.", "Tinh dầu sả, tinh dầu bưởi từ thực vật.", "Đường saccharose từ nước mía.", "Cát khỏi nước."], "a": 1, "e": "Tinh dầu ít tan trong nước, dễ bay hơi theo hơi nước → chưng cất lôi cuốn hơi nước."}, {"u": "B11", "q": "Khi tách ethanol (t°s = 78,3°C) và nước (t°s = 100°C) bằng chưng cất, hơi bay ra trước chứa chủ yếu chất nào?", "o": ["Nước.", "Hỗn hợp 50% nước – 50% ethanol.", "Ethanol.", "Không chất nào bay hơi."], "a": 2, "e": "Ethanol có t° sôi thấp hơn nên bay hơi trước."}, {"u": "B11", "q": "Khi tiến hành chiết lỏng – lỏng bằng phễu chiết hỗn hợp nước (D=1 g/mL) và hexane (D=0,66 g/mL), chất nào nằm ở lớp dưới và được tháo ra trước?", "o": ["Hexane.", "Cả hai trộn lẫn thành 1 lớp.", "Không tách lớp.", "Nước."], "a": 3, "e": "Nước nặng hơn nằm ở lớp dưới, mở khóa phễu chiết tháo nước ra trước."}, {"u": "B12", "q": "Công thức nào sau đây là công thức đơn giản nhất (CTĐGN) của glucose (C₆H₁₂O₆)?", "o": ["CH₂O.", "C₂H₄O₂.", "C₃H₆O₃.", "C₆H₁₂O₆."], "a": 0, "e": "Tỉ lệ tối giản 6:12:6 = 1:2:1 → CH₂O."}, {"u": "B12", "q": "Trên phổ khối lượng (MS) của chất hữu cơ X, peak ion phân tử [M⁺] nằm ở m/z = 74. Phân tử khối của X bằng bao nhiêu?", "o": ["37.", "74.", "148.", "44."], "a": 1, "e": "Giá trị m/z của peak [M⁺] chính bằng M = 74."}, {"u": "B12", "q": "Chất hữu cơ X có CTĐGN là CH₃O và có M = 62. Công thức phân tử của X là:", "o": ["CH₃O.", "C₃H₉O₃.", "C₂H₆O₂.", "C₄H₁₂O₄."], "a": 2, "e": "(CH₃O)ₙ = 31n = 62 → n = 2 → C₂H₆O₂."}, {"u": "B12", "q": "Hợp chất X chứa 80% C và 20% H về khối lượng, M = 30. CTPT của X là:", "o": ["CH₄.", "C₂H₄.", "C₃H₈.", "C₂H₆."], "a": 3, "e": "C:H = (80/12):(20/1) = 6,67:20 = 1:3 → (CH₃)ₙ = 15n = 30 → C₂H₆."}, {"u": "B12", "q": "Độ bất bão hòa k của hợp chất C₄H₆O₂ là bao nhiêu?", "o": ["k = 2.", "k = 1.", "k = 0.", "k = 3."], "a": 0, "e": "k = (2×4 + 2 - 6)/2 = 2."}, {"u": "B12", "q": "Đốt cháy hoàn toàn một lượng hydrocarbon X thu được 0,3 mol CO₂ và 0,4 mol H₂O. CTĐGN của X là:", "o": ["CH₂.", "C₃H₈.", "C₃H₄.", "CH₃."], "a": 1, "e": "nC = 0,3; nH = 2×0,4 = 0,8 → C:H = 3:8 → C₃H₈."}, {"u": "B12", "q": "Hợp chất X có 52,17% C; 13,04% H; 34,79% O và peak [M⁺] = 46. CTPT của X là:", "o": ["CH₄O.", "C₂H₄O.", "C₂H₆O.", "C₃H₈O."], "a": 2, "e": "x:y:z = 4,35:13,04:2,17 = 2:6:1 → M(C₂H₆O) = 46."}, {"u": "B12", "q": "Công thức đơn giản nhất KHÔNG cho biết thông tin nào sau đây?", "o": ["Thành phần các nguyên tố trong phân tử.", "Tỉ lệ số nguyên tử tối giản giữa các nguyên tố.", "Có thể lập được từ phần trăm khối lượng nguyên tố.", "Số lượng nguyên tử thực tế chính xác trong phân tử (khi chưa biết M)."], "a": 3, "e": "CTĐGN chỉ cho biết tỉ lệ tối giản, không cho biết số nguyên tử thực tế nếu chưa biết M."}, {"u": "B13", "q": "Theo thuyết cấu tạo hóa học, trong phân tử hợp chất hữu cơ, carbon luôn có hóa trị mấy?", "o": ["IV.", "II.", "III.", "VI."], "a": 0, "e": "Carbon luôn có hóa trị IV."}, {"u": "B13", "q": "Cặp chất nào sau đây thuộc cùng một dãy ĐỒNG ĐẲNG?", "o": ["CH₃-CH₂-OH và CH₃-O-CH₃.", "CH₄ và C₃H₈.", "CH₂=CH₂ và CH₃-CH₃.", "CH₃-CHO và CH₃-COOH."], "a": 1, "e": "CH₄ và C₃H₈ cùng là alkane, hơn kém nhau 2 nhóm -CH₂-."}, {"u": "B13", "q": "Cặp chất nào sau đây là ĐỒNG PHÂN cấu tạo của nhau?", "o": ["CH₃-OH và CH₃-CH₂-OH.", "CH₄ và C₂H₆.", "CH₃-CH₂-OH và CH₃-O-CH₃.", "CH₃-CHO và CH₃-COOH."], "a": 2, "e": "Cùng CTPT C₂H₆O nhưng khác cấu tạo (alcohol vs ether)."}, {"u": "B13", "q": "Công thức phân tử C₅H₁₂ có bao nhiêu đồng phân cấu tạo?", "o": ["1.", "2.", "4.", "3."], "a": 3, "e": "Pentane, isopentane, neopentane → 3 đồng phân."}, {"u": "B13", "q": "Công thức phân tử C₃H₈O có tổng cộng bao nhiêu đồng phân cấu tạo?", "o": ["3 (2 alcohol + 1 ether).", "2 (1 alcohol + 1 ether).", "4 (3 alcohol + 1 ether).", "1."], "a": 0, "e": "Propan-1-ol, propan-2-ol, ethyl methyl ether → 3 đồng phân."}, {"u": "B13", "q": "Chất nào sau đây có ĐỒNG PHÂN HÌNH HỌC (cis – trans)?", "o": ["CH₂=CH-CH₂-CH₃.", "CH₃-CH=CH-CH₃.", "CH₂=C(CH₃)₂.", "CH₃-CH₂-CH₃."], "a": 1, "e": "But-2-ene có dạng abC=Ccd với a=H ≠ b=CH₃ ở cả hai C nối đôi."}, {"u": "B13", "q": "CH₃-CH₂-CH₂-OH và CH₃-CH(OH)-CH₃ là loại đồng phân nào?", "o": ["Đồng phân mạch carbon.", "Đồng phân loại nhóm chức.", "Đồng phân vị trí nhóm chức.", "Đồng phân hình học."], "a": 2, "e": "Cùng mạch thẳng 3C, cùng nhóm -OH, chỉ khác vị trí nhóm -OH (C1 vs C2)."}, {"u": "B13", "q": "CH₃-CH₂-CH₂-CH₃ và CH₃-CH(CH₃)-CH₃ là loại đồng phân nào?", "o": ["Đồng phân vị trí liên kết bội.", "Đồng phân loại nhóm chức.", "Đồng phân hình học.", "Đồng phân mạch carbon."], "a": 3, "e": "Khác nhau mạch không nhánh và mạch nhánh."}, {"u": "B10", "q": "[VietJack B10] Trong thành phần của hợp chất hữu cơ", "o": ["luôn có C và H.", "luôn có C và O, thường có H.", "luôn có C, H và O.", "luôn có C, thường có H và O."], "a": 3, "e": "Trong thành phần của hợp chất hữu cơ luôn có C, thường có H và O."}, {"u": "B10", "q": "[VietJack B10] Trong các hợp chất sau, chất nào là hợp chất hữu cơ?", "o": ["CO 2 .", "Al 4 C 3 .", "Na 2 CO 3 .", "CH 3 COONa."], "a": 3, "e": "Hợp chất hữu cơ là CH 3 COONa. Đáp án A, C, D sai vì là các hợp chất vô cơ."}, {"u": "B10", "q": "[VietJack B10] Trong các hợp chất sau, chất nào không phải là hợp chất hữu cơ?", "o": ["Acetic acid.", "Urea.", "Ethanol.", "Ammonium cyanate."], "a": 3, "e": "Hợp chất hữu cơ là acetic acid (CH 3 COOH), urea (CO(NH 2 ) 2 ), ethanol(C 2 H 5 OH),…"}, {"u": "B10", "q": "[VietJack B10] Cặp hợp chất nào sau đây là hợp chất hữu cơ?", "o": ["CO 2 , CaCO 3 .", "NaHCO 3 , NaCN.", "CH 3 Cl, C 6 H 5 Br.", "CO, CaC 2 ."], "a": 2, "e": "Hợp chất hữu cơ là CH 3 Cl, C 6 H 5 Br."}, {"u": "B10", "q": "[VietJack B10] Trong các hợp chất sau, chất nào là hydrocarbon?", "o": ["C 2 H 5 OH.", "CH 3 COOH.", "C 6 H 5 NH 2 .", "C 6 H 6 ."], "a": 3, "e": "Hydrocarbon là những chất được tạo thành chỉ từ hai nguyên tố carbon và hydrogen Ví dụ: C 6 H 6 ,…"}, {"u": "B10", "q": "[VietJack B10] Dẫn xuất hydrocarbon là các hợp chất mà thành phần nguyên tố", "o": ["chỉ có C và H.", "gồm có C, H và O.", "ngoài C còn các nguyên tố khác.", "gồm C, H, N."], "a": 2, "e": "Dẫn xuất hydrocarbon là các hợp chất mà thành phần nguyên tố ngoài C còn các nguyên tố khác."}, {"u": "B10", "q": "[VietJack B10] Trong các hợp chất sau, chất nào là dẫn xuất của hydrocarbon?", "o": ["CH 4 .", "C 3 H 8 .", "C 2 H 4 .", "CH 3 OH."], "a": 3, "e": "Dẫn xuất hydrocarbon là các hợp chất mà thành phần nguyên tốngoài C còn các nguyên tố khác. Ví dụ: CH 3 OH,…"}, {"u": "B10", "q": "[VietJack B10] Liên kết hóa học trong phân tử hợp chất hữu cơ chủ yếu là", "o": ["liên kết ion.", "liên kết cộng hóa trị.", "liên kết cho - nhận.", "liên kết hydrogen."], "a": 1, "e": "Liên kết hóa học trong phân tử hợp chất hữu cơ chủ yếu là liên kết cộng hóa trị."}, {"u": "B10", "q": "[VietJack B10] Phản ứng hóa học của các hợp chất hữu cơ có đặc điểm là", "o": ["thường xảy ra rất nhanh và cho một sản phẩm duy nhất.", "thường xảy ra chậm, không hoàn toàn, không theo một hướng nhất định.", "thường xảy ra rất nhanh, không hoàn toàn, không theo một hướng nhất định.", "thường xảy ra rất chậm, nhưng hoàn toàn, không theo một hướng xác định."], "a": 1, "e": "Phản ứng hóa học của các hợp chất hữu cơ có đặc điểm là thường xảy ra chậm, không hoàn toàn, không theo một hướng nhất định."}, {"u": "B10", "q": "[VietJack B10] Phản ứng hóa học của các chất hữu cơ thường", "o": ["có hiệu suất cao.", "cần đun nóng và có xúc tác.", "xảy ra rất nhanh.", "tự xảy ra được."], "a": 1, "e": "Phản ứng hóa học của các chất hữu cơ thường cần đun nóng và có xúc tác."}, {"u": "B10", "q": "[VietJack B10] Hợp chất C 2 H 5 OH thuộc loại hợp chất nào sau đây?", "o": ["Dẫn xuất halogen.", "Ketone.", "Alcohol.", "Ester."], "a": 2, "e": "Hợp chất C 2 H 5 OH thuộc loại hợp chất alcohol vì chứa nhóm chức R – OH."}, {"u": "B10", "q": "[VietJack B10] Hợp chất CH 3 COOC 2 H 5 thuộc loại hợp chất nào sau đây?", "o": ["Aldehyde.", "Ketone.", "Alcohol.", "Ester."], "a": 3, "e": "Hợp chất CH 3 COOC 2 H 5 thuộc loại hợp chất ester vì chứa nhóm chức R – COO – R’."}, {"u": "B10", "q": "[VietJack B10] Trên phổ hồng ngoại của hợp chất hữu cơ X chỉ có hấp thụ đặc trưng ở 1715 cm -1 . Chất X có thể là chất nào trong các chất dưới đây?", "o": ["CH 3 CH 2 CHO.", "CH 3 CH 2 OH.", "CH 3 COCH 3 .", "C 6 H 5 CH 2 OH."], "a": 2, "e": "Vì ketone có số sóng từ 1715 – 1666 cm -1 ."}, {"u": "B10", "q": "[VietJack B10] Trên phổ hồng ngoại của hợp chất hữu cơ X có hấp thụ đặc trưng ở 3281 cm - 1 . Chất X có thể là chất nào trong các chất dưới đây?", "o": ["CH 3 COCH 3 .", "CH 3 CHO.", "CH 3 CH 2 COOH.", "CH 3 NHCH 3 ."], "a": 3, "e": "Vì amine có số sóng từ 3300 – 3000 cm -1 ."}, {"u": "B10", "q": "[VietJack B10] Cho sơ đồ phổ khối IR của chất X như sau X là chất nào sau đây ?", "o": ["CH 3 CH 2 CH 2 OH.", "CH 3 CH 2 CH 2 CH 2 CH 2 COOH.", "CH 3 CH 2 CH 2 CHO.", "CH 3 CH 2 CH 2 COOCH 2 CH 2 CH 3 ."], "a": 1, "e": "Tín hiệu hấp thụ 1721 cm -1 là của C = O, 2917 cm -1 là của O – H trong –COOH."}, {"u": "B11", "q": "[VietJack B11] Tách muối ăn ra khỏi hỗn hợp nước muối bằng phương pháp nào sau đây?", "o": ["Lọc.", "Kết tinh", "Chiết.", "Dùng nam châm hút."], "a": 1, "e": "Tách muối ăn ra khỏi hỗn hợp nước muối bằng phương pháp kết tinh."}, {"u": "B11", "q": "[VietJack B11] Ethanol là một chất lỏng, có nhiệt độ sôi là 78,3 o C và tan nhiều trong nước. Phương pháp tách riêng được ethanol từ hỗn hợp ethanol và nước là", "o": ["lọc.", "chiết.", "chưng cất.", "cô cạn."], "a": 2, "e": "Phương pháp tách riêng được ethanol từ hỗn hợp ethanol và nước là"}, {"u": "B11", "q": "[VietJack B11] Cho hỗn hợp các chất: A sôi ở 36 0 C, B sôi ở 98 0 C, C sôi ở 126 0 C, D sôi ở 151 0 C. Có thể tách riêng các chất bằng cách nào?", "o": ["Kết tinh.", "Chiết.", "Thăng hoa.", "Chưng cất."], "a": 3, "e": "Cho hỗn hợp các chất: A sôi ở 36 0 C, B sôi ở 98 0 C, C sôi ở 126 0 C, D sôi ở 151 0 C. Có thể tách riêng các chất bằng cách chưng cất."}, {"u": "B11", "q": "[VietJack B11] Tách chất màu thực phẩm thành những chất màu riêng thì dùng phương pháp nào sau đây?", "o": ["Phương pháp kết tinh.", "Phương pháp chưng cất.", "Phương pháp chiết.", "Phương pháp sắc kí."], "a": 3, "e": "Tách chất màu thực phẩm thành những chất màu riêng thì dùng phương pháp sắc kí."}, {"u": "B12", "q": "[VietJack B12] Công thức phân tử cho ta biết", "o": ["số lượng nguyên tử mỗi nguyên tố trong hợp chất hữu cơ.", "tỉ lệ số nguyên tử của các nguyên tố trong hợp chất hữu cơ", "thành phần nguyên tố trong phân tử hợp chất hữu cơ.", "cả A và C"], "a": 3, "e": "Công thức phân tử cho ta biết thành phần nguyên tố và số lượng nguyên tử mỗi nguyên tố trong hợp chất hữu cơ."}, {"u": "B12", "q": "[VietJack B12] Công thức đơn giản nhất (CTĐGN) cho ta biết", "o": ["cách thức liên kết giữa các nguyên tử trong phân tử hợp chất hữu cơ.", "thành phần nguyên tố trong phân tử hợp chất hữu cơ.", "tỉ lệ số nguyên tử của các nguyên tố trong hợp chất hữu cơ", "thành phần nguyên tố và số lượng nguyên tử mỗi nguyên tố trong hợp chất hữu cơ"], "a": 2, "e": "Công thức đơn giản nhất (CTĐGN) cho ta biết tỉ lệ số nguyên tử của các nguyên tố trong hợp chất hữu cơ."}, {"u": "B12", "q": "[VietJack B12] Công thức đơn giản nhất của hợp chất hữu cơ ethane-1,2-diol (C 2 H 6 O 2 ) là", "o": ["C 2 H 6 O 2 .", "CH 3 O.", "CH 3 .", "CH 4 O."], "a": 1, "e": "Công thức đơn giản nhất của hợp chất hữu cơ ethane-1,2-diol (C 2 H 6 O 2 ) là CH 3 O."}, {"u": "B12", "q": "[VietJack B12] Glucose là hợp chất hữu cơ có nhiều trong các loại quả chín, đặc biệt là quả nho. Công thức phân tử của glucose là C 6 H 12 O 6 . Công thức đơn giản nhất của glucose là", "o": ["C 1,5 H 3 O 1,5 .", "CH 2 O.", "C 3 H 4 O 3 .", "CHO 2 ."], "a": 1, "e": "Công thức đơn giản nhất của glucose là CH 2 O."}, {"u": "B12", "q": "[VietJack B12] Chất X có công thức đơn giản nhất là CH 2 O. Công thức phân tử của X có thể là", "o": ["C 2 H 4 O", "C 2 H 4 O 2", "C 3 H 6 O 2", "C 3 H 6 O"], "a": 1, "e": "Công thức phân tử của X có thể là C 2 H 4 O 2 ."}, {"u": "B12", "q": "[VietJack B12] Công thức tổng quát cho ta biết", "o": ["cách thức liên kết giữa các nguyên tử trong phân tử hợp chất hữu cơ.", "thành phần nguyên tố trong phân tử hợp chất hữu cơ.", "tỉ lệ số nguyên tử của các nguyên tố trong hợp chất hữu cơ.", "thành phần nguyên tố và số lượng nguyên tử mỗi nguyên tố trong hợp chất hữu cơ."], "a": 1, "e": "Công thức tổng quát cho ta biết thành phần nguyên tố trong phân tử hợp chất hữu cơ."}, {"u": "B12", "q": "[VietJack B12] Phương pháp phổ khối lượng dùng để", "o": ["xác định công thức phân tử hợp chất hữu cơ.", "xác định thành phần nguyên tố của hợp chất hữu cơ.", "xác định khối lượng phân tử hợp chất hữu cơ.", "xác định tỉ lệ số nguyên tử trong phân tử hợp chất hữu cơ."], "a": 2, "e": "Phương pháp phổ khối lượng dùng để xác định khối lượng phân tử hợp chất hữu cơ."}, {"u": "B12", "q": "[VietJack B12] Để xác định phân tử khối của hợp chất hữu cơ, người ta sử dụng phổ khối lượng MS, trong đó phân tử khối của chất là giá trị m/z của", "o": ["peak xuất hiện nhiều nhất.", "peak [M + ] nhỏ nhất.", "peak [M + ] lớn nhất.", "nhóm peak xuất hiện nhiều nhất."], "a": 2, "e": "Để xác định phân tử khối của hợp chất hữu cơ, người ta sử dụng phổ khối lượng MS, trong đó phân tử khối của chất là giá trị m/z củapeak [M + ] lớn nhất."}, {"u": "B12", "q": "[VietJack B12] Từ phổ MS của acetone, người ta xác định được ion phân tử [M + ] có giá trị m/z bằng 58. Vậy, phân tử khối của acetone là", "o": ["59.", "57.", "58.", "56."], "a": 2, "e": "Giá trị m/z bằng với giá trị phân tử khối của acetone là 58."}, {"u": "B12", "q": "[VietJack B12] Từ phổ MS của ethanol, người ta xác định được ion phân tử [M + ] có giá trị m/z bằng 46. Vậy, phân tử khối của ethanol là", "o": ["48.", "47.", "45.", "46."], "a": 3, "e": "Giá trị m/z bằng với giá trị phân tử khối của ethanol là 46."}, {"u": "B12", "q": "[VietJack B12] Hợp chất hữu cơ X có 80 % khối lượng là carbon, còn lại là hydrogen. Công thức đơn giản nhất của X là", "o": ["C 3 H 10", "CH 3", "CH 4", "C 4 H 5 ."], "a": 1, "e": "X có công thức phân tử là C x H y Ta có: x : y = 80 12 : 20 1 = 1 : 3 Vậy công thức đơn giản nhất của X là CH 3 ."}, {"u": "B12", "q": "[VietJack B12] Trong phân tử hợp chất hữu cơ X, phần trăm khối lượng của carbon và hydrogen lần lượt bằng 52,17 % và 13,04 %, còn lại là oxygen. Công thức đơn giản nhất của X là", "o": ["C 2 H 2 O.", "CH 2 O.", "C 2 H 6 O.", "CHO."], "a": 2, "e": "X có công thức phân tử là C x H y O z Ta có: x : y : z = 52 , 17 12 : 13 , 04 1 : 100 − 53 , 17 − 13 , 04 16 = 2 : 6 : 1 Vậy công thức đơn giản nhất của X là C 2 H 6 O."}, {"u": "B12", "q": "[VietJack B12] Khi phân tích thành phần khối lượng các nguyên tố trong vitamin C, thu được kết quả: %C = 40,91; %O = 54,55; còn lại là hydrogen. Công thức đơn giản nhất của phân tử vitamin C là", "o": ["C 2 H 5 O 2 .", "C 3 H 5 O 3 .", "C 3 H 4 O 3 .", "C 3 H 6 O 3 ."], "a": 2, "e": "X có công thức phân tử là C x H y O z Ta có: x : y : z = 40 , 91 12 : 100 − 40 , 91 − 54 , 55 1 : 54 , 55 16 = 3 : 4 : 3 Công thức đơn giản nhất của phân tử vitamin C là C 3 H 4 O 3 ."}, {"u": "B12", "q": "[VietJack B12] Hợp chất X có công thức đơn giản nhất là CH 2 O. Tỉ khối hơi của X so với hydrogen bằng 30. Công thức phân tử của X là", "o": ["CH 2 O", "C 2 H 4 O 2", "C 3 H 6 O 2", "C 4 H 8 O 2 ."], "a": 1, "e": "M X = 30.2 = 60 (g/mol) Công thức phân tử của X có dạng (CH 2 O) n Ta có: (12 + 1.2 + 16).n = 60 → n = 2 Vậy công thức phân tử của X là C 2 H 4 O 2 ."}, {"u": "B12", "q": "[VietJack B12] Phân tích thành phần hợp chất hữu cơ X thu được phần trăm khối lượng các nguyên tố như sau: %C = 40,45; %H = 7,87; %N = 15,73; còn lại là oxygen. Từ phổ MS người ta xác định được phân tử khối của X là 89. Công thức phân tử của X là", "o": ["C 3 H 6 NO.", "C 3 H 7 NO 2 .", "C 3 H 8 NO.", "C 3 H 9 NO."], "a": 1, "e": "X có công thức phân tử là C x H y N z O t Ta có: x : y : z : t = 40 , 45 12 : 7 , 87 1 : 15 , 73 14 : 100 − 40 , 45 − 7 , 87 − 15 , 73 16 = 3 : 7 : 1 : 2 Công thức đơn giản của X là C 3 H 7 NO 2 Vì phân tử khối của X là 89 nên ta có: (3.12 + 1.7 + 14 + 32.2).n = 89 → n =1 Vậy công thức phân tử của X là C 3 H 7 NO 2 ."}, {"u": "B13", "q": "[VietJack B13] Theo thuyết cấu tạo hóa học, trong phân tử các chất hữu cơ, các nguyên tử liên kết với nhau", "o": ["theo đúng hóa trị.", "theo đúng hóa trị và theo một thứ tự nhất định.", "theo đúng số oxi hóa.", "theo một thứ tự nhất định."], "a": 1, "e": "Theo thuyết cấu tạo hóa học, trong phân tử các chất hữu cơ, các nguyên tử liên kết với nhau theo đúng hóa trị và theo một thứ tự nhất định."}, {"u": "B13", "q": "[VietJack B13] Đồng phân là", "o": ["những hợp chất có cùng phân tử khối nhưng có cấu tạo hóa học khác nhau.", "những hợp chất có cùng công thức phân tử nhưng có cấu tạo hóa học khác nhau.", "những hợp chất có cùng công thức phân tử nhưng có tính chất hóa học khác nhau.", "những chất khác nhau nhưng có cùng công thức phân tử."], "a": 3, "e": "Đồng phân là những chất khác nhau nhưng có cùng công thức phân tử."}, {"u": "B13", "q": "[VietJack B13] Cặp chất nào sau đây là đồng phân của nhau?", "o": ["C 2 H 5 OH và CH 3 -O-C 2 H 5 .", "CH 3 -O-CH 3 và CH 3 CHO.", "CH 3 -CH 2 -CH 2 -CH 3 và CH 3 -CH 2 -CH=CH 2 .", "CH 3 -CH 2 -CH 2 -OH và CH 3 -CH(OH)-CH 3 ."], "a": 3, "e": "Cặp chất là đồng phân của nhau: CH 3 -CH 2 -CH 2 -OH và CH 3 -CH(OH)-CH 3 vì có cùng công thức phân tử là C 3 H 8 O."}, {"u": "B13", "q": "[VietJack B13] Hai chất CH 3 COOCH 3 và HCOOCH 2 CH 3 là", "o": ["Đồng đẳng.", "Đồng vị.", "Đồng phân cấu tạo.", "Cùng một chất."], "a": 2, "e": "Hai chất CH 3 COOCH 3 và HCOOCH 2 CH 3 là đồng phân cấu tạo."}, {"u": "B13", "q": "[VietJack B13] Hiện tượng các chất có cấu tạo và tính chất hoá học tương tự nhau, phân tử hơn kém nhau một hay nhiều nhóm methylen ( – CH 2 – ) được gọi là hiện tượng:", "o": ["đồng phân.", "đồng đẳng.", "đồng vị.", "đồng khối."], "a": 1, "e": "Hiện tượng các chất có cấu tạo và tính chất hoá học tương tự nhau, phân tử hơn kém nhau một hay nhiều nhóm methylen ( – CH 2 – ) được gọi là hiện tượng đồng đẳng."}, {"u": "B13", "q": "[VietJack B13] Trong các dãy chất sau đây, dãy nào gồm các chất là đồng đẳng của nhau?", "o": ["CH 4 , C 2 H 6 và C 4 H 8 .", "CH 3 -O-CH 3 và CH 3 -CH 2 -OH.", "CH 3 -CH 2 -OH và CH 3 -CH 2 -CH 2 -OH.", "CH 4 và C 3 H 6 ."], "a": 2, "e": "Hiện tượng các chất có cấu tạo và tính chất hoá học tương tự nhau, phân tử hơn kém nhau một hay nhiều nhóm methylen ( – CH 2 – ) được gọi là hiện tượng đồng đẳng. Các chất là đồng đẳng của nhau: CH 3 -CH 2 -OH và CH 3 -CH 2 -CH 2 -OH."}, {"u": "B13", "q": "[VietJack B13] Hợp chất nào sau đây là đồng đẳng của acetic acid CH 3 COOH?", "o": ["HOOC-COOH.", "CH 3 COOCH 3 .", "HOCH 2 COOH.", "HCOOH."], "a": 3, "e": "Hiện tượng các chất có cấu tạo và tính chất hoá học tương tự nhau, phân tử hơn kém nhau một hay nhiều nhóm methylen ( – CH 2 – ) được gọi là hiện tượng đồng đẳng. Đồng đẳng của acetic acid CH 3 COOH là HCOOH."}, {"u": "B13", "q": "[VietJack B13] Công thức thu gọn nào sau đây tương ứng với công thức phân tử C 3 H 4 O 2 ?", "o": ["CH 3 COOCH 3 .", "CH 2 =CH-COOH.", "HCOOCH 2 CH 3 .", "CH≡C-COOH."], "a": 1, "e": "Công thức thu gọn tương ứng với công thức phân tử C 3 H 4 O 2 là CH 2 =CH-COOH."}, {"u": "B13", "q": "[VietJack B13] Xác định công thức cấu tạo thu gọn của hợp chất sau:", "o": ["CH 3 CH 2 COOH.", "CH 3 CH 2 CH 2 COOH.", "CH 3 CH 2 CH 2 OH.", "CH 3 CH 2 CHOHCHO."], "a": 1, "e": "Công thức cấu tạo thu gọn của hợp chất là: CH 3 CH 2 CH 2 COOH."}, {"u": "B13", "q": "[VietJack B13] Hai chất có công thức: Nhận xét nào sau đây đúng?", "o": ["Là các công thức của hai chất có cùng công thức phân tử nhưng có cấu tạo khác nhau.", "Là các công thức của hai chất có cùng công thức phân tử những có cấu tạo tương tự nhau.", "Chỉ là công thức của một chất vì công thức phân tử và cấu tạo đều giống nhau.", "Là các công thức của hai chất có công thức phân tử và cấu tạo đều khác nhau."], "a": 2, "e": "Hai chất chỉ là công thức của một chất vì công thức phân tử và cấu tạo đều giống nhau."}, {"u": "B13", "q": "[VietJack B13] Công thức cấu tạo thu gọn nhất của một hợp chất X như sau: Công thức cấu tạo thu gọn của X là", "o": ["CH 2 =CH-CH 2 -CH=CH 2 .", "CH 2 =C=CH 2 .", "CH 3 -CH=CH-CH 3 .", "CH 2 =CH-CH=CH 2 ."], "a": 3, "e": "Công thức cấu tạo thu gọn của X là CH 2 =CH-CH=CH 2 ."}, {"u": "B13", "q": "[VietJack B13] Cho các hợp chất chứa vòng thơm: (X) C 6 H 5 OH, (Y) CH 3 C 6 H 4 OH, (Z) C 6 H 5 CH 2 OH, (T) C 2 H 3 C 6 H 4 OH. Những hợp chất thuộc cùng một dãy đồng đẳng là:", "o": ["X, Z.", "X, Y, Z.", "Y, X.", "X, Y, T."], "a": 2, "e": "Hiện tượng các chất có cấu tạo và tính chất hoá học tương tự nhau, phân tử hơn kém nhau một hay nhiều nhóm methylen ( – CH 2 – ) được gọi là hiện tượng đồng đẳng. Những hợp chất thuộc cùng một dãy đồng đẳng là Y, X."}, {"u": "B13", "q": "[VietJack B13] Chất nào sau đây có đồng phân hình học?", "o": ["C H 3 − C ≡ C − C H 3 .", "C H 2 C l − C H 2 C l .", "C H 3 − C H = C H − C H 3 .", "C H 2 = C C l − C H 3 ."], "a": 2, "e": "Chất có đồng phân hình học là: C H 3 − C H = C H − C H 3 ."}, {"u": "B13", "q": "[VietJack B13] Cho ba công thức cấu tạo sau: Kết luận nào sau đây là đúng?", "o": ["X, Y, Z là đồng phân vị trí mạch carbon.", "X và Y là đồng phân cấu tạo; Z là đồng đẳng của X và Y.", "X, Y, Z thuộc ba dãy đồng đẳng khác nhau.", "X là đồng đẳng của Y và Z; Y và Z là đồng phân cấu tạo."], "a": 1, "e": "X và Y là đồng phân cấu tạo; Z là đồng đẳng của X và Y."}, {"u": "B13", "q": "[VietJack B13] Cho các cặp chất: (1) CH 3 CH 2 OH và CH 3 OCH 3 ­ (2) CH 3 CH 2 Br và BrCH 2 CH 3 (3) CH 2 =CH-CH 2 OH và CH 3 CH 2 CHO (4) (CH 3 ) 2 NH và CH 3 CH 2 NH 2 Có bao nhiêu cặp là đồng phân?", "o": ["1.", "2.", "4.", "3."], "a": 3, "e": "Cặp đồng phân là (1), (3), (4); (2) là cùng một chất."}, {"u": "B10", "q": "Liên kết hóa học chủ yếu trong phân tử hợp chất hữu cơ là loại liên kết nào?", "o": ["Liên kết kim loại.", "Liên kết ion.", "Liên kết cộng hóa trị.", "Liên kết cho – nhận thuần túy."], "a": 2, "e": "Trong HCHC, liên kết hóa học chủ yếu là liên kết cộng hóa trị."}, {"u": "B10", "q": "Hợp chất hữu cơ thường có đặc điểm vật lí chung nào sau đây?", "o": ["Phản ứng hóa học xảy ra tức thời và luôn hoàn toàn theo một hướng.", "Nhiệt độ nóng chảy rất cao, dẫn điện tốt ở trạng thái rắn.", "Tan vô hạn trong nước và không cháy trong oxygen.", "Nhiệt độ nóng chảy, nhiệt độ sôi thấp, dễ bay hơi, thường không tan hoặc ít tan trong nước."], "a": 3, "e": "HCHC đa số có t_nc, t_s thấp, dễ bay hơi, kém bền nhiệt, dễ cháy, thường ít tan trong nước nhưng tan tốt trong dung môi hữu cơ."}, {"u": "B10", "q": "Trong phổ hồng ngoại (IR), tín hiệu hấp thụ đặc trưng của liên kết O–H (alcohol) nằm trong vùng số sóng nào?", "o": ["1750 – 1650 cm⁻¹ (dạng nhọn, mạnh).", "3650 – 3200 cm⁻¹ (dạng tù, rộng).", "2260 – 2100 cm⁻¹.", "1200 – 1000 cm⁻¹."], "a": 1, "e": "Nhóm -OH của alcohol hấp thụ đặc trưng ở 3650–3200 cm⁻¹."}, {"u": "B10", "q": "Tín hiệu hấp thụ mạnh, sắc nhọn ở vùng 1750 – 1650 cm⁻¹ trên phổ hồng ngoại IR đặc trưng cho liên kết nào?", "o": ["Liên kết C–C đơn của alkane.", "Liên kết O–H của nước.", "Liên kết C=O (aldehyde, ketone, carboxylic acid, ester).", "Liên kết N–H của amine."], "a": 2, "e": "Peak mạnh ở ~1700 cm⁻¹ (1750–1650 cm⁻¹) là dấu hiệu kinh điển của nhóm carbonyl C=O."}, {"u": "B10", "q": "Dẫn xuất của hydrocarbon là hợp chất hữu cơ mà trong phân tử ngoài C, H còn có nguyên tố nào khác?", "o": ["Không chứa nguyên tố carbon.", "Chỉ có C và H.", "Chỉ có kim loại kiềm và carbon.", "O, N, S, P, halogen (F, Cl, Br, I)..."], "a": 3, "e": "Hydrocarbon chỉ gồm C và H; dẫn xuất hydrocarbon ngoài C, H còn có O, N, halogen..."}, {"u": "B11", "q": "Phương pháp chưng cất dựa trên sự khác nhau về tính chất nào của các chất trong hỗn hợp lỏng?", "o": ["Nhiệt độ sôi khác nhau.", "Độ tan khác nhau trong nước lạnh.", "Khả năng hấp phụ khác nhau lên pha tĩnh.", "Khối lượng riêng khác nhau của hai chất không trộn lẫn."], "a": 0, "e": "Chưng cất tách các chất lỏng có nhiệt độ sôi khác nhau."}, {"u": "B11", "q": "Để tách hỗn hợp hai chất lỏng không trộn lẫn vào nhau (như tinh dầu và nước), ta dùng phương pháp và dụng cụ nào?", "o": ["Chiết lỏng – lỏng bằng phễu chiết.", "Chưng cất phân đoạn bằng ống sinh hàn.", "Kết tinh lại bằng giấy lọc.", "Sắc kí cột bằng silica gel."], "a": 0, "e": "Hai chất lỏng không tan vào nhau tách lớp -> dùng phễu chiết (chiết lỏng – lỏng)."}, {"u": "B11", "q": "Làm đường phèn từ nước mía, tách muối ăn từ nước biển hoặc tách benzoic acid rắn từ dung dịch nóng là ứng dụng của phương pháp nào?", "o": ["Phương pháp kết tinh.", "Phương pháp chưng cất lôi cuốn hơi nước.", "Phương pháp sắc kí giấy.", "Phương pháp chiết lỏng – khí."], "a": 0, "e": "Kết tinh dựa trên sự khác nhau về độ tan của chất rắn theo nhiệt độ."}, {"u": "B11", "q": "Ngâm rượu thuốc, pha trà, chiết β-carotene từ củ cà rốt bằng dung môi hữu cơ là ứng dụng của phương pháp nào?", "o": ["Chiết lỏng – rắn.", "Chưng cất thường.", "Sắc kí cột.", "Kết tinh phân đoạn."], "a": 0, "e": "Dùng dung môi lỏng hòa tan chất hữu cơ từ mẫu rắn gọi là chiết lỏng – rắn."}, {"u": "B11", "q": "Nguyên tắc của phương pháp sắc kí cột là dựa trên sự khác nhau về đại lượng nào?", "o": ["Khả năng hấp phụ lên pha tĩnh và khả năng hòa tan trong pha động của các chất.", "Nhiệt độ nóng chảy của các tinh thể rắn.", "Áp suất hơi bão hòa ở nhiệt độ phòng.", "Khối lượng phân tử trên phổ khối lượng MS."], "a": 0, "e": "Sắc kí cột tách hỗn hợp dựa vào sự phân bố khác nhau giữa pha tĩnh (silica gel/alumina) và pha động (dung môi rửa giải)."}, {"u": "B11", "q": "Trong sắc kí cột, chất bị pha tĩnh hấp phụ càng yếu (và tan tốt trong pha động) thì sẽ di chuyển như thế nào?", "o": ["Di chuyển nhanh hơn và ra khỏi cột trước.", "Di chuyển chậm nhất và ở lại đỉnh cột.", "Kết tủa ngay trên bề mặt cột.", "Bay hơi hoàn toàn không thu được."], "a": 0, "e": "Hấp phụ yếu + hòa tan tốt trong pha động -> đi xuống nhanh -> ra khỏi cột trước."}, {"u": "B12", "q": "Trên phổ khối lượng (MS) của một hợp chất hữu cơ, peak ion phân tử [M⁺] thường là peak có đặc điểm gì?", "o": ["Có giá trị m/z lớn nhất (thường ở ngoài cùng bên phải), cho biết phân tử khối M của chất.", "Có cường độ cao nhất (100%) ở giữa phổ.", "Luôn nằm ở m/z = 15.", "Cho biết số sóng dao động của liên kết O–H."], "a": 0, "e": "Peak ion phân tử [M⁺] có giá trị m/z lớn nhất, bằng đúng phân tử khối M của hợp chất."}, {"u": "B12", "q": "Hợp chất hữu cơ X có công thức đơn giản nhất là CH₂O và phân tử khối M = 180. Công thức phân tử của X là:", "o": ["C₆H₁₂O₆.", "C₂H₄O₂.", "C₃H₆O₃.", "CH₂O."], "a": 0, "e": "(CH₂O)_n = 30n = 180 => n = 6 => C₆H₁₂O₆."}, {"u": "B12", "q": "Hợp chất hữu cơ Y có công thức phân tử C₄H₈O₂. Công thức đơn giản nhất của Y là:", "o": ["C₂H₄O.", "CH₂O.", "C₄H₈O₂.", "C₂H₄O₂."], "a": 0, "e": "Chia tỉ lệ 4:8:2 cho 2 được 2:4:1 => CTĐGN là C₂H₄O."}, {"u": "B12", "q": "Đốt cháy hoàn toàn 1 hợp chất hữu cơ chỉ thu được CO₂ và H₂O. Nguyên tố chắc chắn có mặt trong hợp chất hữu cơ đó là:", "o": ["C và H (có thể có O).", "C, H và N.", "Chỉ có C và O.", "C, H, O và Cl."], "a": 0, "e": "Sản phẩm có CO₂ và H₂O => chắc chắn có C và H; còn O có thể từ O₂ không khí hoặc từ chất ban đầu."}, {"u": "B13", "q": "Theo thuyết cấu tạo hóa học của Butlerov, trong phân tử hợp chất hữu cơ, nguyên tố carbon luôn có hóa trị mấy?", "o": ["Hóa trị IV.", "Hóa trị II.", "Hóa trị III.", "Hóa trị thay đổi từ I đến VI."], "a": 0, "e": "Trong HCHC, C luôn có hóa trị IV, H hóa trị I, O hóa trị II."}, {"u": "B13", "q": "Các chất có cùng công thức phân tử nhưng cấu tạo hóa học khác nhau (nên tính chất hóa học khác nhau) được gọi là:", "o": ["Các chất đồng phân.", "Các chất đồng đẳng.", "Các chất đồng vị.", "Các dạng thù hình."], "a": 0, "e": "Cùng CTPT + khác CTCT = đồng phân."}, {"u": "B13", "q": "Các chất đồng đẳng là những hợp chất có tính chất hóa học tương tự nhau và thành phần phân tử hơn kém nhau:", "o": ["Một hay nhiều nhóm –CH₂–.", "Một hay nhiều nguyên tử O.", "Một hay nhiều nhóm –OH.", "Một hay nhiều nguyên tử H."], "a": 0, "e": "Đồng đẳng: cấu tạo tương tự -> tính chất hóa học tương tự, phân tử hơn kém nhau k nhóm -CH₂-."}, {"u": "B13", "q": "Cặp chất CH₃–CH₂–OH (ethanol) và CH₃–O–CH₃ (dimethyl ether) là loại đồng phân nào?", "o": ["Đồng phân nhóm chức.", "Đồng phân mạch carbon.", "Đồng phân vị trí nhóm chức.", "Đồng đẳng kế tiếp."], "a": 0, "e": "Cùng CTPT C₂H₆O; một chất có nhóm -OH (alcohol), một chất có nhóm -O- (ether) => đồng phân nhóm chức."}, {"u": "B13", "q": "Cặp chất CH₃–CH₂–CH₂–CH₃ (butane) và CH₃–CH(CH₃)–CH₃ (isobutane) là loại đồng phân nào?", "o": ["Đồng phân mạch carbon.", "Đồng phân vị trí liên kết bội.", "Đồng phân nhóm chức.", "Đồng phân hình học."], "a": 0, "e": "Cùng CTPT C₄H₁₀; một chất mạch không nhánh, một chất mạch nhánh => đồng phân mạch carbon."}, {"u": "B13", "q": "Cặp chất CH₂=CH–CH₂–CH₃ (but-1-ene) và CH₃–CH=CH–CH₃ (but-2-ene) là loại đồng phân nào?", "o": ["Đồng phân vị trí liên kết bội (liên kết đôi).", "Đồng phân nhóm chức.", "Đồng phân mạch carbon.", "Đồng đẳng của nhau."], "a": 0, "e": "Cùng mạch 4C không nhánh, khác vị trí nối đôi C=C => đồng phân vị trí liên kết bội."}, {"u": "B13", "q": "Số đồng phân cấu tạo ứng với công thức phân tử C₅H₁₂ là bao nhiêu?", "o": ["3 đồng phân.", "2 đồng phân.", "4 đồng phân.", "5 đồng phân."], "a": 0, "e": "C₅H₁₂ có 3 đồng phân cấu tạo: pentane, isopentane (2-methylbutane), neopentane (2,2-dimethylpropane)."}, {"u": "B13", "q": "Trong công thức khung phân tử (công thức skeletal), mỗi đỉnh và đầu mút đoạn thẳng biểu diễn nguyên tử nào?", "o": ["Nguyên tử carbon (và các nguyên tử H liên kết với nó được ẩn đi).", "Nguyên tử oxygen.", "Nguyên tử hydrogen.", "Nhóm chức –OH."], "a": 0, "e": "Công thức khung phân tử chỉ vẽ khung liên kết giữa các C và các nhóm chức/nguyên tử khác C, H."}];
+
+const HOA_FILL = [{"q": "Hợp chất hữu cơ là hợp chất của nguyên tố {0} (trừ CO, CO₂, muối carbonate, cyanide, carbide...).", "a": ["carbon", "cacbon", "c"]}, {"q": "Các chất vô cơ chứa carbon bị loại trừ khỏi HCHC gồm CO, CO₂, muối carbonate, carbide và {0}.", "a": ["cyanide", "xianua"]}, {"q": "Hợp chất hữu cơ chỉ gồm 2 nguyên tố C và H được gọi là {0}.", "a": ["hydrocarbon", "hiđrocacbon"]}, {"q": "Hợp chất hữu cơ ngoài C, H còn chứa O, N, halogen... được gọi là {0} của hydrocarbon.", "a": ["dẫn xuất", "dan xuat"]}, {"q": "Liên kết hóa học chủ yếu trong phân tử hợp chất hữu cơ là liên kết {0}.", "a": ["cộng hóa trị", "cong hoa tri"]}, {"q": "Đa số hợp chất hữu cơ có nhiệt độ nóng chảy và nhiệt độ sôi {0}.", "a": ["thấp", "thap"]}, {"q": "Đa số hợp chất hữu cơ không tan hoặc ít tan trong nước, nhưng tan nhiều trong {0}.", "a": ["dung môi hữu cơ", "dung moi huu co"]}, {"q": "Phản ứng hóa học hữu cơ thường xảy ra chậm, không hoàn toàn và không theo một {0} nhất định.", "a": ["hướng", "huong"]}, {"q": "Nguyên tử hoặc nhóm nguyên tử gây ra tính chất hóa học đặc trưng của hợp chất hữu cơ gọi là {0}.", "a": ["nhóm chức", "nhom chuc"]}, {"q": "Nhóm chức -OH gắn trực tiếp với nguyên tử carbon no là đặc trưng của loại hợp chất {0}.", "a": ["alcohol", "ancol"]}, {"q": "Nhóm chức -CHO là đặc trưng của loại hợp chất {0}.", "a": ["aldehyde", "anđehit", "andehit"]}, {"q": "Nhóm chức -COOH là đặc trưng của loại hợp chất {0}.", "a": ["carboxylic acid", "axit cacboxylic"]}, {"q": "Nhóm chức -CO- nằm giữa 2 gốc hydrocarbon là đặc trưng của loại hợp chất {0}.", "a": ["ketone", "xeton"]}, {"q": "Nhóm chức -COO- là đặc trưng của loại hợp chất {0}.", "a": ["ester", "este"]}, {"q": "Trên phổ hồng ngoại (IR), nhóm -OH của alcohol có tín hiệu hấp thụ rộng trong vùng {0} cm⁻¹.", "a": ["3600-3200", "3500-3200", "3200-3600", "3200-3500"]}, {"q": "Trên phổ IR, liên kết C=O đặc trưng cho nhóm carbonyl có peak mạnh, nhọn trong vùng {0} cm⁻¹.", "a": ["1750-1650", "1650-1750", "1740-1670", "1760-1660"]}, {"q": "Trên phổ IR, nhóm -OH của carboxylic acid cho dải hấp thụ rất rộng trong vùng {0} cm⁻¹.", "a": ["3300-2500", "2500-3300"]}, {"q": "Phương pháp tách các chất lỏng dựa vào sự khác nhau về nhiệt độ sôi là phương pháp {0}.", "a": ["chưng cất", "chung cat"]}, {"q": "Để tách tinh dầu sả (ít tan trong nước, bay hơi theo hơi nước), người ta dùng chưng cất {0}.", "a": ["lôi cuốn hơi nước", "loi cuon hoi nuoc"]}, {"q": "Phương pháp tách dựa trên độ tan khác nhau trong 2 dung môi không trộn lẫn là phương pháp {0}.", "a": ["chiết", "chiet"]}, {"q": "Dụng cụ chuyên dùng trong phòng thí nghiệm để chiết lỏng – lỏng là {0}.", "a": ["phễu chiết", "pheu chiet"]}, {"q": "Ngâm thảo dược trong rượu trắng (ngâm rượu thuốc) là ứng dụng của phương pháp chiết {0}.", "a": ["lỏng - rắn", "long - ran", "lỏng rắn", "long ran"]}, {"q": "Phương pháp tách và tinh chế chất rắn dựa vào độ tan thay đổi theo nhiệt độ là phương pháp {0}.", "a": ["kết tinh", "ket tinh"]}, {"q": "Làm đường cát trắng hoặc đường phèn từ nước mía là ứng dụng của phương pháp {0}.", "a": ["kết tinh", "ket tinh"]}, {"q": "Phương pháp tách hỗn hợp dựa vào tốc độ dịch chuyển khác nhau qua pha tĩnh là phương pháp {0}.", "a": ["sắc kí cột", "sac ki cot", "sắc kí", "sac ki"]}, {"q": "Trong sắc kí cột, chất bị hấp phụ {0} trên pha tĩnh sẽ di chuyển nhanh hơn và ra khỏi cột trước.", "a": ["yếu hơn", "yeu hon", "kém hơn", "kem hon"]}, {"q": "Công thức biểu thị tỉ lệ tối giản về số lượng nguyên tử các nguyên tố gọi là công thức {0}.", "a": ["đơn giản nhất", "don gian nhat", "ctđgn"]}, {"q": "Công thức biểu thị số lượng nguyên tử thực tế của mỗi nguyên tố trong phân tử gọi là công thức {0}.", "a": ["phân tử", "phan tu", "ctpt"]}, {"q": "Trên phổ khối lượng (MS), giá trị m/z lớn nhất của peak ion phân tử [M⁺] bằng {0} của hợp chất.", "a": ["phân tử khối", "phan tu khoi", "m"]}, {"q": "Độ bất bão hòa k của phân tử CₓHᵧO𝓏 được tính bằng công thức k = {0}.", "a": ["(2x+2-y)/2", "(2x + 2 - y)/2"]}, {"q": "Trong hợp chất hữu cơ, nguyên tử carbon luôn có hóa trị {0}.", "a": ["iv", "4", "bốn"]}, {"q": "Ba dạng mạch carbon thường gặp là mạch không nhánh, mạch nhánh và mạch {0}.", "a": ["vòng", "vong"]}, {"q": "Các chất hơn kém nhau một hay nhiều nhóm {0} và có tính chất hóa học tương tự nhau thuộc cùng dãy đồng đẳng.", "a": ["-ch2-", "ch2"]}, {"q": "Những chất có cùng công thức phân tử nhưng cấu tạo hóa học khác nhau gọi là các chất {0}.", "a": ["đồng phân", "dong phan"]}, {"q": "Điều kiện để alkene abC=Ccd có đồng phân hình học (cis–trans) là {0}.", "a": ["a ≠ b và c ≠ d", "a!=b và c!=d", "a khác b và c khác d"]}, {"q": "Phản ứng hóa học của hợp chất hữu cơ thường xảy ra {0}, không hoàn toàn và không theo một hướng nhất định.", "a": ["chậm", "cham"]}, {"q": "Hợp chất hữu cơ chỉ gồm 2 nguyên tố carbon và hydrogen được gọi là {0}.", "a": ["hydrocarbon", "hiđrocacbon"]}, {"q": "Hợp chất hữu cơ ngoài C, H còn chứa các nguyên tố khác như O, N, halogen... được gọi là {0} của hydrocarbon.", "a": ["dẫn xuất", "dan xuat"]}, {"q": "Nhóm nguyên tử gây ra những tính chất hóa học đặc trưng của phân tử hợp chất hữu cơ được gọi là {0}.", "a": ["nhóm chức", "nhom chuc"]}, {"q": "Nhóm chức –OH liên kết trực tiếp với nguyên tử C no là nhóm chức của {0}.", "a": ["alcohol", "ancol"]}, {"q": "Nhóm chức –COOH đặc trưng cho dãy hợp chất {0}.", "a": ["carboxylic acid", "axit cacboxylic", "acid carboxylic"]}, {"q": "Nhóm chức –CHO đặc trưng cho hợp chất {0}.", "a": ["aldehyde", "anđehit", "andehit"]}, {"q": "Nhóm chức –COO– là nhóm chức đặc trưng của hợp chất {0}.", "a": ["ester", "este"]}, {"q": "Trên phổ hồng ngoại (IR), số sóng hấp thụ của liên kết C=O nằm trong vùng khoảng {0} cm⁻¹.", "a": ["1750 - 1650", "1750-1650", "1700", "1750 – 1650", "1740 - 1680"]}, {"q": "Trên phổ hồng ngoại (IR), số sóng hấp thụ dạng tù, rộng ở vùng 3650–3200 cm⁻¹ đặc trưng cho liên kết {0}.", "a": ["o-h", "o–h", "oh"]}, {"q": "Phương pháp tách các chất lỏng có nhiệt độ sôi khác nhau dựa vào sự bay hơi và ngưng tụ gọi là {0}.", "a": ["chưng cất", "chung cat"]}, {"q": "Phương pháp tách tinh dầu sả, tinh dầu bưởi từ thực vật bằng hơi nước là chưng cất {0}.", "a": ["lôi cuốn hơi nước", "loi cuon hoi nuoc"]}, {"q": "Phương pháp dùng dung môi thích hợp để hòa tan chất cần tách ra khỏi hỗn hợp rắn hoặc lỏng gọi là phương pháp {0}.", "a": ["chiết", "chiet"]}, {"q": "Để tách hỗn hợp hai chất lỏng không trộn lẫn vào nhau, người ta sử dụng dụng cụ là {0}.", "a": ["phễu chiết", "pheu chiet"]}, {"q": "Phương pháp tách và tinh chế chất rắn dựa vào sự khác nhau về độ tan của các chất theo nhiệt độ gọi là {0}.", "a": ["kết tinh", "ket tinh"]}, {"q": "Trong phương pháp sắc kí cột, chất nhồi trong cột (như silica gel, bột Al₂O₃) đóng vai trò là pha {0}.", "a": ["tĩnh", "tinh"]}, {"q": "Trong sắc kí cột, dung môi chảy qua cột để rửa giải các chất đóng vai trò là pha {0}.", "a": ["động", "dong"]}, {"q": "Chất bị pha tĩnh hấp phụ càng {0} thì di chuyển trong cột sắc kí càng nhanh và ra khỏi cột trước.", "a": ["yếu", "yeu", "kém", "kem"]}, {"q": "Công thức biểu thị tỉ lệ tối giản về số nguyên tử của các nguyên tố trong phân tử gọi là công thức {0}.", "a": ["đơn giản nhất", "don gian nhat", "ctđgn"]}, {"q": "Công thức biểu thị số lượng nguyên tử chính xác của mỗi nguyên tố trong phân tử gọi là công thức {0}.", "a": ["phân tử", "phan tu", "ctpt"]}, {"q": "Để xác định phân tử khối (M) của hợp chất hữu cơ bằng phương pháp hiện đại, người ta dùng phổ {0} (MS).", "a": ["khối lượng", "khoi luong"]}, {"q": "Theo thuyết cấu tạo hóa học, trong hợp chất hữu cơ, nguyên tử carbon luôn có hóa trị {0}.", "a": ["iv", "4", "bốn", "bon"]}, {"q": "Những hợp chất khác nhau nhưng có cùng công thức phân tử được gọi là các chất {0}.", "a": ["đồng phân", "dong phan"]}, {"q": "Những hợp chất có thành phần phân tử hơn kém nhau một hay nhiều nhóm –CH₂– nhưng có tính chất hóa học tương tự nhau gọi là các chất {0}.", "a": ["đồng đẳng", "dong dang"]}, {"q": "CH₃–CH₂–OH và CH₃–O–CH₃ là cặp đồng phân {0}.", "a": ["nhóm chức", "nhom chuc"]}];
+
+const HOA_SHORT = [{"q": "1. Vì sao CO₂, Na₂CO₃, CaC₂ chứa carbon nhưng KHÔNG phải là hợp chất hữu cơ?", "a": "Vì tính chất hóa học của chúng giống các hợp chất vô cơ (oxide, muối vô cơ, carbide), không mang đặc trưng cấu tạo mạch carbon và liên kết cộng hóa trị của HCHC."}, {"q": "2. Nêu 3 tính chất vật lí và 2 tính chất hóa học đặc trưng của hợp chất hữu cơ.", "a": "• Vật lí: (1) t°nc, t°s thấp (dễ bay hơi); (2) ít/không tan trong nước; (3) tan nhiều trong dung môi hữu cơ.<br>• Hóa học: (1) kém bền nhiệt, dễ cháy; (2) phản ứng chậm, không hoàn toàn, theo nhiều hướng."}, {"q": "3. Kể tên 6 nhóm chức cơ bản cùng công thức của chúng.", "a": "Alcohol (-OH), Ether (-O-), Aldehyde (-CHO), Ketone (-CO-), Carboxylic acid (-COOH), Ester (-COO-), Amine (-NH₂)."}, {"q": "4. Dựa vào phổ IR, làm sao phân biệt nhanh CH₃-CH₂-OH và CH₃-O-CH₃?", "a": "CH₃-CH₂-OH có nhóm -OH nên xuất hiện peak hấp thụ tù, rộng ở <strong>3600–3200 cm⁻¹</strong>; còn CH₃-O-CH₃ (ether) <strong>không có</strong> peak này."}, {"q": "5. Dựa vào phổ IR, làm sao phân biệt nhanh Aldehyde (CH₃CHO) và Ketone (CH₃COCH₃)?", "a": "Cả hai đều có peak C=O (~1700 cm⁻¹), nhưng Aldehyde có thêm <strong>peak đôi C–H của nhóm -CHO ở vùng 2850–2700 cm⁻¹</strong>, còn Ketone không có."}, {"q": "6. Nêu nguyên tắc của phương pháp chưng cất và cho 2 ví dụ thực tế.", "a": "Dựa vào sự khác nhau về <strong>nhiệt độ sôi</strong>. VD: (1) Nấu rượu gạo (tách ethanol khỏi nước); (2) Chưng cất lôi cuốn hơi nước tách tinh dầu sả/quế/bưởi."}, {"q": "7. Phân biệt Chiết lỏng – lỏng và Chiết lỏng – rắn. Mỗi loại cho 1 ví dụ.", "a": "• <strong>Chiết lỏng–lỏng:</strong> Dùng 2 dung môi lỏng không trộn lẫn + phễu chiết (VD: tách dầu ăn khỏi nước, tách tinh dầu khỏi lớp nước).<br>• <strong>Chiết lỏng–rắn:</strong> Dùng dung môi lỏng hòa tan chất hữu cơ từ chất rắn (VD: ngâm rượu thuốc, pha trà, chiết curcumin từ củ nghệ)."}, {"q": "8. Nêu nguyên tắc và các bước cơ bản của phương pháp kết tinh.", "a": "Nguyên tắc: Dựa vào <strong>độ tan thay đổi theo nhiệt độ</strong>. Các bước: Hòa tan chất rắn tạo dung dịch bão hòa ở nhiệt độ cao → lọc bỏ tạp chất không tan → để nguội/làm lạnh cho tinh thể kết tinh → lọc lấy tinh thể."}, {"q": "9. Trong sắc kí cột, pha tĩnh là gì, pha động là gì? Cơ chế tách diễn ra như thế nào?", "a": "Pha tĩnh là chất rắn hấp phụ nhồi trong cột (silica gel, Al₂O₃); pha động là dung môi lỏng chảy qua cột. Chất bị hấp phụ yếu trên pha tĩnh và tan tốt trong pha động sẽ đi nhanh và ra khỏi cột trước."}, {"q": "10. Công thức đơn giản nhất (CTĐGN) và Công thức phân tử (CTPT) khác nhau ở điểm nào?", "a": "CTĐGN chỉ cho biết <strong>tỉ lệ tối giản</strong> số nguyên tử; CTPT cho biết <strong>số nguyên tử thực tế</strong> của mỗi nguyên tố trong 1 phân tử."}, {"q": "11. Phổ khối lượng (MS) giúp xác định đại lượng nào của hợp chất hữu cơ? Đọc như thế nào?", "a": "Giúp xác định <strong>phân tử khối (M)</strong>: đọc giá trị <strong>m/z lớn nhất</strong> của peak ion phân tử [M⁺]."}, {"q": "12. Chất X có CTĐGN là C₂H₃O và peak [M⁺] = 86. Tìm CTPT của X.", "a": "(C₂H₃O)ₙ = (24+3+16)n = 43n = 86 ⇒ n = 2 ⇒ CTPT: <strong>C₄H₆O₂</strong>."}, {"q": "13. Đốt cháy hoàn toàn 0,1 mol chất hữu cơ X (chứa C, H, O) thu được 0,3 mol CO₂ và 0,3 mol H₂O. Biết M_X = 74. Tìm CTPT của X.", "a": "Số C = 0,3/0,1 = 3; Số H = (2×0,3)/0,1 = 6 ⇒ 12×3 + 6 + 16z = 74 ⇒ 16z = 32 ⇒ z = 2 ⇒ CTPT của X là <strong>C₃H₆O₂</strong>."}, {"q": "14. Tính nhanh độ bất bão hòa k của: C₃H₈, C₃H₆, C₃H₄, C₆H₆, C₃H₆O₂.", "a": "• C₃H₈: k=0 | • C₃H₆: k=1 | • C₃H₄: k=2 | • C₆H₆: k=4 | • C₃H₆O₂: k=1."}, {"q": "15. Nêu 3 luận điểm cơ bản của Thuyết cấu tạo hóa học (Butlerov).", "a": "(1) Nguyên tử liên kết theo đúng hóa trị và thứ tự nhất định; (2) Carbon liên kết trực tiếp với nhau tạo mạch không nhánh, nhánh, vòng; (3) Tính chất phụ thuộc thành phần phân tử và cấu tạo hóa học."}, {"q": "16. Thế nào là công thức khung phân tử? Vẽ/mô tả công thức khung phân tử của butane (CH₃-CH₂-CH₂-CH₃).", "a": "Chỉ vẽ các đoạn thẳng nối giữa các nguyên tử C (mỗi đỉnh/đầu mút là 1 nguyên tử C, không ghi C và H gắn với C). Butane là đường gấp khúc gồm 3 đoạn thẳng (4 đỉnh)."}, {"q": "17. Hai chất CH₃-CH₂-OH và CH₃-O-CH₂-CH₃ hơn kém nhau đúng 1 nhóm -CH₂-. Chúng có phải là đồng đẳng của nhau không? Vì sao?", "a": "<strong>KHÔNG!</strong> Vì CH₃-CH₂-OH là alcohol còn CH₃-O-CH₂-CH₃ là ether — cấu tạo và tính chất hóa học hoàn toàn khác nhau."}, {"q": "18. Đếm số đồng phân cấu tạo của: C₄H₁₀, C₅H₁₂, C₄H₈ (mạch hở), C₃H₈O.", "a": "C₄H₁₀: <strong>2</strong> | C₅H₁₂: <strong>3</strong> | C₄H₈ mạch hở: <strong>3</strong> | C₃H₈O: <strong>3</strong> (2 alcohol + 1 ether)."}, {"q": "19. Chất CH₃-CH=CH-CH₂-CH₃ có đồng phân hình học không? Giải thích.", "a": "<strong>CÓ.</strong> Vì ở C=C: bên trái gắn H ≠ CH₃; bên phải gắn H ≠ C₂H₅ (thỏa mãn a ≠ b và c ≠ d)."}, {"q": "20. Phân biệt đồng phân mạch carbon, đồng phân vị trí và đồng phân loại nhóm chức bằng ví dụ.", "a": "• Mạch C: CH₃-CH₂-CH₂-CH₃ và CH₃-CH(CH₃)-CH₃.<br>• Vị trí: CH₂=CH-CH₂-CH₃ và CH₃-CH=CH-CH₃.<br>• Loại nhóm chức: CH₃-CH₂-OH và CH₃-O-CH₃."}, {"q": "21. Nêu 3 đặc điểm chung về tính chất vật lí của hợp chất hữu cơ.", "a": "Nhiệt độ nóng chảy, nhiệt độ sôi thấp (dễ bay hơi); thường không tan hoặc ít tan trong nước nhưng tan tốt trong dung môi hữu cơ; kém bền nhiệt, dễ cháy."}, {"q": "22. Nêu 2 đặc điểm chung về tính chất hóa học của hợp chất hữu cơ.", "a": "Liên kết chủ yếu là liên kết cộng hóa trị; phản ứng hữu cơ thường xảy ra chậm, không hoàn toàn, không theo một hướng nhất định (cần đun nóng/xúc tác)."}, {"q": "23. Phân biệt hydrocarbon và dẫn xuất của hydrocarbon, mỗi loại cho 2 ví dụ.", "a": "Hydrocarbon chỉ gồm C và H (VD: CH₄, C₂H₄, C₆H₆). Dẫn xuất hydrocarbon ngoài C, H còn có nguyên tố khác như O, N, Cl... (VD: C₂H₅OH, CH₃COOH, CH₃Cl)."}, {"q": "24. Phổ hồng ngoại (IR) dùng để xác định thông tin gì của hợp chất hữu cơ?", "a": "Dùng để xác định các loại liên kết đặc trưng và <strong>nhóm chức</strong> (như –OH, C=O, –COOH, –NH₂...) có trong phân tử HCHC."}, {"q": "25. Phổ khối lượng (MS) dùng để xác định đại lượng nào của hợp chất hữu cơ?", "a": "Dùng để xác định <strong>phân tử khối (M)</strong> của hợp chất hữu cơ dựa vào giá trị m/z của peak ion phân tử [M⁺] (thường là peak có m/z lớn nhất)."}, {"q": "26. Trình bày nguyên tắc của phương pháp chưng cất thường và nêu 1 ứng dụng thực tế.", "a": "Dựa vào sự khác nhau về <strong>nhiệt độ sôi</strong> của các chất lỏng trong hỗn hợp. Ứng dụng: nấu rượu thủ công (tách ethanol khỏi nước), chưng cất dầu mỏ."}, {"q": "27. Khi chiết lỏng – lỏng hỗn hợp nước và dầu ăn (hoặc hexane) bằng phễu chiết, chất nào nằm ở lớp trên và chất nào ra khỏi khóa phễu trước?", "a": "Dầu ăn/hexane nhẹ hơn nước nên nổi ở lớp trên; nước nặng hơn ở lớp dưới nên khi mở khóa phễu, <strong>nước chảy ra trước</strong>."}, {"q": "28. Trình bày 3 bước cơ bản của phương pháp kết tinh lại một chất rắn.", "a": "(1) Hòa tan chất rắn bẩn vào lượng tối thiểu dung môi nóng để tạo dung dịch bão hòa; (2) Lọc nóng loại bỏ tạp chất không tan; (3) Làm lạnh dung dịch để chất cần tinh chế kết tinh lại rồi lọc lấy tinh thể."}, {"q": "29. Trình bày nguyên tắc của phương pháp sắc kí cột.", "a": "Dựa vào sự khác nhau về khả năng <strong>hấp phụ lên pha tĩnh</strong> (silica gel/Al₂O₃) và khả năng <strong>hòa tan trong pha động</strong> (dung môi rửa giải) của các chất trong hỗn hợp."}, {"q": "30. Viết công thức tính tỉ lệ số nguyên tử x : y : z khi biết %mC, %mH, %mO của hợp chất CₓHᵧO_z.", "a": "<code>x : y : z = (%C / 12) : (%H / 1) : (%O / 16)</code> -> rút gọn về tỉ lệ số nguyên tối giản để ra CTĐGN."}, {"q": "31. Nếu biết CTĐGN là (C₂H₅)ₙ và phân tử khối M = 58, tìm CTPT của hợp chất.", "a": "M = (12×2 + 5)×n = 29n = 58 => n = 2 => CTPT là <strong>C₄H₁₀</strong>."}, {"q": "32. Nêu 3 luận điểm chính của thuyết cấu tạo hóa học (Butlerov).", "a": "(1) Các nguyên tử liên kết theo đúng hóa trị và theo thứ tự nhất định (cấu tạo hóa học); (2) C luôn có hóa trị IV, các nguyên tử C liên kết trực tiếp tạo mạch C (không nhánh, nhánh, vòng); (3) Tính chất của chất phụ thuộc vào thành phần phân tử và cấu tạo hóa học."}, {"q": "33. Kể tên 3 loại đồng phân cấu tạo thường gặp trong Hóa học hữu cơ 11.", "a": "(1) Đồng phân mạch carbon; (2) Đồng phân vị trí nhóm chức / liên kết bội; (3) Đồng phân loại nhóm chức."}, {"q": "34. Viết công thức cấu tạo thu gọn 2 đồng phân của C₂H₆O và gọi tên loại đồng phân.", "a": "CH₃–CH₂–OH (ethanol) và CH₃–O–CH₃ (dimethyl ether) -> <strong>đồng phân nhóm chức</strong>."}, {"q": "35. Giải thích vì sao CH₃OH, C₂H₅OH, C₃H₇OH là các chất đồng đẳng của nhau.", "a": "Vì chúng có cấu tạo tương tự nhau (đều có 1 nhóm –OH gắn vào gốc alkyl no), tính chất hóa học tương tự nhau và phân tử hơn kém nhau một hay nhiều nhóm –CH₂–."}];
+
+const HOA_TF = [{"b": "Bài 10 — HCHC & Phân loại", "passage": "Xét các đặc điểm và cách phân loại hợp chất hữu cơ:", "items": [{"t": "Tất cả các hợp chất của carbon (trừ CO, CO₂, muối carbonate, cyanide, carbide...) đều là hợp chất hữu cơ.", "a": true, "e": "Đúng."}, {"t": "Các hợp chất hữu cơ thường có nhiệt độ sôi rất cao và tan tốt trong nước giống muối vô cơ.", "a": false, "e": "Sai — HCHC có t°s thấp, thường không/ít tan trong nước."}, {"t": "Các chất CH₄, C₂H₄, C₆H₆ đều là hydrocarbon; còn C₂H₅OH, CH₃Cl, CH₃NH₂ là dẫn xuất hydrocarbon.", "a": true, "e": "Đúng."}, {"t": "Phản ứng của các hợp chất hữu cơ thường diễn ra chậm, không hoàn toàn và theo nhiều hướng khác nhau.", "a": true, "e": "Đúng."}]}, {"b": "Bài 10 — Nhóm chức & Phổ IR", "passage": "Xét mối liên hệ giữa nhóm chức và tín hiệu trên phổ hồng ngoại (IR):", "items": [{"t": "Nhóm chức là nhóm nguyên tử gây ra những tính chất hóa học đặc trưng của hợp chất hữu cơ.", "a": true, "e": "Đúng."}, {"t": "Trên phổ IR của ethanol (CH₃CH₂OH) xuất hiện peak hấp thụ tù, rộng ở vùng 3600–3200 cm⁻¹ của liên kết O–H.", "a": true, "e": "Đúng."}, {"t": "Trên phổ IR của acetone (CH₃COCH₃) xuất hiện peak đôi C–H đặc trưng của nhóm aldehyde ở 2850–2700 cm⁻¹.", "a": false, "e": "Sai — Acetone là ketone nên KHÔNG có peak đôi C–H của -CHO."}, {"t": "Carboxylic acid (-COOH) có cả tín hiệu C=O (1760–1690 cm⁻¹) và dải O–H rất rộng (3300–2500 cm⁻¹).", "a": true, "e": "Đúng."}]}, {"b": "Bài 11 — Chưng cất & Chiết", "passage": "Xét hai phương pháp tách biệt thường dùng trong đời sống: chưng cất và chiết:", "items": [{"t": "Chưng cất dùng để tách các chất lỏng có nhiệt độ sôi khác nhau nhiều.", "a": true, "e": "Đúng."}, {"t": "Nấu rượu gạo thủ công là ứng dụng của phương pháp chiết lỏng – lỏng.", "a": false, "e": "Sai — Nấu rượu gạo là CHƯNG CẤT (ethanol 78,3°C bay hơi trước nước 100°C)."}, {"t": "Ngâm rượu thuốc, pha trà và chiết tinh dầu nghệ bằng ethanol là các ứng dụng của chiết lỏng – rắn.", "a": true, "e": "Đúng."}, {"t": "Khi tách hỗn hợp dầu ăn và nước bằng phễu chiết, lớp nước nằm ở dưới và được tháo ra trước.", "a": true, "e": "Đúng."}]}, {"b": "Bài 11 — Kết tinh & Sắc kí cột", "passage": "Xét phương pháp kết tinh và phương pháp sắc kí cột:", "items": [{"t": "Phương pháp kết tinh dựa trên sự thay đổi độ tan của chất rắn theo nhiệt độ.", "a": true, "e": "Đúng."}, {"t": "Làm đường cát, đường phèn từ nước mía là ứng dụng thực tế của phương pháp kết tinh.", "a": true, "e": "Đúng."}, {"t": "Trong sắc kí cột, chất bị hấp phụ càng mạnh trên pha tĩnh thì di chuyển càng nhanh và ra khỏi cột trước.", "a": false, "e": "Sai — Hấp phụ càng MẠNH thì bị giữ lại lâu → di chuyển CHẬM và ra SAU."}, {"t": "Sắc kí cột có thể tách riêng các sắc tố thực vật (như β-carotene, chlorophyll) từ dịch chiết lá cây.", "a": true, "e": "Đúng."}]}, {"b": "Bài 12 — Lập CTPT & Phổ MS (Bài toán 1)", "passage": "Phân tích nguyên tố hợp chất X thu được 40,0% C; 6,67% H; còn lại là O. Phổ khối lượng MS của X cho peak ion phân tử [M⁺] ở m/z = 60.", "items": [{"t": "Phần trăm khối lượng của nguyên tố oxygen trong X là 53,33%.", "a": true, "e": "Đúng: 100 - 40 - 6,67 = 53,33%."}, {"t": "Công thức đơn giản nhất của X là CH₂O.", "a": true, "e": "Đúng: (40/12):(6,67/1):(53,33/16) = 3,33:6,67:3,33 = 1:2:1."}, {"t": "Phân tử khối của X xác định qua phổ MS bằng 30.", "a": false, "e": "Sai — Peak [M⁺] ở m/z = 60 ⇒ M = 60."}, {"t": "Công thức phân tử của X là C₂H₄O₂.", "a": true, "e": "Đúng: (CH₂O)ₙ = 30n = 60 ⇒ n = 2 ⇒ C₂H₄O₂."}]}, {"b": "Bài 12 — Lập CTPT & Phổ MS (Bài toán 2)", "passage": "Eugenol (thành phần chính trong tinh dầu đinh hương) chứa 73,17% C; 7,32% H; 19,51% O. Trên phổ MS, peak ion phân tử [M⁺] có m/z = 164.", "items": [{"t": "Tỉ lệ số mol nguyên tử C : H : O trong eugenol là 10 : 12 : 2 (tối giản 5 : 6 : 1).", "a": true, "e": "Đúng: (73,17/12):(7,32/1):(19,51/16) = 6,10:7,32:1,22 = 5:6:1."}, {"t": "Công thức đơn giản nhất của eugenol là C₅H₆O.", "a": true, "e": "Đúng."}, {"t": "Công thức phân tử của eugenol trùng với công thức đơn giản nhất là C₅H₆O.", "a": false, "e": "Sai — M(C₅H₆O) = 82; M = 164 ⇒ n = 2 ⇒ CTPT là C₁₀H₁₂O₂."}, {"t": "Độ bất bão hòa k của phân tử eugenol (C₁₀H₁₂O₂) bằng 5.", "a": true, "e": "Đúng: k = (2×10 + 2 - 12)/2 = 5."}]}, {"b": "Bài 13 — Thuyết cấu tạo & Đồng đẳng", "passage": "Cho dãy các chất: (1) CH₃-OH; (2) CH₃-CH₂-OH; (3) CH₃-O-CH₃; (4) CH₃-CH₂-CH₂-OH.", "items": [{"t": "Trong cả 4 phân tử trên, mọi nguyên tử carbon đều có hóa trị IV và oxygen có hóa trị II.", "a": true, "e": "Đúng."}, {"t": "(1), (2) và (4) thuộc cùng một dãy đồng đẳng của alcohol no, đơn chức, mạch hở.", "a": true, "e": "Đúng — hơn kém nhau nhóm -CH₂- và cùng cấu tạo alcohol."}, {"t": "(1) và (3) thuộc cùng một dãy đồng đẳng vì hơn kém nhau đúng 1 nhóm -CH₂-.", "a": false, "e": "Sai — (1) là alcohol còn (3) là ether, khác loại nhóm chức nên KHÔNG phải đồng đẳng."}, {"t": "(2) và (3) là hai chất đồng phân loại nhóm chức của nhau.", "a": true, "e": "Đúng — cùng CTPT C₂H₆O."}]}, {"b": "Bài 13 — Đồng phân cấu tạo & Hình học", "passage": "Xét các đồng phân của hydrocarbon mạch hở có công thức phân tử C₄H₈ và C₄H₁₀:", "items": [{"t": "C₄H₁₀ có 2 đồng phân mạch carbon là butane và isobutane.", "a": true, "e": "Đúng."}, {"t": "C₄H₈ mạch hở có 3 đồng phân cấu tạo gồm but-1-ene, but-2-ene và methylpropene.", "a": true, "e": "Đúng."}, {"t": "Cả 3 đồng phân cấu tạo mạch hở của C₄H₈ đều có đồng phân hình học cis – trans.", "a": false, "e": "Sai — Chỉ duy nhất but-2-ene (CH₃-CH=CH-CH₃) có đồng phân hình học cis–trans."}, {"t": "Tổng số đồng phân (gồm cả đồng phân hình học) của alkene C₄H₈ mạch hở là 4.", "a": true, "e": "Đúng (but-1-ene, cis-but-2-ene, trans-but-2-ene, methylpropene)."}]}, {"b": "Bài 10 — Phổ IR & Nhóm chức", "passage": "Xét phổ hồng ngoại (IR) và nhóm chức của các hợp chất hữu cơ:", "items": [{"t": "Phổ IR giúp xác định sự có mặt của các nhóm chức dựa vào số sóng hấp thụ đặc trưng.", "e": "Đúng: mỗi liên kết/nhóm chức hấp thụ ở vùng số sóng đặc trưng.", "a": true}, {"t": "Alcohol có tín hiệu hấp thụ tù, rộng đặc trưng của liên kết O–H ở vùng 3650 – 3200 cm⁻¹.", "e": "Đúng theo bảng số sóng IR SGK KNTT.", "a": true}, {"t": "Alkane (chỉ có liên kết C–C và C–H) sẽ xuất hiện peak rất mạnh ở vùng 1720 cm⁻¹.", "e": "Sai: vùng ~1720 cm⁻¹ là của liên kết C=O; alkane không có nhóm C=O.", "a": false}, {"t": "Carboxylic acid vừa có peak C=O (~1700 cm⁻¹) vừa có peak O–H rộng kéo dài (3300–2500 cm⁻¹).", "e": "Đúng: nhóm –COOH gồm cả C=O và O–H.", "a": true}]}, {"b": "Bài 11 — So sánh 4 Phương pháp Tách biệt & Tinh chế", "passage": "Xét việc lựa chọn phương pháp tách biệt và tinh chế hợp chất hữu cơ trong phòng thí nghiệm và đời sống:", "items": [{"t": "Nấu rượu gạo (tách ethanol khỏi hỗn hợp lên men) sử dụng phương pháp chưng cất.", "e": "Đúng: ethanol sôi ở 78,3°C < nước (100°C).", "a": true}, {"t": "Để tách riêng lớp tinh dầu sả nổi trên mặt nước sau chưng cất lôi cuốn hơi nước, dùng phương pháp chiết lỏng – lỏng bằng phễu chiết.", "e": "Đúng: tinh dầu không tan trong nước, tách lớp rõ.", "a": true}, {"t": "Làm đường cát từ nước mía ứng dụng phương pháp sắc kí cột.", "e": "Sai: làm đường từ nước mía ứng dụng phương pháp kết tinh.", "a": false}, {"t": "Trong sắc kí cột, chất bị hấp phụ mạnh nhất trên pha tĩnh sẽ ra khỏi cột đầu tiên.", "e": "Sai: chất bị hấp phụ mạnh nhất bị giữ lại lâu nhất -> ra khỏi cột sau cùng.", "a": false}]}, {"b": "Bài 12 — CTĐGN, CTPT & Phổ khối lượng MS", "passage": "Phân tích nguyên tố hợp chất hữu cơ X (chứa C, H, O) cho biết %C = 40%, %H = 6,67%, còn lại là O. Phổ MS cho peak ion phân tử [M⁺] ở m/z = 60.", "items": [{"t": "Phần trăm khối lượng của oxygen trong X là 53,33%.", "e": "Đúng: 100 - 40 - 6,67 = 53,33%.", "a": true}, {"t": "Công thức đơn giản nhất của X là CH₂O.", "e": "Đúng: 40/12 : 6,67/1 : 53,33/16 = 3,33 : 6,67 : 3,33 = 1 : 2 : 1.", "a": true}, {"t": "Phân tử khối của X là 30.", "e": "Sai: peak [M⁺] ở m/z = 60 => M = 60.", "a": false}, {"t": "Công thức phân tử của X là C₂H₄O₂.", "e": "Đúng: (CH₂O)_n = 30n = 60 => n = 2 => C₂H₄O₂.", "a": true}]}, {"b": "Bài 13 — Thuyết Cấu tạo & Mạch Carbon", "passage": "Xét cấu tạo hóa học của các hợp chất hữu cơ có công thức phân tử C₄H₁₀ và C₄H₈:", "items": [{"t": "Trong mọi hợp chất hữu cơ, nguyên tử carbon đều có hóa trị IV.", "e": "Đúng theo luận điểm 2 thuyết Butlerov.", "a": true}, {"t": "C₄H₁₀ có 2 đồng phân mạch carbon là butane (không nhánh) và isobutane (có nhánh).", "e": "Đúng.", "a": true}, {"t": "CH₃–CH₂–CH₂–CH₃ và CH₃–CH(CH₃)–CH₃ là hai chất đồng đẳng của nhau.", "e": "Sai: cùng CTPT C₄H₁₀ nên là đồng phân mạch carbon, không phải đồng đẳng.", "a": false}, {"t": "C₄H₈ có thể tồn tại cả mạch hở (có 1 liên kết đôi C=C) và mạch vòng (cycloalkane).", "e": "Đúng: k = (2×4+2-8)/2 = 1 => 1 nối đôi hoặc 1 vòng.", "a": true}]}, {"b": "Bài 13 — Đồng đẳng & Đồng phân Alcohol/Ether", "passage": "Cho các hợp chất: (1) CH₃OH, (2) C₂H₅OH, (3) CH₃–O–CH₃, (4) CH₃–CH₂–CH₂–OH, (5) CH₃–CH(OH)–CH₃.", "items": [{"t": "(1), (2), (4) thuộc cùng một dãy đồng đẳng alcohol no, đơn chức, mạch hở.", "e": "Đúng: cấu tạo tương tự, hơn kém nhau nhóm –CH₂–.", "a": true}, {"t": "(2) và (3) là cặp đồng phân nhóm chức của nhau.", "e": "Đúng: cùng CTPT C₂H₆O, một alcohol và một ether.", "a": true}, {"t": "(4) và (5) là cặp đồng phân mạch carbon của nhau.", "e": "Sai: cùng mạch 3C không nhánh, khác vị trí nhóm –OH (C1 vs C2) => đồng phân vị trí nhóm chức.", "a": false}, {"t": "(2) và (3) có tính chất hóa học hoàn toàn giống nhau vì có cùng công thức phân tử.", "e": "Sai: khác cấu tạo hóa học (nhóm chức khác nhau) nên tính chất hóa học khác nhau (ethanol tác dụng Na, dimethyl ether không).", "a": false}]}, {"b": "Bài 11–12 — Tổng hợp Thực nghiệm HCHC", "passage": "Một học sinh chiết tinh dầu đinh hương (thành phần chính là eugenol, C₁₀H₁₂O₂) từ nụ đinh hương khô bằng phương pháp chưng cất lôi cuốn hơi nước, sau đó chiết bằng dichloromethane rồi cho bay hơi dung môi.", "items": [{"t": "Eugenol (C₁₀H₁₂O₂) thuộc loại dẫn xuất của hydrocarbon.", "e": "Đúng: ngoài C, H còn có nguyên tố O.", "a": true}, {"t": "Phân tử khối của eugenol là 164 (nên peak [M⁺] trên phổ MS nằm ở m/z = 164).", "e": "Đúng: 10×12 + 12×1 + 2×16 = 164.", "a": true}, {"t": "Công thức đơn giản nhất của eugenol là C₅H₆O.", "e": "Đúng: chia 10:12:2 cho 2 được 5:6:1.", "a": true}, {"t": "Việc dùng dichloromethane để tách eugenol khỏi hỗn hợp với nước là phương pháp kết tinh.", "e": "Sai: đây là phương pháp chiết lỏng – lỏng.", "a": false}]}];
+
+const HOA_ESSAYS = [{"tag": "Tự luận 1 • Lập CTPT từ % + Phổ MS", "q": "1. Vitamin C chứa 40,91% C; 4,55% H và 54,54% O về khối lượng. Phổ khối lượng MS cho peak [M⁺] ở m/z = 176. Lập CTĐGN và CTPT của vitamin C.", "ans": "<ul class=\"clean\"><li>x : y : z = (40,91/12) : (4,55/1) : (54,54/16) = 3,409 : 4,55 : 3,409 = 1 : 1,334 : 1 = <strong>3 : 4 : 3</strong> ⇒ CTĐGN: <strong>C₃H₄O₃</strong>.</li><li>M = 176 ⇒ (C₃H₄O₃)ₙ = 88n = 176 ⇒ n = 2 ⇒ CTPT: <strong>C₆H₈O₆</strong>.</li></ul>"}, {"tag": "Tự luận 2 • Lập CTPT từ phản ứng đốt cháy + Tỷ khối", "q": "2. Đốt cháy hoàn toàn 4,6 gam hợp chất hữu cơ X (chứa C, H, O) thu được 4,958 lít CO₂ (đkc) và 5,4 gam H₂O. Biết tỷ khối hơi của X so với H₂ bằng 23. Lập CTPT của X.", "ans": "<ul class=\"clean\"><li>nCO₂ = 4,958 / 24,79 = 0,2 mol ⇒ nC = 0,2 mol (mC = 2,4 g).</li><li>nH₂O = 5,4 / 18 = 0,3 mol ⇒ nH = 0,6 mol (mH = 0,6 g).</li><li>mO = 4,6 - 2,4 - 0,6 = 1,6 g ⇒ nO = 0,1 mol.</li><li>x : y : z = 0,2 : 0,6 : 0,1 = 2 : 6 : 1 ⇒ CTĐGN: <strong>C₂H₆O</strong>.</li><li>M_X = 23 × 2 = 46 ⇒ (C₂H₆O)ₙ = 46n = 46 ⇒ n = 1 ⇒ CTPT: <strong>C₂H₆O</strong>.</li></ul>"}, {"tag": "Tự luận 3 • Lập CTPT Camphor (bài chuẩn SGK)", "q": "3. Camphor (có trong cây long não) chứa 78,95% C; 10,53% H và 10,52% O. Phổ MS cho peak [M⁺] = 152. Lập CTĐGN và CTPT của camphor.", "ans": "<ul class=\"clean\"><li>x : y : z = (78,95/12) : (10,53/1) : (10,52/16) = 6,579 : 10,53 : 0,6575 = <strong>10 : 16 : 1</strong> ⇒ CTĐGN: <strong>C₁₀H₁₆O</strong>.</li><li>M(C₁₀H₁₆O) = 152 = M_MS ⇒ n = 1 ⇒ CTPT: <strong>C₁₀H₁₆O</strong>.</li></ul>"}, {"tag": "Tự luận 4 • Viết đồng phân mạch C & vị trí (C₅H₁₂, C₄H₈)", "q": "4. Viết công thức cấu tạo thu gọn các đồng phân cấu tạo của: a) C₅H₁₂; b) C₄H₈ (mạch hở). Chỉ rõ đồng phân nào có đồng phân hình học cis–trans và vẽ dạng cis, trans.", "ans": "<ul class=\"clean\"><li><strong>a) C₅H₁₂ (3 đồng phân):</strong> CH₃-CH₂-CH₂-CH₂-CH₃; CH₃-CH(CH₃)-CH₂-CH₃; C(CH₃)₄.</li><li><strong>b) C₄H₈ mạch hở (3 đồng phân cấu tạo):</strong><br>(1) CH₂=CH-CH₂-CH₃; (2) CH₃-CH=CH-CH₃; (3) CH₂=C(CH₃)₂.</li><li><strong>Đồng phân hình học:</strong> Chỉ <strong>CH₃-CH=CH-CH₃</strong> có: dạng <em>cis</em> (hai nhóm -CH₃ cùng phía mặt phẳng nối đôi) và dạng <em>trans</em> (hai nhóm -CH₃ ở khác phía).</li></ul>"}, {"tag": "Tự luận 5 • Viết đồng phân có nhóm chức (C₃H₈O, C₄H₁₀O)", "q": "5. Viết toàn bộ đồng phân cấu tạo của C₃H₈O và các đồng phân alcohol của C₄H₁₀O. Phân loại rõ đồng phân mạch C, vị trí nhóm chức và loại nhóm chức.", "ans": "<ul class=\"clean\"><li><strong>C₃H₈O (3 đồng phân):</strong> (1) CH₃-CH₂-CH₂-OH; (2) CH₃-CH(OH)-CH₃ (1 &amp; 2 là đồng phân <em>vị trí nhóm chức</em>); (3) CH₃-O-CH₂-CH₃ (với 1,2 là đồng phân <em>loại nhóm chức</em>).</li><li><strong>Alcohol C₄H₁₀O (4 đồng phân):</strong> CH₃-CH₂-CH₂-CH₂-OH; CH₃-CH₂-CH(OH)-CH₃; (CH₃)₂CH-CH₂-OH; (CH₃)₃C-OH.</li></ul>"}, {"tag": "Tự luận 6 • Xác định & giải thích 4 phương pháp tách biệt", "q": "6. Nêu tên phương pháp tách biệt/tinh chế và giải thích nguyên tắc cho 4 tình huống: (a) Nấu rượu gạo; (b) Tách dầu ăn và nước; (c) Làm đường cát từ nước mía; (d) Tách hỗn hợp màu lá cây bằng cột silica gel.", "ans": "<ul class=\"clean\"><li>(a) <strong>Chưng cất:</strong> Dựa vào t°s của ethanol (78,3°C) thấp hơn nước (100°C).</li><li>(b) <strong>Chiết lỏng – lỏng:</strong> Hai chất lỏng không trộn lẫn, dùng phễu chiết tách lớp nước nặng ở dưới trước.</li><li>(c) <strong>Kết tinh:</strong> Cô đặc dung dịch nước mía rồi làm lạnh để đường kết tinh tách khỏi dung dịch.</li><li>(d) <strong>Sắc kí cột:</strong> Các sắc tố có khả năng hấp phụ trên pha tĩnh (silica gel) và hòa tan trong pha động khác nhau nên di chuyển tốc độ khác nhau.</li></ul>"}, {"tag": "Tự luận 7 • Kết hợp Phổ IR + Phổ MS xác định CTCT", "q": "7. Hợp chất Y có CTPT C₂H₄O₂. Phổ IR của Y xuất hiện peak mạnh ở 1715 cm⁻¹ và dải hấp thụ rất rộng ở 3000–2500 cm⁻¹. Xác định nhóm chức và viết CTCT của Y.", "ans": "<ul class=\"clean\"><li>Peak mạnh 1715 cm⁻¹ (vùng 1760–1690) ⇒ có liên kết <strong>C=O</strong>.</li><li>Dải rộng 3000–2500 cm⁻¹ (vùng 3300–2500) ⇒ có nhóm <strong>-OH của carboxylic acid</strong>.</li><li>⇒ Y chứa nhóm chức <strong>-COOH</strong> ⇒ CTCT: <strong class=\"mono\">CH₃-COOH</strong> (acetic acid).</li></ul>"}, {"tag": "Tự luận 8 • Phân biệt 2 đồng phân C₃H₆O bằng phổ IR", "q": "8. Hai chất A và B đều có CTPT C₃H₆O (chứa nhóm C=O). Phổ IR của A có thêm peak đôi ở 2820 cm⁻¹ và 2720 cm⁻¹, còn B không có. Xác định CTCT của A và B.", "ans": "<ul class=\"clean\"><li>Peak đôi 2820 &amp; 2720 cm⁻¹ (vùng 2850–2700) là tín hiệu đặc trưng của liên kết <strong>C–H trong nhóm aldehyde (-CHO)</strong>.</li><li>⇒ <strong>A là aldehyde:</strong> <span class=\"mono\">CH₃-CH₂-CHO</span> (propanal).</li><li>⇒ <strong>B là ketone:</strong> <span class=\"mono\">CH₃-CO-CH₃</span> (acetone / propanone).</li></ul>"}, {"tag": "Tự luận 9 • Lập CTPT từ % + MS (Bài 12)", "q": "9. Hợp chất hữu cơ X (tạo mùi chuối chín – isoamyl acetate) có thành phần phần trăm khối lượng: 64,615% C; 10,769% H; 24,616% O. Phổ MS cho peak [M⁺] ở m/z = 130. Lập CTĐGN và CTPT của X.", "ans": "<p><strong>Bước 1:</strong> Tỉ lệ x : y : z = (64,615/12) : (10,769/1) : (24,616/16) = 5,3846 : 10,769 : 1,5385.<br>Chia cho số nhỏ nhất (1,5385) => 3,5 : 7 : 1 => Nhân 2 => <strong>7 : 14 : 2</strong>.<br>=> CTĐGN: <strong>C₇H₁₄O₂</strong>.</p><p><strong>Bước 2:</strong> M(CTĐGN) = 12×7 + 14 + 32 = 130.<br>Theo phổ MS, M = 130 => n = 130 / 130 = 1 => CTPT: <strong>C₇H₁₄O₂</strong>.</p>"}, {"tag": "Tự luận 10 • Viết đủ đồng phân & phân loại (Bài 13)", "q": "10. Viết tất cả các công thức cấu tạo thu gọn của hợp chất hữu cơ mạch hở có công thức phân tử C₃H₈O và chỉ rõ cặp nào là đồng phân vị trí nhóm chức, cặp nào là đồng phân nhóm chức.", "ans": "<p><strong>3 đồng phân cấu tạo của C₃H₈O:</strong></p><ul><li>(1) CH₃–CH₂–CH₂–OH (propan-1-ol)</li><li>(2) CH₃–CH(OH)–CH₃ (propan-2-ol)</li><li>(3) CH₃–O–CH₂–CH₃ (ethyl methyl ether)</li></ul><p><strong>Phân loại:</strong> (1) và (2) là <em>đồng phân vị trí nhóm chức</em>; (1) hoặc (2) với (3) là <em>đồng phân loại nhóm chức</em>.</p>"}, {"tag": "Tự luận 11 • Đề xuất quy trình tách chất (Bài 11)", "q": "11. Trình bày cách tách riêng từng chất ra khỏi hỗn hợp gồm: (a) Ethanol (t_s = 78,3°C) và nước (t_s = 100°C); (b) Hỗn hợp nước và dầu ăn; (c) Tách muối ăn tinh khiết từ hỗn hợp muối ăn lẫn cát.", "ans": "<p><strong>(a) Ethanol + Nước:</strong> Dùng phương pháp <strong>chưng cất phân đoạn</strong> (ethanol có t_s thấp hơn bay hơi và ngưng tụ trước ở ~78,3°C).</p><p><strong>(b) Nước + Dầu ăn:</strong> Dùng phương pháp <strong>chiết lỏng – lỏng</strong> bằng phễu chiết (nước nặng hơn ở dưới chảy ra trước, dầu ăn nổi ở trên ở lại).</p><p><strong>(c) Muối ăn + Cát:</strong> Hòa tan vào nước (muối tan, cát không tan) -> lọc bỏ cát -> cô cạn/<strong>kết tinh</strong> dung dịch thu muối ăn tinh khiết.</p>"}, {"tag": "Tự luận 12 • Đọc phổ IR kết hợp CTPT (Bài 10 + 12)", "q": "12. Hợp chất hữu cơ Y có CTPT C₂H₆O. Trên phổ hồng ngoại IR của Y xuất hiện dải hấp thụ tù, rộng ở 3350 cm⁻¹. Hãy xác định nhóm chức, viết CTCT đúng của Y và giải thích.", "ans": "<p>Peak tù, rộng ở 3350 cm⁻¹ (vùng 3650–3200 cm⁻¹) đặc trưng cho liên kết <strong>O–H của nhóm chức alcohol</strong>.</p><p>Với CTPT C₂H₆O có 2 đồng phân là CH₃–CH₂–OH (alcohol) và CH₃–O–CH₃ (ether, không có liên kết O–H). Do đó Y chắc chắn là <strong>CH₃–CH₂–OH (ethanol)</strong>.</p>"}];
+
+function normStr(s){return s.toLowerCase().trim().replace(/\s+/g,' ').replace(/–/g,'-');}
+document.getElementById('hoaFillList').innerHTML=HOA_FILL.map((f,i)=>`<div class="q-box"><div style="font-size:0.93rem;"><strong>Câu ${i+1}:</strong> ${f.q.replace('{0}',`<input type="text" class="blank-input" id="hfill-${i}" placeholder="Điền từ khóa...">`)}</div><div class="explain" id="hfill-exp-${i}"></div></div>`).join('');
+function gradeHoaFill(){
+  let ok=0;
+  HOA_FILL.forEach((f,i)=>{const inp=document.getElementById(`hfill-${i}`),v=normStr(inp.value);const m=f.a.some(a=>normStr(a)===v||(v.length>=3&&normStr(a).includes(v)&&v.length>=normStr(a).length-2));inp.classList.remove('ok','no');inp.classList.add(m?'ok':'no');if(m)ok++;const e=document.getElementById(`hfill-exp-${i}`);e.innerHTML=`Đáp án chuẩn: <strong>${f.a[0]}</strong>`;e.classList.add('show');});
+  document.getElementById('hoaFillScore').textContent=`Điền đúng: ${ok}/${HOA_FILL.length} câu (${Math.round(ok*100/HOA_FILL.length)}%)`;
+}
+function revealHoaFill(){HOA_FILL.forEach((f,i)=>{const inp=document.getElementById(`hfill-${i}`);inp.value=f.a[0];inp.classList.remove('no');inp.classList.add('ok');const e=document.getElementById(`hfill-exp-${i}`);e.innerHTML=`Đáp án chuẩn: <strong>${f.a[0]}</strong>`;e.classList.add('show');});}
+document.getElementById('hoaShortList').innerHTML=HOA_SHORT.map((s,i)=>`<div class="q-box"><div class="q-title" style="margin-bottom:8px;">${s.q}</div><textarea class="draft" style="min-height:54px;" placeholder="Trả lời ngắn..."></textarea><button class="btn" onclick="document.getElementById('hs-${i}').classList.toggle('show')">Xem Đáp Án</button><div class="ans-box" id="hs-${i}">${s.a}</div></div>`).join('');
+const tfPicks={};
+function renderHoaTf(){
+  document.getElementById('hoaTfList').innerHTML=HOA_TF.map((q,qi)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${qi+1}</div><span class="badge">${q.b}</span></div><div class="passage" style="font-style:normal;">${q.passage}</div>${q.items.map((it,ii)=>{const k=`hoa-${qi}-${ii}`;return `<div class="tf-row"><div class="tf-text"><strong>${['a','b','c','d'][ii]})</strong> ${it.t}<div class="explain" id="exp-${k}"></div></div><div class="tf-btns"><button class="tf-btn" id="btn-${k}-T" onclick="pickTf('${k}',true)">Đúng</button><button class="tf-btn" id="btn-${k}-F" onclick="pickTf('${k}',false)">Sai</button></div></div>`;}).join('')}</div>`).join('');
+}
+function pickTf(k,v){tfPicks[k]=v;document.getElementById(`btn-${k}-T`).className='tf-btn'+(v===true?' sel':'');document.getElementById(`btn-${k}-F`).className='tf-btn'+(v===false?' sel':'');}
+function gradeHoaTf(){
+  let sc=0,r=0;const S=[0,0.1,0.25,0.5,1.0];
+  HOA_TF.forEach((q,qi)=>{let qr=0;q.items.forEach((it,ii)=>{const k=`hoa-${qi}-${ii}`,p=tfPicks[k],bT=document.getElementById(`btn-${k}-T`),bF=document.getElementById(`btn-${k}-F`);bT.className='tf-btn';bF.className='tf-btn';if(it.a)bT.classList.add('ok');else bF.classList.add('ok');if(p!==undefined&&p!==it.a){if(p)bT.classList.add('no');else bF.classList.add('no');}if(p===it.a){qr++;r++;}const e=document.getElementById(`exp-${k}`);e.innerHTML=it.e;e.classList.add('show');});sc+=S[qr];});
+  document.getElementById('hoaTfScore').textContent=`Đúng ${r}/${HOA_TF.length*4} ý • Điểm chuẩn Bộ GD: ${sc.toFixed(2)}/${HOA_TF.length}.00đ`;
+}
+function resetHoaTf(){Object.keys(tfPicks).forEach(k=>delete tfPicks[k]);document.getElementById('hoaTfScore').textContent='';renderHoaTf();}
+document.getElementById('hoaEssayList').innerHTML=HOA_ESSAYS.map((e,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">${e.q}</div><span class="badge">${e.tag}</span></div><textarea class="draft" placeholder="Gõ nhanh các bước giải..."></textarea><button class="btn" onclick="document.getElementById('he-${i}').classList.toggle('show')">Hiện / Ẩn Lời Giải Chi Tiết</button><div class="ans-box" id="he-${i}">${e.ans}</div></div>`).join('');
+let hoaMcqAns={};
+function renderHoaMcq(){
+  hoaMcqAns={}; document.getElementById('hoaMcqScore').textContent='';
+  const L=['A','B','C','D'];
+  document.getElementById('hoaMcqList').innerHTML=HOA_MCQ.map((it,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${i+1}: ${it.q}</div><span class="badge">${it.u}</span></div><div class="opts">${it.o.map((op,oi)=>`<button class="opt-btn" id="hm-${i}-${oi}" onclick="pickHoaMcq(${i},${oi})"><strong>${L[oi]}.</strong> ${op}</button>`).join('')}</div><div class="explain" id="he2-${i}"></div></div>`).join('');
+}
+function pickHoaMcq(q,o){hoaMcqAns[q]=o;for(let i=0;i<4;i++){const el=document.getElementById(`hm-${q}-${i}`);el.classList.remove('selected','correct','wrong');if(i===o)el.classList.add('selected');}}
+function gradeHoaMcq(){
+  let ok=0;const L=['A','B','C','D'];
+  HOA_MCQ.forEach((it,i)=>{const p=hoaMcqAns[i];for(let j=0;j<4;j++){const el=document.getElementById(`hm-${i}-${j}`);el.classList.remove('selected','correct','wrong');if(j===it.a)el.classList.add('correct');else if(j===p)el.classList.add('wrong');}if(p===it.a)ok++;const e=document.getElementById(`he2-${i}`);e.innerHTML=`<strong>${L[it.a]}:</strong> ${it.e}`;e.classList.add('show');});
+  document.getElementById('hoaMcqScore').textContent=`Đúng ${ok}/${HOA_MCQ.length} câu (${(ok*10/HOA_MCQ.length).toFixed(1)}/10đ)`;
+}
+renderHoaTf(); renderHoaMcq();
+
+renderTabs();
+
+
+// === BOTANICAL MULTI-TAB COLOR + MOBILE SUPER-TOOLKIT ===
+(function(){
+  const PAGE_KEY = 'antila_v3_' + (location.pathname.split('/').pop() || 'study');
+  const IS_EN = PAGE_KEY.toLowerCase().includes('tieng_anh');
+  let starred = new Set(JSON.parse(localStorage.getItem(PAGE_KEY + '_stars') || '[]'));
+  let onlyStarred = false;
+  let fontScale = parseFloat(localStorage.getItem('antila_font_scale') || '1');
+  if (fontScale >= 0.85 && fontScale <= 1.3) document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  // 1. Scroll progress bar
+  const prog = document.createElement('div');
+  prog.id = 'scrollProg';
+  document.body.prepend(prog);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+  }, { passive: true });
+
+  // 2. Wrap all tables in responsive scroll container
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('tbl-scroll')) {
+      const w = document.createElement('div');
+      w.className = 'tbl-scroll';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    }
+  });
+
+  // 3. Upgrade renderTabs & switchTab so each tab gets its own unique color theme!
+  function applyTabTheme(id) {
+    const idx = Math.max(0, (typeof TABS !== 'undefined' ? TABS.findIndex(t => t.id === id) : 0));
+    document.body.setAttribute('data-tab-theme', String(idx % 6));
+    const bar = document.getElementById('tabsBar');
+    if (bar && typeof TABS !== 'undefined') {
+      bar.innerHTML = TABS.map((t, i) =>
+        `<button class="tab-btn ${activeTab===t.id?'active':''}" data-ti="${i%6}" onclick="switchTab('${t.id}')"><span class="tab-dot"></span>${t.label}</button>`
+      ).join('');
+      const act = bar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    setTimeout(() => { decorateCards(); applyFilters(); }, 40);
+  }
+  const origSwitch = window.switchTab;
+  window.switchTab = function(id) {
+    if (origSwitch) origSwitch(id);
+    applyTabTheme(id);
+  };
+  window.renderTabs = function() { applyTabTheme(activeTab); };
+
+  // 4. Inject Study HUD (Search + Font A-/A+ + Star Filter + Focus Drill + Timer)
+  const mainEl = document.querySelector('main');
+  const hud = document.createElement('div');
+  hud.className = 'study-hud';
+  hud.innerHTML = `
+    <div class="hud-search">
+      <span>🔍</span>
+      <input id="hudSearchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa, công thức trong tab này..." autocomplete="off">
+      <span id="hudMatchCount" style="font-size:.75rem;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <button class="hud-pill" id="hudStarBtn" onclick="window._toggleStarFilter()">⭐ Đã lưu (<span id="starCount">${starred.size}</span>)</button>
+    <button class="hud-pill" onclick="window._openFocusDrill()">🎯 Luyện từng câu</button>
+    <button class="hud-pill" id="hudTimerBtn" onclick="window._openTimer()">⏱ <span id="hudTimerLbl">15:00</span></button>
+    <button class="hud-pill" onclick="window._stepFont(-0.08)">A-</button>
+    <button class="hud-pill" onclick="window._stepFont(0.08)">A+</button>
+  `;
+  if (mainEl) mainEl.prepend(hud);
+
+  // 5. Inject Fixed Bottom Mobile Action Dock
+  const dock = document.createElement('nav');
+  dock.className = 'mobile-dock';
+  dock.innerHTML = `
+    <button class="dock-btn" onclick="document.getElementById('hudSearchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🔍</span>Tìm</button>
+    <button class="dock-btn" id="dockStar" onclick="window._toggleStarFilter()"><span class="ic">⭐</span>Đã lưu</button>
+    <button class="dock-btn" onclick="window._openFocusDrill()"><span class="ic">🎯</span>Từng câu</button>
+    <button class="dock-btn" onclick="window._openTimer()"><span class="ic">⏱️</span>Đồng hồ</button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⬆️</span>Lên đầu</button>
+  `;
+  document.body.appendChild(dock);
+
+  // 6. Inject Timer Modal + Focus Drill Modal
+  const modalWrap = document.createElement('div');
+  modalWrap.innerHTML = `
+    <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:1.05rem;font-weight:800">⏱️ Đồng Hồ Ôn Thi & Đếm Ngược</h2>
+          <button class="btn" onclick="document.getElementById('timerModal').classList.remove('show')">✕</button>
+        </div>
+        <div class="timer-display" id="timerBig">15:00</div>
+        <div class="filter-bar" style="justify-content:center">
+          <button class="btn" onclick="window._setTimer(900)">15 phút (KT 15p)</button>
+          <button class="btn" onclick="window._setTimer(1500)">25 phút (Pomodoro)</button>
+          <button class="btn" onclick="window._setTimer(2700)">45 phút (Cuối kì)</button>
+          <button class="btn" onclick="window._setTimer(0)">Bấm giờ tăng</button>
+        </div>
+        <div class="filter-bar" style="justify-content:center;margin-top:10px">
+          <button class="btn btn-main" id="timerToggleBtn" onclick="window._toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="window._resetTimer()">↻ Đặt lại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="focusModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card" id="focusCardBody"></div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  // 7. Decorate every .q-box and .fc with Bookmark ⭐ and Speak 🔊 buttons
+  function getItemId(el, idx) {
+    const t = (el.querySelector('.q-title, .fc-q') || el).textContent.trim().slice(0, 55);
+    return activeTab + '::' + t;
+  }
+  function decorateCards() {
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+      if (el.dataset.decorated === '1') return;
+      el.dataset.decorated = '1';
+      const id = getItemId(el, idx);
+      el.dataset.starId = id;
+      if (starred.has(id)) el.classList.add('is-starred');
+      const head = el.querySelector('.q-head, .fc-q');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'q-tools';
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'q-mini-btn star' + (starred.has(id) ? ' on' : '');
+      starBtn.title = 'Đánh dấu câu cần học lại';
+      starBtn.textContent = starred.has(id) ? '★' : '☆';
+      starBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (starred.has(id)) { starred.delete(id); el.classList.remove('is-starred'); starBtn.classList.remove('on'); starBtn.textContent = '☆'; }
+        else { starred.add(id); el.classList.add('is-starred'); starBtn.classList.add('on'); starBtn.textContent = '★'; }
+        localStorage.setItem(PAGE_KEY + '_stars', JSON.stringify([...starred]));
+        document.getElementById('starCount').textContent = starred.size;
+        if (onlyStarred) applyFilters();
+      };
+      const spkBtn = document.createElement('button');
+      spkBtn.type = 'button';
+      spkBtn.className = 'q-mini-btn';
+      spkBtn.title = 'Đọc câu hỏi bằng giọng nói';
+      spkBtn.textContent = '🔊';
+      spkBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const txt = (el.querySelector('.q-title, .fc-q') || el).textContent.replace(/[★☆🔊]/g, '').trim();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = IS_EN ? 'en-US' : 'vi-VN';
+        u.rate = IS_EN ? 0.95 : 1.05;
+        window.speechSynthesis.speak(u);
+      };
+      tools.appendChild(spkBtn);
+      tools.appendChild(starBtn);
+      head.appendChild(tools);
+    });
+  }
+
+  // Observe dynamic re-renders inside panels (e.g. MCQ filter buttons)
+  const obs = new MutationObserver(() => { decorateCards(); });
+  if (mainEl) obs.observe(mainEl, { childList: true, subtree: true });
+
+  // 8. Real-time Search & Star Filter
+  function applyFilters() {
+    const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    if (!nodes.length) {
+      document.getElementById('hudMatchCount').textContent = '';
+      return;
+    }
+    let vis = 0;
+    nodes.forEach(n => {
+      const okQ = !q || n.textContent.toLowerCase().includes(q);
+      const okS = !onlyStarred || n.classList.contains('is-starred');
+      if (okQ && okS) { n.classList.remove('hidden-by-filter'); vis++; }
+      else { n.classList.add('hidden-by-filter'); }
+    });
+    document.getElementById('hudMatchCount').textContent = (q || onlyStarred) ? `${vis}/${nodes.length}` : `${nodes.length} mục`;
+  }
+  document.getElementById('hudSearchInput')?.addEventListener('input', applyFilters);
+
+  window._toggleStarFilter = function() {
+    onlyStarred = !onlyStarred;
+    document.getElementById('hudStarBtn').classList.toggle('on', onlyStarred);
+    document.getElementById('dockStar').classList.toggle('on', onlyStarred);
+    applyFilters();
+  };
+
+  window._stepFont = function(delta) {
+    fontScale = Math.max(0.85, Math.min(1.28, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    localStorage.setItem('antila_font_scale', fontScale);
+  };
+
+  // 9. Study Timer
+  let tSec = 900, tBase = 900, tUp = false, tInt = null;
+  function fmtT(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function updT() {
+    const str = fmtT(tSec);
+    document.getElementById('timerBig').textContent = str;
+    document.getElementById('hudTimerLbl').textContent = str;
+  }
+  window._openTimer = () => document.getElementById('timerModal').classList.add('show');
+  window._setTimer = (sec) => {
+    clearInterval(tInt); tInt = null;
+    tUp = (sec === 0); tBase = sec; tSec = sec;
+    document.getElementById('timerToggleBtn').textContent = '▶ Bắt đầu';
+    updT();
+  };
+  window._resetTimer = () => window._setTimer(tBase);
+  window._toggleTimer = () => {
+    if (tInt) {
+      clearInterval(tInt); tInt = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Tiếp tục';
+    } else {
+      document.getElementById('timerToggleBtn').textContent = '⏸ Tạm dừng';
+      tInt = setInterval(() => {
+        if (tUp) { tSec++; updT(); }
+        else if (tSec > 0) { tSec--; updT(); }
+        else {
+          clearInterval(tInt); tInt = null;
+          document.getElementById('timerToggleBtn').textContent = '✔ Hết giờ!';
+          try { new AudioContext().resume(); } catch(e){}
+          alert('⏰ Hết thời gian làm bài!');
+        }
+      }, 1000);
+    }
+  };
+
+  // 10. Mobile 1-by-1 Focus Drill Mode (for active MCQ or Flashcards!)
+  let focusList = [], focusIdx = 0;
+  function getActiveDrillSource() {
+    // Detect MCQ array on current page
+    const candidates = ['SU_MCQ','HOA_MCQ','ANH_MCQ','LY_MCQ','CN_MCQ'];
+    for (const name of candidates) {
+      try { const arr = eval(name); if (Array.isArray(arr) && arr.length) return arr; } catch(e){}
+    }
+    return [];
+  }
+  function renderFocusCard() {
+    const box = document.getElementById('focusCardBody');
+    if (!focusList.length) {
+      box.innerHTML = `<p>Không có câu hỏi để luyện.</p><button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">Đóng</button>`;
+      return;
+    }
+    const item = focusList[focusIdx];
+    const L = ['A','B','C','D'];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="badge">🎯 Câu ${focusIdx+1} / ${focusList.length}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="window._shuffleFocus()">🔀 Xáo</button>
+          <button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:14px;line-height:1.55">${item.q}</div>
+      <div class="opts" style="grid-template-columns:1fr" id="focusOpts">
+        ${item.o.map((o, i) => `<button class="opt-btn" onclick="window._pickFocus(${i})"><strong>${L[i]}.</strong> ${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="focusExp" style="margin-top:12px">${item.e || ''}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+        <button class="btn" style="flex:1" onclick="window._stepFocus(-1)">◀ Trước</button>
+        <button class="btn btn-main" style="flex:1" onclick="window._stepFocus(1)">Tiếp ▶</button>
+      </div>
+    `;
+  }
+  window._openFocusDrill = () => {
+    focusList = [...getActiveDrillSource()];
+    focusIdx = 0;
+    renderFocusCard();
+    document.getElementById('focusModal').classList.add('show');
+  };
+  window._shuffleFocus = () => {
+    for (let i = focusList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [focusList[i], focusList[j]] = [focusList[j], focusList[i]];
+    }
+    focusIdx = 0;
+    renderFocusCard();
+  };
+  window._pickFocus = (i) => {
+    const item = focusList[focusIdx];
+    const btns = document.querySelectorAll('#focusOpts .opt-btn');
+    btns.forEach((b, idx) => {
+      b.classList.remove('correct', 'wrong');
+      if (idx === item.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    document.getElementById('focusExp').classList.add('show');
+  };
+  window._stepFocus = (d) => {
+    focusIdx = (focusIdx + d + focusList.length) % focusList.length;
+    renderFocusCard();
+  };
+
+  // Init Light Botanical theme on first load!
+  applyTabTheme(typeof activeTab !== 'undefined' ? activeTab : '');
+})();
+
+</script>
+</body>
+</html>

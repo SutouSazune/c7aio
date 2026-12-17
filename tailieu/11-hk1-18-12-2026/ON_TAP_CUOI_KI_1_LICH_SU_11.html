@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ôn Thi Cuối Kì 1 — Lịch Sử 11 (Bản Đầy Đủ Nguyên Văn)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+
+/* === BOTANICAL LIGHT MULTI-TAB THEME + MOBILE SUPER-TOOLKIT === */
+:root {
+  --main: #059669;
+  --main-dark: #047857;
+  --main-light: #ECFDF5;
+  --main-mid: #A7F3D0;
+  --bg: #F6FBF8;
+  --bg-mesh: rgba(16, 185, 129, 0.11);
+  --card: #FFFFFF;
+  --surface: #F0F7F4;
+  --border: #DCEBE4;
+  --text: #0F241D;
+  --muted: #527065;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --err: #E11D48;
+  --err-bg: #FFF1F2;
+  --radius: 16px;
+  --shadow: 0 6px 22px -6px rgba(5, 150, 105, 0.10), 0 2px 6px rgba(15, 36, 29, 0.04);
+  --font-scale: 1;
+}
+
+/* Per-Tab Distinct Bright Palettes (Light Mode) */
+body[data-tab-theme="0"] { --main:#059669; --main-dark:#047857; --main-light:#ECFDF5; --main-mid:#A7F3D0; --bg:#F5FBF8; --bg-mesh:rgba(16,185,129,.12); --border:#D6EBE1; }
+body[data-tab-theme="1"] { --main:#4D7C0F; --main-dark:#3F6212; --main-light:#F7FEE7; --main-mid:#BEF264; --bg:#FAFDF4; --bg-mesh:rgba(132,204,22,.14); --border:#DFECCB; }
+body[data-tab-theme="2"] { --main:#0D9488; --main-dark:#0F766E; --main-light:#F0FDFA; --main-mid:#99F6E4; --bg:#F4FCFB; --bg-mesh:rgba(20,184,166,.13); --border:#CDECE8; }
+body[data-tab-theme="3"] { --main:#0284C7; --main-dark:#0369A1; --main-light:#F0F9FF; --main-mid:#BAE6FD; --bg:#F4FAFF; --bg-mesh:rgba(14,165,233,.12); --border:#D2E8F8; }
+body[data-tab-theme="4"] { --main:#D97706; --main-dark:#B45309; --main-light:#FFFBEB; --main-mid:#FDE68A; --bg:#FFFCF3; --bg-mesh:rgba(245,158,11,.13); --border:#F3E5C2; }
+body[data-tab-theme="5"] { --main:#E11D48; --main-dark:#BE123C; --main-light:#FFF1F2; --main-mid:#FECDD3; --bg:#FFF7F8; --bg-mesh:rgba(244,63,94,.11); --border:#F6D7DF; }
+
+/* Optional Dark Mode (clean emerald slate) */
+body[data-theme="dark"] {
+  --bg: #08120F; --card: #0F1E19; --surface: #142821; --border: #1E382E;
+  --text: #ECFDF5; --muted: #8FB3A5; --ok: #34D399; --ok-bg: #064E3B;
+  --err: #FB7185; --err-bg: #4C0519; --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+body[data-theme="dark"][data-tab-theme="0"] { --main:#34D399; --main-dark:#10B981; --main-light:#064E3B; --main-mid:#065F46; --bg-mesh:rgba(52,211,153,.10); }
+body[data-theme="dark"][data-tab-theme="1"] { --main:#A3E635; --main-dark:#84CC16; --main-light:#1A2E05; --main-mid:#365314; --bg-mesh:rgba(163,230,53,.10); }
+body[data-theme="dark"][data-tab-theme="2"] { --main:#2DD4BF; --main-dark:#14B8A6; --main-light:#042F2E; --main-mid:#115E59; --bg-mesh:rgba(45,212,191,.10); }
+body[data-theme="dark"][data-tab-theme="3"] { --main:#38BDF8; --main-dark:#0EA5E9; --main-light:#082F49; --main-mid:#075985; --bg-mesh:rgba(56,189,248,.10); }
+body[data-theme="dark"][data-tab-theme="4"] { --main:#FBBF24; --main-dark:#F59E0B; --main-light:#451A03; --main-mid:#78350F; --bg-mesh:rgba(251,191,36,.10); }
+body[data-theme="dark"][data-tab-theme="5"] { --main:#FB7185; --main-dark:#F43F5E; --main-light:#4C0519; --main-mid:#881337; --bg-mesh:rgba(251,113,133,.10); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 4%, var(--bg-mesh) 0%, transparent 42%),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.06) 0%, transparent 36%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Scroll Progress Strip */
+#scrollProg {
+  position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+  background: linear-gradient(90deg, var(--main), var(--main-mid));
+  z-index: 999; transition: width 0.08s linear, background 0.25s ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Glassmorphic Header */
+header {
+  position: sticky; top: 0; z-index: 120;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 0 8px;
+  box-shadow: 0 4px 18px -6px rgba(15, 36, 29, 0.07);
+}
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.brand h1 {
+  font-size: clamp(1rem, 3.2vw, 1.24rem); font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 10%, var(--main) 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 8px 13px; min-height: 38px; border-radius: 11px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  touch-action: manipulation;
+}
+.btn:hover { border-color: var(--main); color: var(--main); background: var(--main-light); }
+.btn:active { transform: scale(0.97); }
+.btn-main {
+  background: linear-gradient(135deg, var(--main), var(--main-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--main) 45%, transparent);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.06); background: linear-gradient(135deg, var(--main), var(--main-dark)); }
+
+/* Multi-color Per-Tab Pill Bar */
+.tabs {
+  display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  white-space: nowrap; scroll-snap-align: start;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1); touch-action: manipulation;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.tab-btn[data-ti="0"] .tab-dot { background: #059669; }
+.tab-btn[data-ti="1"] .tab-dot { background: #65A30D; }
+.tab-btn[data-ti="2"] .tab-dot { background: #0D9488; }
+.tab-btn[data-ti="3"] .tab-dot { background: #0284C7; }
+.tab-btn[data-ti="4"] .tab-dot { background: #D97706; }
+.tab-btn[data-ti="5"] .tab-dot { background: #E11D48; }
+
+.tab-btn[data-ti="0"].active { background: linear-gradient(135deg,#059669,#10B981); color:#fff; border-color:#059669; box-shadow:0 5px 14px -4px rgba(5,150,105,.55); }
+.tab-btn[data-ti="1"].active { background: linear-gradient(135deg,#4D7C0F,#65A30D); color:#fff; border-color:#4D7C0F; box-shadow:0 5px 14px -4px rgba(77,124,15,.55); }
+.tab-btn[data-ti="2"].active { background: linear-gradient(135deg,#0D9488,#14B8A6); color:#fff; border-color:#0D9488; box-shadow:0 5px 14px -4px rgba(13,148,136,.55); }
+.tab-btn[data-ti="3"].active { background: linear-gradient(135deg,#0284C7,#0EA5E9); color:#fff; border-color:#0284C7; box-shadow:0 5px 14px -4px rgba(2,132,199,.55); }
+.tab-btn[data-ti="4"].active { background: linear-gradient(135deg,#D97706,#F59E0B); color:#fff; border-color:#D97706; box-shadow:0 5px 14px -4px rgba(217,119,6,.55); }
+.tab-btn[data-ti="5"].active { background: linear-gradient(135deg,#E11D48,#F43F5E); color:#fff; border-color:#E11D48; box-shadow:0 5px 14px -4px rgba(225,29,72,.55); }
+.tab-btn.active .tab-dot { background: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+
+/* Smart Study Toolkit Bar */
+.study-hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  box-shadow: var(--shadow);
+}
+.hud-search {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 11px;
+}
+.hud-search:focus-within { border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.hud-search input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 0.88rem; padding: 9px 0; outline: none;
+}
+.hud-pill {
+  font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.hud-pill.on { background: var(--main); color: #fff; border-color: var(--main); }
+
+main { padding-top: 6px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid var(--main);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); transition: border-color 0.25s ease;
+}
+.card h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 14px 0 6px; color: var(--main); }
+.card h4 { font-size: 0.91rem; font-weight: 700; margin: 10px 0 4px; }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid); }
+.b-warn { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+/* Responsive Tables */
+.tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.87rem; min-width: 480px; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: var(--main-light); color: var(--main-dark); font-weight: 700; }
+
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw { font-weight: 700; color: var(--main); background: var(--main-light); padding: 1px 5px; border-radius: 5px; }
+body.cloze-on .kw { background: var(--main-mid); color: transparent; cursor: pointer; user-select: none; }
+body.cloze-on .kw.revealed { background: #FEF3C7; color: #92400E; }
+
+/* Question Cards */
+.q-box {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); position: relative; transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.q-box.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-title { font-weight: 700; font-size: 0.95rem; line-height: 1.55; flex: 1; }
+.q-tools { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.q-mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.q-mini-btn:hover, .q-mini-btn.on { border-color: var(--main); background: var(--main-light); color: var(--main); }
+.q-mini-btn.star.on { border-color: #F59E0B; background: #FFFBEB; color: #D97706; }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+.opt-btn {
+  text-align: left; padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 1.45;
+  transition: all 0.14s ease; touch-action: manipulation;
+}
+.opt-btn:hover { border-color: var(--main); background: var(--main-light); }
+.opt-btn.selected { border-color: var(--main); background: var(--main-light); color: var(--main-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--main-mid); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+.explain { margin-top: 10px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; background: var(--main-light); border-left: 4px solid var(--main); display: none; }
+.explain.show { display: block; }
+
+.passage { background: var(--main-light); border-left: 4px solid var(--main); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 0.9rem; font-style: italic; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px; border-bottom: 1px dashed var(--border); }
+.tf-row:last-child { border-bottom: none; }
+.tf-text { flex: 1 1 280px; font-size: 0.91rem; }
+.tf-btns { display: flex; gap: 7px; }
+.tf-btn { padding: 8px 16px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; touch-action: manipulation; }
+.tf-btn.sel { background: var(--main-light); border-color: var(--main); color: var(--main-dark); }
+.tf-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tf-btn.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+.blank-input { border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 150px; max-width: 100%; margin: 3px 4px; }
+.blank-input:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.blank-input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.blank-input.no { border-color: var(--err); background: var(--err-bg); }
+
+textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; margin: 8px 0; resize: vertical; }
+.ans-box { display: none; background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 11px; padding: 13px 15px; margin-top: 9px; font-size: 0.9rem; }
+.ans-box.show { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
+
+/* Flashcards */
+.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
+.fc:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
+.fc.open { background: var(--main-light); }
+.fc.open .fc-a { display: block; }
+
+/* Fixed Bottom Mobile Action Dock */
+.mobile-dock {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--border);
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: center; gap: 4px;
+  box-shadow: 0 -6px 24px rgba(15, 36, 29, 0.08);
+}
+.dock-btn {
+  flex: 1; max-width: 110px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 0.7rem; font-weight: 700; transition: all 0.15s; touch-action: manipulation;
+}
+.dock-btn span.ic { font-size: 1.15rem; line-height: 1; }
+.dock-btn:hover, .dock-btn.on { color: var(--main); background: var(--main-light); }
+
+/* Floating Timer & Focus-Card Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 300; background: rgba(15, 36, 29, 0.55);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  background: var(--card); border: 1.5px solid var(--border); border-top: 5px solid var(--main);
+  border-radius: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 800;
+  text-align: center; color: var(--main); margin: 12px 0; letter-spacing: 2px;
+}
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 11px; }
+  header { padding: 10px 0 6px; }
+  .brand p { display: none; }
+  .controls .btn { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .q-box { padding: 14px 13px; border-radius: 14px; }
+  .opts { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-btns { justify-content: flex-end; }
+  .blank-input { width: 100%; margin: 4px 0; }
+}
+
+</style>
+</head>
+<body data-theme="light" data-tab-theme="0">
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Ôn Thi Cuối Kì 1 — Lịch Sử 11 (Bản Đầy Đủ Nguyên Văn)</h1>
+          <p>Nguyên văn 100% 7 trang tài liệu THPT Long Khánh • 72 TN + 10 ĐS (40 ý) + 6 Tự Luận</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnCloze" onclick="toggleCloze()">Che từ khóa: TẮT</button>
+          <button class="btn" onclick="toggleTheme()">🌿 Sáng / Tối</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </header>
+  <main class="wrap">
+<section class="panel active" id="su-matrix">
+  <div class="card">
+    <h2>Ma Trận Chính Thức Đề Cuối Kì 1 — Lịch Sử 11 (THPT Long Khánh 2026–2027) <span class="badge">10.0 điểm</span></h2>
+    <table>
+      <thead><tr><th>Nội dung (Tài liệu Trang 6–12)</th><th>Trắc nghiệm (3.0đ — 12 câu)</th><th>Đúng / Sai (4.0đ — 4 câu)</th><th>Tự luận (3.0đ — 2 câu)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bài 3:</strong> Sự hình thành Liên bang CHXHCN Xô viết (Trang 6–7)</td><td><strong>2 câu Biết</strong> (0.5đ)</td><td><strong>1 câu</strong> (1.0đ)</td><td>—</td></tr>
+        <tr><td><strong>Bài 4:</strong> Sự phát triển của CNXH từ sau CTTG II đến nay (Trang 7–9)</td><td><strong>3 câu Biết + 2 câu Hiểu</strong> (1.25đ)</td><td><strong>2 câu</strong> (2.0đ)</td><td><strong>1 câu Vận dụng (1.0đ) — Mục III</strong></td></tr>
+        <tr><td><strong>Bài 5:</strong> Quá trình xâm lược và cai trị của CNTD ở Đông Nam Á (Trang 10–12)</td><td><strong>3 câu Biết + 2 câu Hiểu</strong> (1.25đ)</td><td><strong>1 câu</strong> (1.0đ)</td><td><strong>1 câu (2.0đ)</strong></td></tr>
+        <tr><td><strong>TỔNG CỘNG</strong></td><td><strong>12 câu = 3.0đ</strong> (0.25đ/câu)</td><td><strong>4 câu = 4.0đ</strong> (1.0đ/câu)</td><td><strong>2 câu = 3.0đ</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Quy tắc ôn đạt 9–10đ tối nay:</strong> (1) Đọc kỹ <strong>Tab 2 (Nguyên văn 100% 7 trang sách, không cắt 1 chữ)</strong> kết hợp bật <em>Che từ khóa</em>; (2) Làm trọn <strong>72 câu TN phủ từng dòng trong sách</strong> + bấm <em>Thi thử 12 câu</em> 3 lượt; (3) Làm hết <strong>10 câu Đúng/Sai (40 ý)</strong>; (4) Thuộc lòng khung <strong>6 câu Tự luận</strong>.
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="su-fulltext">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>NGUYÊN VĂN 100% TÀI LIỆU HỌC TẬP LỊCH SỬ 11 (TRANG 6 – TRANG 12) <span class="badge">Không tóm tắt lại</span></h2>
+      <button class="btn btn-main" onclick="toggleCloze()">Bật / Tắt Che Từ Khóa (Tự Dò Bài)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>CHỦ ĐỀ 2: CHỦ NGHĨA XÃ HỘI TỪ NĂM 1917 ĐẾN NAY — BÀI 3: SỰ HÌNH THÀNH LIÊN BANG CỘNG HÒA XÃ HỘI CHỦ NGHĨA XÔ VIẾT <span class="badge">Trang 6–7</span></h2>
+    <h3>I. Sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết</h3>
+    <ul class="clean">
+      <li>– Sau thắng lợi của Cách mạng tháng Mười Nga, nhiệm vụ hàng đầu của Chính quyền Xô viết là <span class="kw">đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động</span>.</li>
+      <li>– Đại hội Xô viết toàn Nga lần thứ hai khai mạc đêm <span class="kw">25/10/1917 (07/11/1917 theo lịch mới)</span> ra tuyên bố thành lập Chính quyền Xô viết do <span class="kw">Lê-nin</span> đứng đầu.</li>
+      <li>– Trong đấu tranh thù trong, giặc ngoài (<span class="kw">1918–1921</span>), các nước Cộng hoà XHCN Xô viết đã đoàn kết, giúp đỡ giữ vững chính quyền Xô viết.</li>
+      <li>– Sau chiến tranh, nhiệm vụ khôi phục kinh tế, xây dựng chủ nghĩa xã hội và bảo vệ đất nước đòi hỏi <span class="kw">sự liên minh chặt chẽ, sự thống nhất trên cơ sở nhà nước</span> của các nước Cộng hoà Xô viết.</li>
+      <li>– Tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là <span class="kw">bình đẳng về mọi mặt, quyền dân tộc tự quyết, xây dựng cộng đồng anh em giữa các dân tộc</span>.</li>
+      <li>– Ngày <span class="kw">30/12/1922</span> tại <span class="kw">Mát-xcơ-va</span>, dưới sự chỉ đạo trực tiếp của Lê-nin, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thông qua bản <span class="kw">Tuyên ngôn</span> thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết (Liên Xô) và bản <span class="kw">Hiệp ước Liên bang</span>.</li>
+      <li>– Tháng <span class="kw">1/1924</span>, bản <span class="kw">Hiến pháp đầu tiên</span> của Liên Xô được thông qua, hoàn thành quá trình thành lập Nhà nước Liên bang Cộng hoà xã hội chủ nghĩa đầu tiên trên thế giới.</li>
+      <li>– Ngày <span class="kw">21/1/1924</span>, V.I. Lê-nin lãnh tụ vĩ đại giai cấp vô sản qua đời. <span class="kw">Xta-lin</span> tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô.</li>
+    </ul>
+
+    <h3>b) Ý nghĩa sự ra đời Liên bang Cộng hòa xã hội chủ nghĩa Xô viết</h3>
+    <h4>• Ý nghĩa trong nước:</h4>
+    <ul class="clean">
+      <li>– Phù hợp với <span class="kw">lợi ích chung</span> của các dân tộc trên đất nước Xô viết.</li>
+      <li>– Sức mạnh đoàn kết và hợp tác giữa các dân tộc tạo điều kiện sự phát triển về kinh tế, xã hội của tất cả các nước Cộng hoà.</li>
+      <li>– Tăng cường <span class="kw">vị thế của Liên Xô</span> trên trường quốc tế.</li>
+      <li>– Giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết trên cơ sở <span class="kw">bình đẳng và sự giúp đỡ lẫn nhau</span>.</li>
+    </ul>
+    <h4>• Ý nghĩa quốc tế:</h4>
+    <ul class="clean">
+      <li>– Trở thành <span class="kw">biểu tượng và chỗ dựa tinh thần, vật chất</span> cho phong trào cách mạng thế giới.</li>
+      <li>– Cổ vũ mạnh mẽ phong trào giải phóng dân tộc tại những nước thuộc địa và phụ thuộc ở <span class="kw">châu Á, châu Phi và khu vực Mỹ La-tinh</span>.</li>
+      <li>– <span class="kw">Tạo tiền đề ra đời hệ thống XHCN</span>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>BÀI 4: SỰ PHÁT TRIỂN CỦA CHỦ NGHĨA XÃ HỘI TỪ SAU CHIẾN TRANH THẾ GIỚI THỨ HAI ĐẾN NAY <span class="badge">Trang 7–9</span></h2>
+    <h3>1. Sự phát triển của chủ nghĩa xã hội sau Chiến tranh thế giới thứ hai</h3>
+    <h4>a) Sự phát triển của chủ nghĩa xã hội ở Đông Âu</h4>
+    <ul class="clean">
+      <li>– Thắng lợi của <span class="kw">Hồng quân Liên Xô</span> trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu đã tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân.</li>
+      <li>– Những thành tựu của Liên Xô sau Chiến tranh thế giới thứ hai, là nguồn cổ vũ mạnh mẽ cho xây dựng chủ nghĩa xã hội ở Đông Âu.</li>
+      <li>– Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ năm <span class="kw">1945 đến giữa những năm 70 thế kỉ XX</span>, trải qua hai giai đoạn chính:</li>
+    </ul>
+    <table>
+      <thead><tr><th>Giai đoạn</th><th>Nét chính (Nguyên văn tài liệu)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Từ năm <span class="kw">1945 – năm 1949</span></strong></td>
+          <td>Sau khi thành lập chính quyền dân chủ nhân dân, các nước Đông Âu hoàn thành việc thực hiện những nhiệm vụ của <span class="kw">cách mạng dân chủ nhân dân</span>: tiến hành <span class="kw">cải cách ruộng đất</span>; <span class="kw">quốc hữu hóa</span> các nhà máy, xí nghiệp của tư bản; thực hiện các <span class="kw">quyền tự do, dân chủ</span>;...</td>
+        </tr>
+        <tr>
+          <td><strong>Từ năm <span class="kw">1949 – giữa những năm 70</span></strong></td>
+          <td>– Là giai đoạn phát triển <span class="kw">xây dựng chủ nghĩa xã hội</span> ở Đông Âu.<br>– Với sự giúp đỡ của Liên Xô, sự nỗ lực của toàn thể nhân dân, các nước Đông Âu thực hiện <span class="kw">công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp</span>,... Từ những nước nghèo, các nước xã hội chủ nghĩa Đông Âu trở thành những quốc gia có nền công nghiệp, nông nghiệp phát triển.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>b) Sự mở rộng chủ nghĩa xã hội ở châu Á và khu vực Mỹ La-tinh</h4>
+    <p><strong>❖ Sự mở rộng của chủ nghĩa xã hội ở châu Á:</strong></p>
+    <ul class="clean">
+      <li><strong>Trung Quốc:</strong> Sau khi Trung Quốc hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân, năm <span class="kw">1949</span>, nước Cộng hòa Nhân dân Trung Hoa được thành lập và đi lên chủ nghĩa xã hội.</li>
+      <li><strong>Việt Nam:</strong> – Cuộc kháng chiến chống thực dân Pháp thắng lợi năm <span class="kw">1954</span>, miền Bắc Việt Nam được giải phóng và tiến hành xây dựng chủ nghĩa xã hội. – Sau khi giải phóng hoàn toàn miền Nam (<span class="kw">4/1975</span>) và hoàn thành thống nhất đất nước (<span class="kw">1975</span>), cả nước Việt Nam tiến lên xây dựng chủ nghĩa xã hội.</li>
+      <li><strong>Lào:</strong> Tháng <span class="kw">12/1975</span>, sau khi hoàn thành cách mạng giải phóng đất nước, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi lên con đường xây dựng chủ nghĩa xã hội.</li>
+      <li>⇒ Việc các nước châu Á lựa chọn con đường xây dựng chủ nghĩa xã hội đã đánh dấu sự mở rộng, tăng cường sức mạnh của chủ nghĩa xã hội trên phạm vi toàn cầu.</li>
+    </ul>
+    <p><strong>❖ Sự phát triển của chủ nghĩa xã hội ở khu vực Mĩ La-tinh:</strong></p>
+    <ul class="clean">
+      <li>– Sau thắng lợi cách mạng Cu-ba năm <span class="kw">1959</span>, nước Cộng hòa Cu-ba được thành lập. Chính phủ cách mạng đã tiến hành những cải cách dân chủ trên các lĩnh vực kinh tế, chính trị, xã hội.</li>
+      <li>– Từ năm <span class="kw">1961</span>, Cu-ba bước vào thời kì xây dựng xã hội chủ nghĩa. Mặc dù phải đối mặt với nhiều khó khăn, thách thức, đặc biệt là <span class="kw">chính sách cấm vận của Mỹ</span>, nhưng nhân dân Cu-ba vẫn kiên định đi theo con đường xã hội chủ nghĩa.</li>
+      <li>– Sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội từ phạm vi một nước đã trở thành <span class="kw">một hệ thống thế giới</span>, trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh. Các nước XHCN ngày càng phát triển, có vị trí quan trọng trên thế giới.</li>
+    </ul>
+
+    <h3>2. Nguyên nhân khủng hoảng và sụp đổ của chủ nghĩa xã hội ở Đông Âu và Liên Xô</h3>
+    <ul class="clean">
+      <li>– Từ nửa sau những năm 70, tốc độ tăng trưởng kinh tế của các nước xã hội chủ nghĩa Đông Âu bắt đầu có sự suy giảm.</li>
+      <li>– Từ những năm 80, các nước Đông Âu lâm vào thời kì suy thoái, khủng hoảng kinh tế – xã hội trầm trọng.</li>
+      <li>– Cuối những năm 80, chế độ chủ nghĩa xã hội tan rã ở các nước Đông Âu.</li>
+      <li>– Tháng <span class="kw">12/1991</span>, Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ xã hội chủ nghĩa ở Liên Xô sau <span class="kw">hơn 70 năm</span> tồn tại.</li>
+      <li><strong>Nguyên nhân dẫn đến sự khủng hoảng và sụp đổ là tổng hợp của nhiều yếu tố. Trong đó, nguyên nhân cơ bản gồm:</strong>
+        <br>– <em>Thứ nhất</em>, do đường lối lãnh đạo của Đảng Cộng sản ở Liên Xô và các nước Đông Âu mang tính <span class="kw">chủ quan, duy ý chí</span>; áp dụng máy móc mô hình kinh tế <span class="kw">tập trung, quan liêu, bao cấp</span>...
+        <br>– <em>Thứ hai</em>, những thành tựu của cuộc <span class="kw">cách mạng khoa học – công nghệ hiện đại</span> không được áp dụng kịp thời vào sản xuất; năng suất lao động xã hội suy giảm; sự sa sút, khủng hoảng lòng tin trong xã hội.
+        <br>– <em>Thứ ba</em>, quá trình cải cách, cải tổ phạm <span class="kw">sai lầm nghiêm trọng về đường lối, cách thức tiến hành</span>. Sự <span class="kw">xóa bỏ vai trò lãnh đạo của Đảng Cộng sản</span> khiến cho khủng hoảng ngày càng nghiêm trọng, dẫn đến sự sụp đổ của chủ nghĩa xã hội ở Đông Âu, sự tan rã của Liên Xô.
+        <br>– <em>Thứ tư</em>, hoạt động <span class="kw">chống phá của các lực lượng thù địch</span> ở trong nước và các thế lực bên ngoài, góp phần làm gia tăng tình trạng bất ổn và rối loạn.</li>
+    </ul>
+
+    <h3>3. Chủ nghĩa xã hội từ năm 1991 đến nay <span class="badge b-warn">MỤC III — TRỌNG TÂM TỰ LUẬN 1Đ</span></h3>
+    <h4>a) Khái quát về chủ nghĩa xã hội từ năm 1991 đến nay</h4>
+    <ul class="clean">
+      <li>– Từ năm 1991 đến nay, ở châu Á, các nước <span class="kw">Trung Quốc, Việt Nam, Lào,...</span> từng bước tiến hành cải cách, mở cửa, đổi mới, kiên định con đường xây dựng chủ nghĩa xã hội, đạt được những thành tựu to lớn.</li>
+      <li>– Ở khu vực Mỹ La-tinh, mặc dù phải tiếp tục đối mặt khó khăn, <span class="kw">Cu-ba</span> vẫn quyết tâm đi theo đường xây dựng chủ nghĩa xã hội và đạt được những thành tựu quan trọng.</li>
+      <li>– Những thành tựu của công cuộc đổi mới, cải cách ở các nước châu Á, khu vực Mỹ La-tinh là cơ sở vững chắc để chứng minh <span class="kw">chủ nghĩa xã hội có sức sống, con đường đi lên chủ nghĩa xã hội là phù hợp với thực tiễn và xu thế của thời đại</span>.</li>
+    </ul>
+    <h4>b) Thành tựu chính của công cuộc cải cách mở cửa ở Trung Quốc</h4>
+    <ul class="clean">
+      <li>– Tháng <span class="kw">12/1978</span>, Trung Quốc thực hiện công cuộc cải cách mở cửa, chuyển đổi thành công sang <span class="kw">nền kinh tế thị trường xã hội chủ nghĩa</span> và đạt nhiều thành tựu to lớn.</li>
+      <li>– <strong>Về kinh tế:</strong> tổng sản phẩm trong nước (GDP) đã tăng từ <span class="kw">367,9 tỷ nhân dân tệ (1978)</span> lên hơn <span class="kw">114 nghìn tỷ nhân dân tệ (2021)</span>. Bình quân tăng trưởng hằng năm là khoảng <span class="kw">9,5% (1980–2017)</span>. Quy mô GDP của Trung Quốc từ vị trí <span class="kw">thứ tám thế giới</span> (những năm 80 thế kỉ XX), vươn lên vị trí <span class="kw">thứ hai thế giới (2010)</span>.</li>
+      <li>– <strong>Về khoa học – công nghệ:</strong>
+        <br>+ Phát triển ngành <span class="kw">hàng không vũ trụ</span>.
+        <br>+ Xây dựng hệ thống định vị vệ tinh <span class="kw">Bắc Đẩu</span>.
+        <br>+ Phát triển <span class="kw">hạ tầng kỹ thuật số, các trung tâm dữ liệu hiện đại</span>.
+        <br>+ Đạt được những tiến bộ vượt bậc trong các lĩnh vực công nghệ mới: <span class="kw">công nghệ thông tin – viễn thông thế hệ mới, trí tuệ nhân tạo, công nghệ sinh học,...</span></li>
+      <li>– <strong>Về văn hóa – giáo dục:</strong> Trung Quốc thực hiện cải cách giáo dục toàn diện, cung cấp nguồn nhân lực chất lượng cao.</li>
+      <li>– Trung Quốc thực hiện kế hoạch quốc gia trung hạn và dài hạn về cải cách giáo dục và phát triển (<span class="kw">2010–2020</span>) với mục tiêu phát triển trở thành một trong những cường quốc đổi mới sáng tạo hàng đầu trên thế giới.</li>
+      <li>– Bên cạnh đó, Trung Quốc đạt nhiều bước tiến giải quyết những vấn đề xã hội: <span class="kw">xóa đói giảm nghèo, thực hiện chính sách an sinh xã hội,...</span></li>
+      <li>⇒ Những thành tựu trong công cuộc cải cách mở cửa cho thấy sự đúng đắn của con đường xây dựng chủ nghĩa xã hội của Trung Quốc.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>CHỦ ĐỀ 3: QUÁ TRÌNH GIÀNH ĐỘC LẬP DÂN TỘC CỦA CÁC NƯỚC ĐÔNG NAM Á — BÀI 5: QUÁ TRÌNH XÂM LƯỢC VÀ CAI TRỊ CỦA CHỦ NGHĨA THỰC DÂN Ở ĐÔNG NAM Á <span class="badge">Trang 10–12</span></h2>
+    <h3>1. Quá trình xâm lược và cai trị của chủ nghĩa thực dân phương Tây ở Đông Nam Á</h3>
+    <h4>a) Quá trình xâm lược</h4>
+    <ul class="clean">
+      <li>– <span class="kw">Đầu thế kỉ XVI</span>, các nước phương Tây bắt đầu mở rộng quá trình xâm nhập vào các nước Đông Nam Á.</li>
+      <li>– Trong thời gian đầu, quá trình này được tiến hành thông qua các hoạt động <span class="kw">buôn bán và truyền giáo</span>.</li>
+      <li>– Thông qua các <span class="kw">thương điểm</span>, các nước châu Âu mở rộng giao thương, từng bước chuẩn bị cho quá trình xâm lược.</li>
+      <li>– Diễn ra trong bối cảnh phần lớn các nước Đông Nam Á bước vào thời kỳ <span class="kw">suy thoái, khủng hoảng của chế độ phong kiến</span> về kinh tế, chính trị, xã hội với nhiều cuộc nổi dậy chống lại chế độ phong kiến.</li>
+      <li><strong>* Đông Nam Á hải đảo và Đông Nam Á lục địa:</strong>
+        <br>– Đông Nam Á hải đảo là đối tượng <span class="kw">đầu tiên</span> thu hút sự chú ý của thực dân phương Tây, là khu vực giàu tài nguyên, có nguồn <span class="kw">hương liệu và hàng hóa phong phú</span>, nằm trên <span class="kw">tuyến đường biển huyết mạch</span> nối liền phương Đông và phương Tây.
+        <br>– Quá trình xâm lược của thực dân phương Tây đối với các nước Đông Nam Á lục địa bắt đầu vào <span class="kw">thế kỉ XIX</span>, muộn hơn so với các nước Đông Nam Á hải đảo.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Khu vực</th><th>Nước bị xâm lược</th><th>Nước xâm lược</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>Đông Nam Á hải đảo</strong></td>
+          <td>In-đô-nê-xi-a</td>
+          <td>– <span class="kw">Hà Lan</span> xâm nhập từ cuối thế kỉ XVI.<br>– Giữa thế kỉ XIX hoàn thành việc chiếm đóng.</td>
+          <td rowspan="3">Trải qua <span class="kw">gần 4 thế kỉ</span> (đầu thế kỉ XVI – đầu thế kỉ XX), thực dân phương Tây đã hoàn thành quá trình xâm lược Đông Nam Á hải đảo.</td>
+        </tr>
+        <tr>
+          <td>Phi-lip-pin</td>
+          <td>– <span class="kw">Tây Ban Nha</span> xâm lược từ giữa thế kỉ XVI.<br>– Năm <span class="kw">1898</span>, trở thành thuộc địa của <span class="kw">Mĩ</span>.</td>
+        </tr>
+        <tr>
+          <td>Ma-lai-xi-a (Mã Lai), Xin-ga-po, Bru-nây</td>
+          <td><span class="kw">Đầu thế kỉ XX</span> thuộc sự cai trị của <span class="kw">Anh</span>, hình thức cai trị khác nhau.</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>Đông Nam Á lục địa</strong></td>
+          <td>Miến Điện (Mi-an-ma)</td>
+          <td>– <span class="kw">Anh</span> sau hơn <span class="kw">60 năm (1824–1885)</span>, tiến hành <span class="kw">ba cuộc chiến tranh</span> mới chiếm được Miến Điện (Mi-an-ma).</td>
+          <td rowspan="3">Đầu thế kỉ XX, các nước thực dân phương Tây đã hoàn thành quá trình thôn tính Đông Nam Á. Hầu hết các nước trong khu vực đều trở thành thuộc địa của thực dân phương Tây.</td>
+        </tr>
+        <tr>
+          <td>3 nước Đông Dương</td>
+          <td>– Trải qua cuộc chiến tranh xâm lược kéo dài <span class="kw">gần nửa thế kỉ (1858–1893)</span> <span class="kw">Pháp</span> mới hoàn thành việc xâm chiếm.</td>
+        </tr>
+        <tr>
+          <td>Xiêm (Thái Lan)</td>
+          <td>– Tuy giữ được nền độc lập nhưng bị lệ thuộc vào nước ngoài về nhiều mặt và trở thành <span class="kw">vùng đệm giữa Anh và Pháp</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>b) Chính sách cai trị <span class="badge b-warn">Trọng tâm TL 2đ</span></h4>
+    <table>
+      <thead><tr><th>Lĩnh vực</th><th>Chính sách cai trị của thực dân phương Tây (Nguyên văn)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Chính trị</strong></td>
+          <td>– Tiến hành thiết lập nền thống trị dưới các hình thức khác nhau.<br>– Bên cạnh sự cai trị của chính quyền thực dân thì các thế lực phong kiến địa phương vẫn được duy trì.<br>– Dù cai trị trực tiếp hay gián tiếp, các quyền <span class="kw">hành chính, lập pháp, quân sự, ngoại giao,...</span> đều nằm trong tay chính quyền thực dân.<br>– Thực hiện chính sách <span class="kw">“chia để trị”</span> và xây dựng <span class="kw">quân đội bản địa</span> để đàn áp phong trào đấu tranh.</td>
+        </tr>
+        <tr>
+          <td><strong>Kinh tế</strong></td>
+          <td>– Bóc lột, khai thác thuộc địa.<br>– Biến Đông Nam Á thành <span class="kw">nơi cung cấp nguyên liệu</span> và <span class="kw">thị trường tiêu thụ hàng hóa</span> cho chính quốc.</td>
+        </tr>
+        <tr>
+          <td><strong>Văn hóa – xã hội</strong></td>
+          <td>– Kìm hãm người dân thuộc địa trong tình trạng <span class="kw">lạc hậu, nghèo đói</span>, <span class="kw">xói mòn giá trị truyền thống</span> của các quốc gia Đông Nam Á.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Công cuộc cải cách ở Xiêm <span class="badge b-warn">Trọng tâm TL 2đ</span></h3>
+    <h4>a. Hoàn cảnh</h4>
+    <ul class="clean">
+      <li>– Giữa thế kỉ XIX, Xiêm đứng trước sự đe dọa xâm lược của thực dân phương Tây.</li>
+      <li>– Năm <span class="kw">1851</span>, vua <span class="kw">Ra-ma IV</span> đã tiến hành cải cách, chủ trương mở cửa buôn bán với nước ngoài.</li>
+      <li>– Năm <span class="kw">1868</span>, dưới thời vua <span class="kw">Ra-ma V</span>, Xiêm đã tiến hành hàng loạt cải cách quan trọng về kinh tế, xã hội, hành chính, giáo dục, ngoại giao,...</li>
+    </ul>
+    <h4>b. Nội dung &amp; Ý nghĩa</h4>
+    <table>
+      <thead><tr><th>Lĩnh vực</th><th>Nội dung (Nguyên văn)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Kinh tế</strong></td>
+          <td>– Khuyến khích đầu tư công nghiệp, xây dựng đường sắt,...<br>– Mở cửa kinh tế, đưa <span class="kw">Băng Cốc</span> thành trung tâm buôn bán khu vực.<br>– Năm <span class="kw">1874</span>, Chính phủ miễn trừ và giảm thuế nông nghiệp, khai hoang.<br>– <span class="kw">Đầu thế kỉ XX</span>, ban hành những quy định quản lí ruộng đất hiện đại.</td>
+        </tr>
+        <tr>
+          <td><strong>Hành chính</strong></td>
+          <td>– Năm <span class="kw">1892</span>, cải cách bộ máy hành chính theo <span class="kw">mô hình phương Tây</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Giáo dục</strong></td>
+          <td>– Chú trọng phát triển giáo dục.<br>– Năm <span class="kw">1898</span>, ban hành <span class="kw">Chương trình giáo dục đầu tiên</span> ở Xiêm.</td>
+        </tr>
+        <tr>
+          <td><strong>Ngoại giao</strong></td>
+          <td>– Gặp gỡ đại diện chính phủ <span class="kw">Anh, Pháp, Đức, Nga,...</span> xóa bỏ các hiệp ước bất bình đẳng.<br>– Chấp nhận nhượng một số vùng ảnh hưởng ở <span class="kw">Lào, Cam-pu-chia cho Pháp (1907)</span> và ở <span class="kw">Mã Lai cho Anh (1909)</span> để bảo vệ độc lập.</td>
+        </tr>
+        <tr>
+          <td><strong>Ý nghĩa</strong></td>
+          <td>– Thúc đẩy kinh tế phát triển, mở cửa giao thương, đưa Xiêm theo hướng <span class="kw">tư bản chủ nghĩa</span>, từng bước hội nhập thế giới.<br>– Tăng cường tiềm lực đất nước, giúp Xiêm <span class="kw">giữ được độc lập và chủ quyền</span>, không bị rơi vào tình trạng thuộc địa.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="su-mcq">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="renderSuMcq('mock')">Thi Thử 12 Câu Chuẩn Ma Trận</button>
+      <button class="btn" onclick="renderSuMcq('all')">Tất Cả 72 Câu (Phủ Từng Dòng Sách)</button>
+      <button class="btn" onclick="renderSuMcq(3)">Bài 3 (16 câu)</button>
+      <button class="btn" onclick="renderSuMcq(4)">Bài 4 (28 câu)</button>
+      <button class="btn" onclick="renderSuMcq(5)">Bài 5 (28 câu)</button>
+      <button class="btn" onclick="gradeSuMcq()">Chấm Điểm Ngay</button>
+      <span id="suMcqScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
+    </div>
+  </div>
+  <div id="suMcqList"></div>
+</section>
+
+<section class="panel" id="su-tf">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Trắc Nghiệm Đúng / Sai: 10 Câu = 40 Ý (Phủ Kín Bài 3, 4, 5) <span class="badge">4.0đ trong đề</span></h2>
+      <div>
+        <button class="btn btn-main" onclick="gradeSuTf()">Chấm Điểm Đúng/Sai</button>
+        <button class="btn" onclick="resetSuTf()">Làm Lại</button>
+      </div>
+    </div>
+    <p id="suTfScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="suTfList"></div>
+</section>
+
+<section class="panel" id="su-essay">
+  <div class="card"><h2>6 Đề Tự Luận Bao Toàn Bộ Mọi Biến Thể Bài 4 (Mục III - 1đ) &amp; Bài 5 (2đ)</h2></div>
+  <div id="suEssayList"></div>
+</section>
+</main>
+<script>
+const TABS = [{id:'su-matrix',label:'1. Ma Trận'},{id:'su-fulltext',label:'2. Nguyên Văn 7 Trang Sách'},{id:'su-mcq',label:'3. Trắc Nghiệm (72 câu / Đề 12)'},{id:'su-tf',label:'4. Đúng / Sai (10 câu - 40 ý)'},{id:'su-essay',label:'5. Tự Luận (6 đề)'}];
+let activeTab = TABS[0].id;
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderTabs();
+}
+function toggleTheme() {
+  const b = document.body;
+  b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+function toggleCloze() {
+  const on = document.body.classList.toggle('cloze-on');
+  document.getElementById('btnCloze').textContent = 'Che từ khóa: ' + (on ? 'BẬT' : 'TẮT');
+  if (!on) document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+}
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('kw') && document.body.classList.contains('cloze-on')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+const SU_MCQ = [{"b": 3, "lv": "Biết", "q": "Sau thắng lợi của Cách mạng tháng Mười Nga, nhiệm vụ hàng đầu của Chính quyền Xô viết là gì?", "o": ["Đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động.", "Ký kết các hiệp ước kinh tế với các nước phương Tây.", "Mở rộng lãnh thổ sang khu vực Tây Âu.", "Tiến hành cải cách giáo dục toàn liên bang."], "a": 0, "e": "Trang 6: Nhiệm vụ hàng đầu là đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động."}, {"b": 3, "lv": "Biết", "q": "Đại hội Xô viết toàn Nga lần thứ hai khai mạc vào thời gian nào (theo lịch cũ và lịch mới)?", "o": ["Đêm 30/12/1922 (12/1/1923).", "Đêm 25/10/1917 (07/11/1917 theo lịch mới).", "Đêm 21/1/1924 (03/2/1924).", "Đêm 19/8/1917 (01/9/1917)."], "a": 1, "e": "Trang 6: Đêm 25/10/1917 (07/11/1917 theo lịch mới)."}, {"b": 3, "lv": "Biết", "q": "Chính quyền Xô viết được tuyên bố thành lập tại Đại hội Xô viết toàn Nga lần thứ hai do ai đứng đầu?", "o": ["Xta-lin.", "C. Mác.", "V.I. Lê-nin.", "Ph. Ăng-ghen."], "a": 2, "e": "Trang 6: Ra tuyên bố thành lập Chính quyền Xô viết do Lê-nin đứng đầu."}, {"b": 3, "lv": "Biết", "q": "Trong giai đoạn 1918–1921, các nước Cộng hòa XHCN Xô viết đã đoàn kết, giúp đỡ nhau nhằm mục tiêu gì?", "o": ["Xây dựng hệ thống định vị vũ trụ.", "Thực hiện cải cách mở cửa kinh tế thị trường.", "Thành lập liên minh quân sự với Tây Âu.", "Đấu tranh chống thù trong, giặc ngoài để giữ vững chính quyền Xô viết."], "a": 3, "e": "Trang 6: Trong đấu tranh thù trong, giặc ngoài (1918–1921), các nước CH XHCN Xô viết đoàn kết giữ vững chính quyền."}, {"b": 3, "lv": "Biết", "q": "Sau chiến tranh (sau 1921), yêu cầu khách quan nào đòi hỏi sự liên minh chặt chẽ, thống nhất trên cơ sở nhà nước của các nước Cộng hòa Xô viết?", "o": ["Nhiệm vụ khôi phục kinh tế, xây dựng chủ nghĩa xã hội và bảo vệ đất nước.", "Yêu cầu đối phó trực tiếp với cuộc Chiến tranh lạnh.", "Mong muốn xóa bỏ toàn bộ văn hóa các dân tộc thiểu số.", "Sức ép từ Hội Quốc liên và các nước tư bản."], "a": 0, "e": "Trang 6: Nhiệm vụ khôi phục kinh tế, xây dựng CNXH và bảo vệ đất nước đòi hỏi sự liên minh chặt chẽ."}, {"b": 3, "lv": "Biết", "q": "Tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang CHXHCN Xô viết là gì?", "o": ["Độc quyền lãnh đạo tuyệt đối của một dân tộc lớn.", "Bình đẳng về mọi mặt, quyền dân tộc tự quyết, xây dựng cộng đồng anh em giữa các dân tộc.", "Tách rời hoàn toàn kinh tế giữa các nước cộng hòa.", "Áp đặt mô hình quân chủ lập hiến liên bang."], "a": 1, "e": "Trang 6: Bình đẳng về mọi mặt, quyền dân tộc tự quyết, xây dựng cộng đồng anh em giữa các dân tộc."}, {"b": 3, "lv": "Biết", "q": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) được thành lập vào ngày tháng năm nào và ở đâu?", "o": ["Ngày 21/1/1924 tại Pê-tơ-rô-grát.", "Ngày 07/11/1917 tại Ki-ép.", "Ngày 30/12/1922 tại Mát-xcơ-va.", "Ngày 12/12/1922 tại Béc-lin."], "a": 2, "e": "Trang 6: Ngày 30/12/1922 tại Mát-xcơ-va."}, {"b": 3, "lv": "Biết", "q": "Tại Đại hội lần thứ nhất các Xô viết toàn Liên bang (30/12/1922), hai văn kiện quan trọng nào đã được thông qua?", "o": ["Sắc lệnh Hòa bình và Sắc lệnh Ruộng đất.", "Luận cương tháng Tư và Hiến pháp đầu tiên.", "Kế hoạch 5 năm và Tuyên ngôn nhân quyền.", "Bản Tuyên ngôn thành lập Liên bang CHXHCN Xô viết và bản Hiệp ước Liên bang."], "a": 3, "e": "Trang 6: Thông qua bản Tuyên ngôn thành lập Liên Xô và bản Hiệp ước Liên bang."}, {"b": 3, "lv": "Biết", "q": "Bản Hiến pháp đầu tiên của Liên Xô được thông qua vào thời gian nào?", "o": ["Tháng 1/1924.", "Tháng 12/1922.", "Tháng 10/1917.", "Tháng 12/1921."], "a": 0, "e": "Trang 6: Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua."}, {"b": 3, "lv": "Biết", "q": "Sự kiện tháng 1/1924 (thông qua bản Hiến pháp đầu tiên của Liên Xô) có ý nghĩa trực tiếp gì?", "o": ["Mở đầu cuộc Cách mạng tháng Mười Nga.", "Hoàn thành quá trình thành lập Nhà nước Liên bang CHXHCN đầu tiên trên thế giới.", "Đưa CNXH trở thành hệ thống thế giới.", "Chấm dứt hoàn toàn chiến tranh chống thù trong giặc ngoài."], "a": 1, "e": "Trang 6: Hoàn thành quá trình thành lập Nhà nước Liên bang CHXHCN đầu tiên trên thế giới."}, {"b": 3, "lv": "Biết", "q": "V.I. Lê-nin – lãnh tụ vĩ đại của giai cấp vô sản – qua đời vào ngày tháng năm nào?", "o": ["Ngày 30/12/1922.", "Ngày 07/11/1924.", "Ngày 21/1/1924.", "Ngày 01/1/1924."], "a": 2, "e": "Trang 6: Ngày 21/1/1924, V.I. Lê-nin qua đời."}, {"b": 3, "lv": "Biết", "q": "Sau khi V.I. Lê-nin qua đời, ai là người tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô?", "o": ["Lê-nin (vẫn tiếp tục).", "Gorbachev.", "Khrushchev.", "Xta-lin."], "a": 3, "e": "Trang 6: Xta-lin tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô."}, {"b": 3, "lv": "Biết", "q": "Nội dung nào sau đây là ý nghĩa TRONG NƯỚC của sự ra đời Liên bang CHXHCN Xô viết?", "o": ["Phù hợp với lợi ích chung của các dân tộc; giải quyết đúng đắn vấn đề dân tộc trên cơ sở bình đẳng và giúp đỡ lẫn nhau.", "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi.", "Trở thành biểu tượng và chỗ dựa cho phong trào cách mạng thế giới.", "Tạo tiền đề ra đời hệ thống xã hội chủ nghĩa thế giới."], "a": 0, "e": "Trang 7: Ý nghĩa trong nước (phù hợp lợi ích chung, sức mạnh đoàn kết phát triển KT-XH, tăng vị thế, giải quyết đúng đắn vấn đề dân tộc)."}, {"b": 3, "lv": "Biết", "q": "Về mặt trong nước, sức mạnh đoàn kết và hợp tác giữa các dân tộc Xô viết đã tạo điều kiện cho điều gì?", "o": ["Các nước cộng hòa tách ra thành lập quốc gia riêng.", "Sự phát triển về kinh tế, xã hội của tất cả các nước Cộng hòa và tăng cường vị thế của Liên Xô trên trường quốc tế.", "Các nước Tây Âu đầu tư ồ ạt vào Liên Xô.", "Chấm dứt hoàn toàn sự tồn tại của chủ nghĩa tư bản."], "a": 1, "e": "Trang 7: Tạo điều kiện phát triển về KT–XH của tất cả các nước Cộng hòa; tăng cường vị thế Liên Xô."}, {"b": 3, "lv": "Biết", "q": "Về ý nghĩa QUỐC TẾ, sự ra đời của Liên Xô đã tạo ra tiền đề quan trọng nào?", "o": ["Tạo tiền đề cho sự ra đời của Hội Quốc liên.", "Tạo tiền đề bùng nổ Chiến tranh thế giới thứ nhất.", "Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa.", "Tạo tiền đề thành lập khối NATO."], "a": 2, "e": "Trang 7: Ý nghĩa quốc tế — Tạo tiền đề ra đời hệ thống XHCN."}, {"b": 3, "lv": "Biết", "q": "Sự ra đời của Liên bang CHXHCN Xô viết đã trở thành biểu tượng, chỗ dựa tinh thần – vật chất cho phong trào cách mạng thế giới và cổ vũ phong trào giải phóng dân tộc ở đâu?", "o": ["Chỉ ở Tây Âu và Bắc Mỹ.", "Chỉ ở khu vực Đông Âu.", "Châu Đại Dương và Bắc Âu.", "Châu Á, châu Phi và khu vực Mỹ La-tinh."], "a": 3, "e": "Trang 7: Cổ vũ mạnh mẽ phong trào GPDT ở châu Á, châu Phi và khu vực Mỹ La-tinh."}, {"b": 4, "lv": "Biết", "q": "Sự kiện nào tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân?", "o": ["Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu.", "Sự viện trợ quân sự từ Mỹ và Anh.", "Việc Đức tự nguyện rút quân khỏi Đông Âu.", "Sự thành lập nước Cộng hòa Cu-ba."], "a": 0, "e": "Trang 7: Thắng lợi của Hồng quân Liên Xô tiêu diệt chủ nghĩa phát xít ở châu Âu."}, {"b": 4, "lv": "Biết", "q": "Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ năm 1945 đến giữa những năm 70 thế kỉ XX trải qua mấy giai đoạn chính?", "o": ["Một giai đoạn.", "Hai giai đoạn chính (1945–1949 và 1949 – giữa những năm 70).", "Ba giai đoạn.", "Bốn giai đoạn."], "a": 1, "e": "Trang 7: Trải qua hai giai đoạn chính."}, {"b": 4, "lv": "Biết", "q": "Trong giai đoạn 1945–1949, các nước Đông Âu đã tiến hành những nhiệm vụ cụ thể nào của cách mạng dân chủ nhân dân?", "o": ["Công nghiệp hóa, điện khí hóa toàn quốc.", "Xây dựng hệ thống vệ tinh định vị.", "Cải cách ruộng đất; quốc hữu hóa các nhà máy, xí nghiệp của tư bản; thực hiện các quyền tự do, dân chủ.", "Chuyển sang nền kinh tế thị trường mở cửa."], "a": 2, "e": "Trang 7: Bảng giai đoạn 1945–1949."}, {"b": 4, "lv": "Biết", "q": "Trong giai đoạn từ năm 1949 đến giữa những năm 70, với sự giúp đỡ của Liên Xô, các nước Đông Âu đã thực hiện những nhiệm vụ nào?", "o": ["Cải cách ruộng đất và xóa bỏ chế độ nô lệ.", "Phá bỏ bộ máy phát xít Đức.", "Xóa bỏ vai trò lãnh đạo của Đảng Cộng sản.", "Công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp."], "a": 3, "e": "Trang 7: Bảng giai đoạn 1949 – giữa những năm 70."}, {"b": 4, "lv": "Biết", "q": "Kết quả xây dựng CNXH từ năm 1949 đến giữa những năm 70 đã đưa các nước Đông Âu từ những nước nghèo trở thành gì?", "o": ["Những quốc gia có nền công nghiệp, nông nghiệp phát triển.", "Những nước nông nghiệp lạc hậu phụ thuộc hoàn toàn vào phương Tây.", "Những cường quốc tài chính lớn nhất châu Mỹ.", "Những quốc gia duy nhất áp dụng kinh tế thị trường."], "a": 0, "e": "Trang 7–8: Trở thành những quốc gia có nền công nghiệp, nông nghiệp phát triển."}, {"b": 4, "lv": "Biết", "q": "Nước Cộng hòa Nhân dân Trung Hoa được thành lập và đi lên chủ nghĩa xã hội vào năm nào?", "o": ["Năm 1945.", "Năm 1949.", "Năm 1954.", "Năm 1978."], "a": 1, "e": "Trang 8: Năm 1949, nước CHND Trung Hoa thành lập và đi lên CNXH."}, {"b": 4, "lv": "Biết", "q": "Ở Việt Nam, mốc thời gian nào đánh dấu miền Bắc được giải phóng và tiến hành xây dựng chủ nghĩa xã hội?", "o": ["Năm 1945.", "Năm 1949.", "Năm 1954 (sau thắng lợi kháng chiến chống thực dân Pháp).", "Tháng 4/1975."], "a": 2, "e": "Trang 8: Kháng chiến chống Pháp thắng lợi năm 1954, miền Bắc giải phóng và xây dựng CNXH."}, {"b": 4, "lv": "Biết", "q": "Cả nước Việt Nam cùng tiến lên xây dựng chủ nghĩa xã hội từ sau sự kiện nào?", "o": ["Cách mạng tháng Tám năm 1945.", "Chiến thắng Điện Biên Phủ năm 1954.", "Đại hội Xô viết toàn Liên bang 1922.", "Giải phóng hoàn toàn miền Nam (4/1975) và hoàn thành thống nhất đất nước (1975)."], "a": 3, "e": "Trang 8: Sau 4/1975 và thống nhất đất nước (1975), cả nước Việt Nam tiến lên xây dựng CNXH."}, {"b": 4, "lv": "Biết", "q": "Nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi lên xây dựng chủ nghĩa xã hội vào thời gian nào?", "o": ["Tháng 12/1975.", "Tháng 4/1975.", "Năm 1954.", "Năm 1959."], "a": 0, "e": "Trang 8: Tháng 12/1975, CHDCND Lào thành lập và đi lên CNXH."}, {"b": 4, "lv": "Biết", "q": "Nước Cộng hòa Cu-ba được thành lập năm nào và chính thức bước vào thời kì xây dựng xã hội chủ nghĩa từ năm nào?", "o": ["Thành lập 1949, xây dựng CNXH từ 1954.", "Thành lập 1959, xây dựng CNXH từ năm 1961.", "Thành lập 1954, xây dựng CNXH từ 1959.", "Thành lập 1961, xây dựng CNXH từ 1975."], "a": 1, "e": "Trang 8: Thắng lợi CM Cu-ba năm 1959; từ năm 1961 bước vào thời kì xây dựng CNXH."}, {"b": 4, "lv": "Biết", "q": "Tốc độ tăng trưởng kinh tế của các nước XHCN Đông Âu bắt đầu suy giảm vào thời điểm nào và tan rã vào khi nào?", "o": ["Suy giảm từ năm 1949, tan rã đầu năm 70.", "Suy giảm từ 1961, tan rã năm 1978.", "Suy giảm từ nửa sau những năm 70, suy thoái trầm trọng những năm 80 và tan rã cuối những năm 80.", "Suy giảm từ năm 1991, tan rã năm 2000."], "a": 2, "e": "Trang 8: Nửa sau năm 70 suy giảm → những năm 80 khủng hoảng trầm trọng → cuối những năm 80 tan rã."}, {"b": 4, "lv": "Biết", "q": "Nhà nước Liên bang Xô viết tan rã vào tháng năm nào, sau bao nhiêu năm tồn tại?", "o": ["Tháng 12/1989, sau 50 năm.", "Tháng 1/1991, sau 60 năm.", "Tháng 12/1978, sau 40 năm.", "Tháng 12/1991, sau hơn 70 năm tồn tại."], "a": 3, "e": "Trang 8: Tháng 12/1991, chấm dứt chế độ XHCN ở Liên Xô sau hơn 70 năm tồn tại."}, {"b": 4, "lv": "Biết", "q": "Công cuộc cải cách mở cửa của Trung Quốc (bắt đầu tháng 12/1978) đã chuyển đổi thành công sang mô hình kinh tế nào?", "o": ["Nền kinh tế thị trường xã hội chủ nghĩa.", "Nền kinh tế tập trung quan liêu bao cấp.", "Nền kinh tế thuần nông tự cung tự cấp.", "Nền kinh tế tư bản độc quyền nhà nước."], "a": 0, "e": "Trang 9: Chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa."}, {"b": 4, "lv": "Biết", "q": "Trong cải cách mở cửa của Trung Quốc, GDP tăng từ mức nào năm 1978 lên mức nào năm 2021?", "o": ["Từ 100 tỷ NDT lên 50 nghìn tỷ NDT.", "Từ 367,9 tỷ nhân dân tệ (1978) lên hơn 114 nghìn tỷ nhân dân tệ (2021).", "Từ 500 tỷ NDT lên 80 nghìn tỷ NDT.", "Từ 36,7 tỷ NDT lên 14 nghìn tỷ NDT."], "a": 1, "e": "Trang 9: GDP tăng từ 367,9 tỷ NDT (1978) lên hơn 114 nghìn tỷ NDT (2021)."}, {"b": 4, "lv": "Biết", "q": "Tốc độ tăng trưởng GDP bình quân hằng năm của Trung Quốc trong giai đoạn 1980–2017 đạt khoảng bao nhiêu?", "o": ["Khoảng 5,5%.", "Khoảng 7,2%.", "Khoảng 9,5%.", "Khoảng 15,0%."], "a": 2, "e": "Trang 9: Bình quân tăng trưởng hằng năm khoảng 9,5% (1980–2017)."}, {"b": 4, "lv": "Biết", "q": "Kế hoạch quốc gia trung hạn và dài hạn về cải cách giáo dục và phát triển của Trung Quốc được thực hiện trong giai đoạn nào?", "o": ["1978–1991.", "1980–2000.", "2000–2010.", "2010–2020 (mục tiêu trở thành cường quốc đổi mới sáng tạo hàng đầu thế giới)."], "a": 3, "e": "Trang 9: Giai đoạn 2010–2020."}, {"b": 4, "lv": "Hiểu", "q": "Việc Trung Quốc, Việt Nam, Lào lựa chọn con đường xây dựng chủ nghĩa xã hội có ý nghĩa gì?", "o": ["Đánh dấu sự mở rộng, tăng cường sức mạnh của chủ nghĩa xã hội trên phạm vi toàn cầu.", "Đưa châu Á trở thành châu lục duy nhất có CNXH.", "Chấm dứt mọi cuộc chiến tranh lạnh ở châu Âu.", "Làm suy yếu hệ thống XHCN ở Đông Âu."], "a": 0, "e": "Trang 8: Đánh dấu sự mở rộng, tăng cường sức mạnh của CNXH trên phạm vi toàn cầu."}, {"b": 4, "lv": "Hiểu", "q": "Bất chấp khó khăn lớn nhất nào từ bên ngoài, nhân dân Cu-ba từ năm 1961 vẫn kiên định con đường xã hội chủ nghĩa?", "o": ["Sự cắt giảm viện trợ từ Đông Âu.", "Chính sách cấm vận của Mỹ.", "Chiến tranh biên giới với Tây Âu.", "Khủng hoảng dầu mỏ châu Á."], "a": 1, "e": "Trang 8: Đặc biệt là chính sách cấm vận của Mỹ."}, {"b": 4, "lv": "Hiểu", "q": "Sau Chiến tranh thế giới thứ hai, không gian địa lí của hệ thống xã hội chủ nghĩa thế giới trải dài như thế nào?", "o": ["Chỉ thu hẹp ở khu vực Bắc Âu.", "Chỉ tập trung ở Đông Nam Á và châu Phi.", "Trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh.", "Chỉ tồn tại trong phạm vi một nước là Liên Xô."], "a": 2, "e": "Trang 8: Trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh."}, {"b": 4, "lv": "Hiểu", "q": "Nguyên nhân thứ nhất dẫn đến khủng hoảng và sụp đổ của CNXH ở Liên Xô và Đông Âu bắt nguồn từ hạn chế nào trong lãnh đạo kinh tế?", "o": ["Mở cửa thị trường quá sớm cho tư bản nước ngoài.", "Đầu tư quá mức vào trí tuệ nhân tạo.", "Chỉ chú trọng phát triển nông nghiệp mà bỏ công nghiệp.", "Đường lối lãnh đạo chủ quan, duy ý chí; áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp."], "a": 3, "e": "Trang 8: Nguyên nhân thứ nhất."}, {"b": 4, "lv": "Hiểu", "q": "Hệ quả trực tiếp của việc không áp dụng kịp thời thành tựu cuộc cách mạng khoa học – công nghệ hiện đại vào sản xuất ở Liên Xô và Đông Âu là gì?", "o": ["Năng suất lao động xã hội suy giảm; dẫn đến sự sa sút, khủng hoảng lòng tin trong xã hội.", "Năng suất lao động tăng vọt nhưng thừa hàng hóa.", "Đời sống nhân dân cải thiện vượt bậc.", "Liên Xô vươn lên đứng đầu về công nghệ số."], "a": 0, "e": "Trang 8: Nguyên nhân thứ hai — năng suất lao động xã hội suy giảm; sa sút, khủng hoảng lòng tin."}, {"b": 4, "lv": "Hiểu", "q": "Sai lầm chí mạng nhất về chính trị trong quá trình cải cách, cải tổ ở Liên Xô và Đông Âu là gì?", "o": ["Tăng cường hợp tác giữa các nước cộng hòa.", "Xóa bỏ vai trò lãnh đạo của Đảng Cộng sản, khiến khủng hoảng ngày càng nghiêm trọng dẫn đến sụp đổ.", "Mở rộng quan hệ thương mại với châu Á.", "Tăng cường áp dụng thành tựu khoa học – kỹ thuật."], "a": 1, "e": "Trang 9: Nguyên nhân thứ ba — sự xóa bỏ vai trò lãnh đạo của Đảng Cộng sản."}, {"b": 4, "lv": "Hiểu", "q": "Hoạt động chống phá của các lực lượng thù địch trong và ngoài nước đã tác động như thế nào đến tình hình Liên Xô và Đông Âu?", "o": ["Là nguyên nhân duy nhất khiến Liên Xô tan rã.", "Không gây ra bất kì ảnh hưởng nào.", "Góp phần làm gia tăng tình trạng bất ổn và rối loạn.", "Giúp các nước Đông Âu cải cách thành công."], "a": 2, "e": "Trang 9: Nguyên nhân thứ tư — góp phần làm gia tăng tình trạng bất ổn và rối loạn."}, {"b": 4, "lv": "Hiểu", "q": "Điểm giống nhau cốt lõi giữa Trung Quốc, Việt Nam, Lào và Cu-ba từ năm 1991 đến nay là gì?", "o": ["Đều từ bỏ con đường xã hội chủ nghĩa.", "Đều duy trì nguyên vẹn mô hình bao cấp cũ.", "Đều nằm ở khu vực châu Âu.", "Đều từng bước tiến hành cải cách, mở cửa, đổi mới và kiên định con đường xây dựng CNXH, đạt nhiều thành tựu."], "a": 3, "e": "Trang 9: Mục 3a."}, {"b": 4, "lv": "Hiểu", "q": "Sự vươn lên về vị thế kinh tế của Trung Quốc trong công cuộc cải cách mở cửa được thể hiện rõ nhất qua sự thay đổi nào của quy mô GDP?", "o": ["Từ vị trí thứ tám thế giới (những năm 80 thế kỉ XX) vươn lên vị trí thứ hai thế giới (2010).", "Từ vị trí thứ hai tụt xuống vị trí thứ tám thế giới.", "Đứng thứ nhất thế giới ngay từ năm 1980.", "Tăng trưởng âm suốt giai đoạn 1980–2017."], "a": 0, "e": "Trang 9: Từ vị trí thứ tám (những năm 80 TK XX) vươn lên thứ hai thế giới (2010)."}, {"b": 4, "lv": "Hiểu", "q": "Nhóm thành tựu nào sau đây thuộc lĩnh vực KHOA HỌC – CÔNG NGHỆ của Trung Quốc trong công cuộc cải cách mở cửa?", "o": ["Xóa đói giảm nghèo và an sinh xã hội.", "Hàng không vũ trụ, vệ tinh định vị Bắc Đẩu, hạ tầng kỹ thuật số, trung tâm dữ liệu, viễn thông thế hệ mới, AI, công nghệ sinh học.", "Cải cách ruộng đất và quốc hữu hóa xí nghiệp.", "Cải cách bộ máy hành chính theo mô hình phương Tây."], "a": 1, "e": "Trang 9: 4 gạch đầu dòng mục Khoa học – công nghệ."}, {"b": 4, "lv": "Hiểu", "q": "Những thành tựu trong công cuộc cải cách mở cửa ở Trung Quốc cho thấy điều gì?", "o": ["Trung Quốc đã từ bỏ hoàn toàn con đường XHCN.", "Kinh tế bao cấp là động lực tăng trưởng duy nhất.", "Cho thấy sự đúng đắn của con đường xây dựng chủ nghĩa xã hội của Trung Quốc.", "Chỉ có lĩnh vực nông nghiệp đạt kết quả."], "a": 2, "e": "Trang 9: Kết luận mục 3b."}, {"b": 4, "lv": "Hiểu", "q": "Ý nghĩa chung lớn nhất từ thành tựu đổi mới, cải cách của các nước XHCN ở châu Á và Mỹ La-tinh từ 1991 đến nay là gì?", "o": ["Chứng minh Liên Xô chưa từng tan rã.", "Chứng minh mọi mô hình kinh tế đều giống nhau.", "Chứng minh CNXH chỉ tồn tại ở Trung Quốc.", "Là cơ sở vững chắc chứng minh CNXH có sức sống, con đường đi lên CNXH phù hợp với thực tiễn và xu thế của thời đại."], "a": 3, "e": "Trang 9: Kết luận mục 3a."}, {"b": 5, "lv": "Biết", "q": "Các nước phương Tây bắt đầu mở rộng quá trình xâm nhập vào các nước Đông Nam Á từ thời điểm nào?", "o": ["Đầu thế kỉ XVI.", "Đầu thế kỉ XIX.", "Cuối thế kỉ XIX.", "Đầu thế kỉ XX."], "a": 0, "e": "Trang 10: Đầu thế kỉ XVI, các nước phương Tây bắt đầu mở rộng quá trình xâm nhập."}, {"b": 5, "lv": "Biết", "q": "Trong thời gian đầu, quá trình xâm nhập của phương Tây vào Đông Nam Á được tiến hành chủ yếu thông qua hoạt động nào?", "o": ["Chiến tranh vũ trang quy mô lớn ngay lập tức.", "Hoạt động buôn bán và truyền giáo (thông qua các thương điểm).", "Đầu tư xây dựng hệ thống đường sắt.", "Viện trợ giáo dục và y tế."], "a": 1, "e": "Trang 10: Thông qua các hoạt động buôn bán và truyền giáo, mở rộng giao thương qua các thương điểm."}, {"b": 5, "lv": "Biết", "q": "Quá trình xâm lược của thực dân phương Tây đối với các nước Đông Nam Á lục địa bắt đầu vào thời gian nào?", "o": ["Đầu thế kỉ XVI.", "Giữa thế kỉ XVII.", "Thế kỉ XIX (muộn hơn so với Đông Nam Á hải đảo).", "Giữa thế kỉ XX."], "a": 2, "e": "Trang 10: Bắt đầu vào thế kỉ XIX, muộn hơn ĐNA hải đảo."}, {"b": 5, "lv": "Biết", "q": "Thực dân phương Tây mất khoảng bao lâu để hoàn thành quá trình xâm lược Đông Nam Á hải đảo?", "o": ["Khoảng 50 năm.", "Khoảng 1 thế kỉ.", "Khoảng 2 thế kỉ.", "Trải qua gần 4 thế kỉ (đầu thế kỉ XVI – đầu thế kỉ XX)."], "a": 3, "e": "Trang 10: Cột Kết quả bảng ĐNA hải đảo — gần 4 thế kỉ (đầu TK XVI – đầu TK XX)."}, {"b": 5, "lv": "Biết", "q": "Thực dân Hà Lan xâm nhập In-đô-nê-xi-a từ bao giờ và hoàn thành việc chiếm đóng vào thời điểm nào?", "o": ["Xâm nhập cuối thế kỉ XVI, hoàn thành chiếm đóng vào giữa thế kỉ XIX.", "Xâm nhập đầu thế kỉ XIX, hoàn thành đầu thế kỉ XX.", "Xâm nhập giữa thế kỉ XVI, năm 1898 nhượng cho Mĩ.", "Xâm nhập năm 1858, hoàn thành năm 1893."], "a": 0, "e": "Trang 10: Bảng In-đô-nê-xi-a."}, {"b": 5, "lv": "Biết", "q": "Phi-lip-pin bị nước nào xâm lược từ giữa thế kỉ XVI và đến năm 1898 trở thành thuộc địa của nước nào?", "o": ["Bị Anh xâm lược, năm 1898 thuộc Pháp.", "Bị Tây Ban Nha xâm lược từ giữa TK XVI; năm 1898 trở thành thuộc địa của Mĩ.", "Bị Hà Lan xâm lược, năm 1898 thuộc Anh.", "Bị Pháp xâm lược, năm 1898 thuộc Tây Ban Nha."], "a": 1, "e": "Trang 10: Bảng Phi-lip-pin."}, {"b": 5, "lv": "Biết", "q": "Đầu thế kỉ XX, ba quốc gia/vùng lãnh thổ Ma-lai-xi-a (Mã Lai), Xin-ga-po và Bru-nây thuộc sự cai trị của nước thực dân nào?", "o": ["Hà Lan.", "Tây Ban Nha.", "Anh (với các hình thức cai trị khác nhau).", "Pháp."], "a": 2, "e": "Trang 10: Bảng Ma-lai-xi-a, Xin-ga-po, Bru-nây."}, {"b": 5, "lv": "Biết", "q": "Thực dân Anh phải tiến hành bao nhiêu cuộc chiến tranh trong khoảng thời gian nào mới chiếm được Miến Điện (Mi-an-ma)?", "o": ["1 cuộc chiến trong 10 năm.", "2 cuộc chiến trong 20 năm.", "4 cuộc chiến trong 100 năm.", "Ba cuộc chiến tranh kéo dài hơn 60 năm (1824–1885)."], "a": 3, "e": "Trang 10: Bảng Miến Điện — hơn 60 năm (1824–1885), ba cuộc chiến tranh."}, {"b": 5, "lv": "Biết", "q": "Thực dân Pháp hoàn thành việc xâm chiếm 3 nước Đông Dương trong khoảng thời gian nào?", "o": ["Gần nửa thế kỉ (1858–1893).", "Hơn 60 năm (1824–1885).", "Gần 4 thế kỉ (TK XVI – XX).", "Từ năm 1851 đến năm 1868."], "a": 0, "e": "Trang 11: Bảng 3 nước Đông Dương — gần nửa thế kỉ (1858–1893)."}, {"b": 5, "lv": "Biết", "q": "Thực dân phương Tây đã hoàn thành quá trình thôn tính hầu hết khu vực Đông Nam Á vào thời điểm nào?", "o": ["Giữa thế kỉ XVIII.", "Đầu thế kỉ XX.", "Cuối thế kỉ XVIII.", "Giữa thế kỉ XIX."], "a": 1, "e": "Trang 11: Đầu thế kỉ XX, hoàn thành quá trình thôn tính Đông Nam Á."}, {"b": 5, "lv": "Biết", "q": "Ở Xiêm, vị vua nào đã tiến hành cải cách từ năm 1851 với chủ trương mở cửa buôn bán với nước ngoài?", "o": ["Ra-ma I.", "Ra-ma V.", "Ra-ma IV.", "Ra-ma IX."], "a": 2, "e": "Trang 11: Năm 1851, vua Ra-ma IV tiến hành cải cách, mở cửa buôn bán."}, {"b": 5, "lv": "Biết", "q": "Từ năm 1868, vị vua nào ở Xiêm đã tiến hành hàng loạt cải cách quan trọng toàn diện về kinh tế, xã hội, hành chính, giáo dục, ngoại giao?", "o": ["Ra-ma II.", "Ra-ma III.", "Ra-ma IV.", "Ra-ma V."], "a": 3, "e": "Trang 11: Năm 1868, dưới thời vua Ra-ma V."}, {"b": 5, "lv": "Biết", "q": "Về kinh tế, năm 1874 Chính phủ Xiêm đã thực hiện biện pháp nào?", "o": ["Miễn trừ và giảm thuế nông nghiệp, khai hoang.", "Xây dựng đường sắt nối sang châu Âu.", "Quốc hữu hóa toàn bộ ruộng đất của nông dân.", "Đóng cửa cảng Băng Cốc không buôn bán với phương Tây."], "a": 0, "e": "Trang 11: Năm 1874, miễn trừ và giảm thuế nông nghiệp, khai hoang."}, {"b": 5, "lv": "Biết", "q": "Trong cải cách hành chính ở Xiêm, năm 1892 đã diễn ra sự kiện gì?", "o": ["Ban hành Chương trình giáo dục đầu tiên.", "Cải cách bộ máy hành chính theo mô hình phương Tây.", "Nhượng vùng ảnh hưởng ở Lào cho Pháp.", "Mở cửa cảng Băng Cốc."], "a": 1, "e": "Trang 11: Năm 1892, cải cách bộ máy hành chính theo mô hình phương Tây."}, {"b": 5, "lv": "Biết", "q": "Trong lĩnh vực giáo dục, năm 1898 Xiêm đã ban hành văn kiện/chương trình nào?", "o": ["Hiệp ước bất bình đẳng với Anh.", "Quy định quản lí ruộng đất hiện đại.", "Chương trình giáo dục đầu tiên ở Xiêm.", "Tuyên ngôn thành lập nhà nước liên bang."], "a": 2, "e": "Trang 12: Năm 1898, ban hành Chương trình giáo dục đầu tiên ở Xiêm."}, {"b": 5, "lv": "Biết", "q": "Về ngoại giao, để bảo vệ nền độc lập, Xiêm đã chấp nhận nhượng một số vùng ảnh hưởng cho Pháp và Anh vào những năm nào?", "o": ["Cho Anh (1898) và Pháp (1900).", "Cho Đức (1907) và Nga (1909).", "Cho Mĩ (1898) và Hà Lan (1907).", "Ở Lào, Cam-pu-chia cho Pháp (1907) và ở Mã Lai cho Anh (1909)."], "a": 3, "e": "Trang 12: Nhượng Lào, Campuchia cho Pháp (1907) và Mã Lai cho Anh (1909)."}, {"b": 5, "lv": "Hiểu", "q": "Vì sao Đông Nam Á hải đảo lại là đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây?", "o": ["Vì giàu tài nguyên, có nguồn hương liệu và hàng hóa phong phú, nằm trên tuyến đường biển huyết mạch nối liền phương Đông và phương Tây.", "Vì khu vực này không có dân cư sinh sống.", "Vì khí hậu lạnh thuận lợi cho người châu Âu.", "Vì khu vực này không có nhà nước phong kiến."], "a": 0, "e": "Trang 10: Giàu tài nguyên, nguồn hương liệu & hàng hóa phong phú, tuyến đường biển huyết mạch Đông–Tây."}, {"b": 5, "lv": "Hiểu", "q": "Bối cảnh bên trong nào của phần lớn các nước Đông Nam Á đã tạo cơ hội cho thực dân phương Tây xâm lược?", "o": ["Kinh tế công nghiệp tư bản phát triển mạnh.", "Bước vào thời kỳ suy thoái, khủng hoảng của chế độ phong kiến về kinh tế, chính trị, xã hội với nhiều cuộc nổi dậy.", "Các nước phong kiến đoàn kết thành lập liên minh quân sự.", "Các nước đều mở cửa cải cách toàn diện như Xiêm."], "a": 1, "e": "Trang 10: Suy thoái, khủng hoảng của chế độ phong kiến với nhiều cuộc nổi dậy."}, {"b": 5, "lv": "Hiểu", "q": "Trong quá trình thôn tính Đông Nam Á, vị thế đặc biệt của Xiêm (Thái Lan) được xác định như thế nào?", "o": ["Hoàn toàn không chịu bất kỳ sự lệ thuộc nào của nước ngoài.", "Trở thành thuộc địa trực tiếp của thực dân Pháp.", "Giữ được nền độc lập nhưng bị lệ thuộc vào nước ngoài về nhiều mặt và trở thành vùng đệm giữa Anh và Pháp.", "Trở thành thuộc địa của Tây Ban Nha rồi chuyển sang Mĩ."], "a": 2, "e": "Trang 11: Giữ được độc lập nhưng lệ thuộc nhiều mặt và trở thành vùng đệm giữa Anh và Pháp."}, {"b": 5, "lv": "Hiểu", "q": "Vì sao bên cạnh sự cai trị của chính quyền thực dân ở Đông Nam Á, các thế lực phong kiến địa phương vẫn được duy trì?", "o": ["Để sớm trao trả lại toàn bộ quyền lực cho nhân dân bản địa.", "Để giúp các nước Đông Nam Á xây dựng nhà nước cộng hòa.", "Vì thực dân phương Tây không muốn nắm quyền quân sự, ngoại giao.", "Để làm công cụ hỗ trợ thực dân cai trị gián tiếp, trong khi mọi quyền hành chính, lập pháp, quân sự, ngoại giao vẫn nằm trong tay thực dân."], "a": 3, "e": "Trang 11: Mục 1b Chính trị."}, {"b": 5, "lv": "Hiểu", "q": "Thực dân phương Tây thi hành chính sách “chia để trị” và xây dựng quân đội bản địa ở Đông Nam Á nhằm mục đích gì?", "o": ["Chia rẽ khối đoàn kết dân tộc và đàn áp phong trào đấu tranh của nhân dân thuộc địa.", "Bảo vệ độc lập chủ quyền cho các nước Đông Nam Á.", "Nâng cao năng lực quốc phòng tự chủ của các nước bản địa.", "Xóa bỏ sự khác biệt giữa các dân tộc."], "a": 0, "e": "Trang 11: Thực hiện 'chia để trị' và xây dựng quân đội bản địa để đàn áp phong trào đấu tranh."}, {"b": 5, "lv": "Hiểu", "q": "Bản chất chính sách cai trị về KINH TẾ của thực dân phương Tây đối với Đông Nam Á là gì?", "o": ["Đầu tư phát triển nền kinh tế thuộc địa độc lập, cân đối.", "Bóc lột, khai thác thuộc địa; biến Đông Nam Á thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc.", "Miễn giảm toàn bộ thuế nông nghiệp cho nhân dân.", "Chuyển giao công nghệ công nghiệp nặng cho thuộc địa."], "a": 1, "e": "Trang 11: Mục 1b Kinh tế."}, {"b": 5, "lv": "Hiểu", "q": "Chính sách cai trị về VĂN HÓA – XÃ HỘI của thực dân phương Tây đã gây ra tác động tiêu cực nào cho Đông Nam Á?", "o": ["Bảo tồn nguyên vẹn văn hóa truyền thống.", "Nâng cao mức sống ngang bằng với chính quốc.", "Kìm hãm người dân thuộc địa trong tình trạng lạc hậu, nghèo đói, xói mòn giá trị truyền thống.", "Xóa mù chữ hoàn toàn cho nhân dân thuộc địa."], "a": 2, "e": "Trang 11: Mục 1b Văn hóa – xã hội."}, {"b": 5, "lv": "Hiểu", "q": "Trong cải cách kinh tế của Xiêm, mục tiêu của chính sách mở cửa kinh tế là gì?", "o": ["Đóng cửa tránh giao thương với các cường quốc.", "Duy trì kinh tế tự cung tự cấp phong kiến.", "Chuyển sang nền kinh tế kế hoạch hóa tập trung.", "Đưa Băng Cốc trở thành trung tâm buôn bán của khu vực, thúc đẩy kinh tế theo hướng tư bản chủ nghĩa."], "a": 3, "e": "Trang 11–12: Mở cửa kinh tế, đưa Băng Cốc thành trung tâm buôn bán khu vực."}, {"b": 5, "lv": "Hiểu", "q": "Hoạt động ngoại giao gặp gỡ đại diện chính phủ Anh, Pháp, Đức, Nga,... của Xiêm nhằm mục đích trực tiếp gì?", "o": ["Xóa bỏ các hiệp ước bất bình đẳng.", "Kêu gọi quân đội Đức, Nga vào chiếm đóng Đông Nam Á.", "Xin gia nhập làm thuộc địa của Anh.", "Thành lập liên minh quân sự chống lại các nước Đông Nam Á khác."], "a": 0, "e": "Trang 12: Gặp gỡ đại diện Anh, Pháp, Đức, Nga,... xóa bỏ các hiệp ước bất bình đẳng."}, {"b": 5, "lv": "Hiểu", "q": "Hành động Xiêm chấp nhận nhượng vùng ảnh hưởng ở Lào, Cam-pu-chia cho Pháp (1907) và Mã Lai cho Anh (1909) phản ánh đặc điểm nào trong đường lối ngoại giao của Xiêm?", "o": ["Sự đầu hàng vô điều kiện trước thực dân.", "Chính sách ngoại giao mềm dẻo, khôn khéo (chấp nhận nhượng bộ vùng ảnh hưởng để giữ vững độc lập, chủ quyền đất nước).", "Chính sách bành trướng lãnh thổ bằng vũ lực.", "Sự lệ thuộc hoàn toàn vào Mĩ và Tây Ban Nha."], "a": 1, "e": "Trang 12: Chấp nhận nhượng vùng ảnh hưởng để bảo vệ độc lập."}, {"b": 5, "lv": "Hiểu", "q": "Về kinh tế, công cuộc cải cách ở Xiêm đã mang lại ý nghĩa lịch sử nào?", "o": ["Đưa Xiêm đi lên con đường xã hội chủ nghĩa.", "Giữ nguyên cơ cấu kinh tế phong kiến cổ truyền.", "Thúc đẩy kinh tế phát triển, mở cửa giao thương, đưa Xiêm theo hướng tư bản chủ nghĩa, từng bước hội nhập thế giới.", "Biến Xiêm thành nơi cung cấp nguyên liệu cho chính quốc Pháp."], "a": 2, "e": "Trang 12: Ý nghĩa 1 của cải cách Xiêm."}, {"b": 5, "lv": "Hiểu", "q": "Ý nghĩa chính trị quan trọng nhất của công cuộc cải cách ở Xiêm là gì?", "o": ["Giúp Xiêm mở rộng lãnh thổ ra toàn Đông Dương.", "Biến Xiêm thành cường quốc thực dân mới ở châu Á.", "Giúp Xiêm tránh hoàn toàn mọi ảnh hưởng kinh tế của phương Tây.", "Tăng cường tiềm lực đất nước, giúp Xiêm giữ được độc lập và chủ quyền, không bị rơi vào tình trạng thuộc địa."], "a": 3, "e": "Trang 12: Ý nghĩa 2 của cải cách Xiêm."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Sau thắng lợi của Cách mạng tháng Mười Nga (1917), nhiệm vụ hàng đầu của Chính quyền Xô viết là", "o": ["ban hành Hiến pháp mới và chiến đấu chống “thù trong giặc ngoài”.", "huy động tối đa nhân tài, vật lực để phục vụ cho cuộc chiến đấu bảo vệ Tổ quốc.", "khôi phục kinh tế, hàn gắn vết thương chiến tranh và bảo vệ Tổ quốc.", "đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động."], "a": 3, "e": "- Sau thắng lợi của Cách mạng tháng Mười Nga, nhiệm vụ hàng đầu của Chính quyền Xô viết là đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Đại hội Xô viết toàn Nga lần Thứ hai , khai mạc đêm 25/10/1917 đã", "o": ["ban hành “Chính sách Cộng sản thời chiến”.", "phát động cuộc chiến đấu chống “thù trong giặc ngoài”.", "thông qua “Chính sách kinh tế mới” do Lê-nin soạn thảo.", "tuyên bố thành lập Chính quyền Xô viết do Lê-nin đứng đầu."], "a": 3, "e": "Đại hội Xô viết toàn Nga lần Thứ hai , khai mạc đêm 25/10/1917 (ngày 7/11/1917 theo lịch mới) tại Điện Xmô-nơi, đã ra tuyên bố thành lập Chính quyền Xô viết do Lênin đứng đầu."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Ở Nga, Chính quyền Xô viết do Lê-nin đứng đầu được thành lập vào năm nào?", "o": ["Năm 1922.", "Năm 1918.", "Năm 1919.", "Năm 1917."], "a": 3, "e": "Đại hội Xô viết toàn Nga lần Thứ hai , khai mạc đêm 25/10/1917 (ngày 7/11/1917 theo lịch mới) tại Điện Xmô-nơi, đã ra tuyên bố thành lập Chính quyền Xô viết do Lênin đứng đầu."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Khi mới thành lập, Liên Xô gồm 4 nước Cộng hoà Xô viết là", "o": ["Nga, U-crai-na, Bê-lô-rút-xi-a và Lít-va.", "Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ.", "Nga, U-crai-na, Môn-đô-va và Lát-vi-a.", "Nga, U-crai-na, Tuốc-mê-nix-tan và Ác-mê-ni-a."], "a": 1, "e": "Khi mới thành lập, Liên Xô gồm 4 nước Cộng hòa Xô viết là Nga, Ucraina, Bêlôrútxia và Ngoại Cápcadơ."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Nội dung nào dưới đâu không phải là tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết?", "o": ["Sự bình đẳng về mọi mặt giữa các dân tộc.", "Quyền dân tộc tự quyết của các dân tộc.", "Xây dựng một cộng đồng anh em giữa các dân tộc.", "Dùng bạo lực để xây dựng nền chuyên chính vô sản."], "a": 3, "e": "Tư tưởng chỉ đạo của Lênin trong việc thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết là sự bình đẳng về mọi mặt, quyền dân tộc tự quyết và xây dựng một cộng đồng anh em giữa các dân tộc."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Liên bang Cộng hoà xã hội chủ nghĩa Xô viết được thành lập vào thời gian nào?", "o": ["Tháng 3/1921.", "Tháng 1/1924.", "Tháng 3/1923.", "Tháng 12/1922."], "a": 3, "e": "- Ngày 30/12/1922, tại Mátxcơva, dưới sự chỉ đạo trực tiếp của Lê-nin, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thông qua bản Tuyên ngôn thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết (gọi tắt là Liên Xô) và bản Hiệp ước Liên bang."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Trong những năm 1918 - 1921, nhân dân Nga Xô viết đã tiến hành", "o": ["chính sách kinh tế mới do Lê-nin soạn thảo.", "xây dựng cơ sở vật chất của chủ nghĩa xã hội.", "tiến hành Chiến tranh Vệ quốc chống lại phát xít Đức.", "cuộc chiến đấu chống thù trong, giặc ngoài."], "a": 3, "e": "Trong những năm 1918 - 1921, nhân dân Nga Xô viết đã tiến hành cuộc chiến đấu chống thù trong giặc ngoài."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Sự kiện nào dưới đây đánh dấu mốc hoàn thành của quá trình thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?", "o": ["Nước Nga Xô viết thực hiện chính sách kinh tế mới (tháng 3/1921).", "Bản Hiệp ước Liên bang được thông qua (tháng 12/1922).", "Tuyên ngôn thành lập Liên bang Xô viết được thông qua (tháng 12/1922).", "Bản Hiến pháp đầu tiên của Liên Xô được thông qua (tháng 1/1924)."], "a": 3, "e": "Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua, hoàn thành quá trình thành lập Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Sự ra đời của chính quyền Xô viết ở Nga gắn liền với sự kiện nào sau đây?", "o": ["Cách mạng tháng Hai ở Nga thành công (1917).", "Chính sách Kinh tế mới (NEP) được ban hành (1921).", "Chính sách Cộng sản thời chiến được ban hành (1919).", "Cách mạng tháng Mười ở Nga thành công (1917)."], "a": 3, "e": "Sự ra đời của chính quyền Xô viết ở Nga gắn liền với sự kiện Cách mạng tháng Mười Nga thành công (1917)."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Tháng 12/1922 diễn ra sự kiện nào sau đây?", "o": ["Bản Hiến pháp đầu tiên của Liên Xô được thông qua.", "Nước Nga Xô viết tiến hành chính sách Kinh tế mới (NEP).", "Nước Nga Xô viết tiến hành chính sách Cộng sản thời chiến.", "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập."], "a": 3, "e": "- Ngày 30/12/1922, tại Mátxcơva, dưới sự chỉ đạo trực tiếp của Lê-nin, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thông qua bản Tuyên ngôn thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết (gọi tắt là Liên Xô) và bản Hiệp ước Liên bang."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Mục tiêu của việc thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là", "o": ["chống lại sự tấn công của 14 nước đế quốc.", "hợp tác, giúp đỡ lẫn nhau để cùng phát triển.", "thực hiện hiệu quả Chính sách Kinh tế mới.", "chống lại cuộc tấn công của phát xít Đức."], "a": 1, "e": "Mục tiêu của việc thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là hợp tác, giúp đỡ lẫn nhau để cùng phát triển."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Dòng chữ trên Quốc huy của Liên Xô là", "o": ["“Tự do - Bình đẳng - Bác ái”.", "“Giai cấp vô sản thế giới đoàn kết lại”.", "“Thống nhất trong đa dạng”.", "“Độc lập - Tự do - Hạnh phúc”."], "a": 1, "e": "Hiến pháp Liên Xô miêu tả: Quốc huy Liên Xô là biểu tượng cho quốc gia, bao gồm hình ảnh búa liềm trên quả địa cầu được vẽ trên nền những tia Mặt Trời, xung quanh là những bông lúa mì, với dòng chữ “Giai cấp vô sản thế giới đoàn kết lại”."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Sau khi được thành lập, Chính quyền Xô viết ở Nga đã ban hành", "o": ["Chính sách kinh tế mới (NEP).", "Đạo luật Trung lập.", "Chính sách Cộng sản thời chiến.", "Sắc lệnh Hòa bình."], "a": 3, "e": "Sau khi được thành lập, Chính quyền Xô viết ở Nga đã ban hành Sắc lệnh Hòa bình và Sắc lệnh ruộng đất nhằm thủ tiêu những tàn tích của chế độ phong kiến, đem lại các quyền tự do, dân chủ cho nhân dân."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Nhằm thủ tiêu những tàn tích của chế độ phong kiến, đem lại các quyền tự do, dân chủ cho nhân dân, ngày 26/10/1917 (theo lịch Nga), Chính quyền Nga Xô viết đã", "o": ["thông qua Chính sách kinh tế mới do Lê-nin soạn thảo.", "ban hành Sắc lệnh Hòa bình và Sắc lệnh Ruộng đất.", "phát động cuộc đấu tranh chống thù trong, giặc ngoài.", "ban hành Chính sách Cộng sản thời chiến."], "a": 1, "e": "Sau khi được thành lập, Chính quyền Xô viết ở Nga đã ban hành Sắc lệnh Hòa bình và Sắc lệnh ruộng đất nhằm thủ tiêu những tàn tích của chế độ phong kiến, đem lại các quyền tự do, dân chủ cho nhân dân."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Đến năm 1940, Liên bang Cộng hòa xã hội chủ nghĩa Xô viết bao gồm bao nhiêu nước cộng hòa?", "o": ["11 nước.", "4 nước.", "15 nước.", "10 nước."], "a": 2, "e": "Khi mới thành lập, Liên Xô gồm 4 nước Cộng hòa Xô viết là Nga, Ucraina, Bêlôrútxia và Ngoại Cápcadơ. Đến năm 1940, Liên Xô gồm 15 nước cộng hòa."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Đối với Liên Xô, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa như thế nào?", "o": ["Chứng minh tính khoa học, đúng đắn của học thuyết Mác - Lênin.", "Tạo điều kiện để các nước cộng hòa phát triển kinh tế - xã hội.", "Cổ vũ phong trào giải phóng dân tộc của nhân dân các nước thuộc địa.", "Để lại bài học kinh nghiệm về mô hình nhà nước sau khi giành chính quyền."], "a": 1, "e": "- Đối với Liên Xô, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa vô cùng quan trọng: + Mở ra con đường giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết trên cơ sở bình đẳng và sự giúp đỡ nhau. + Sức mạnh của tình đoàn kết và sự hợp tác, giúp đỡ giữa các dân tộc tạo điều kiện cho sự phát triển nhanh chóng về kinh tế, xã hội của tất cả các nước C..."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Nội dung nào sau đây không phản ánh đúng ý nghĩa sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết đối với Liên Xô?", "o": ["Giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết.", "Tạo điều kiện để các nước cộng hòa phát triển kinh tế - xã hội.", "Củng cố và tăng cường vị thế của Liên Xô trên trường quốc tế.", "Cổ vũ phong trào giải phóng dân tộc ở các nước thuộc địa."], "a": 3, "e": "- Đối với Liên Xô, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa vô cùng quan trọng: + Mở ra con đường giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết trên cơ sở bình đẳng và sự giúp đỡ nhau. + Sức mạnh của tình đoàn kết và sự hợp tác, giúp đỡ giữa các dân tộc tạo điều kiện cho sự phát triển nhanh chóng về kinh tế, xã hội của tất cả các nước C..."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Đối với quốc tế, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa như thế nào?", "o": ["Làm thất bại ý đồ và hành động chia rẽ của các thế lực thù địch.", "Chứng minh tính khoa học, đúng đắn của chủ nghĩa Mác - Lênin.", "Củng cố và tăng cường vị thế của Liên Xô trên trường quốc tế.", "Tạo điều kiện để các nước cộng hòa phát triển kinh tế - xã hội."], "a": 1, "e": "- Đối với quốc tế, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa quan trọng: + Chứng minh tính khoa học, đúng đắn của chủ nghĩa Mác - Lênin. + Cổ vũ mạnh mẽ phong trào giải phóng dân tộc của các nước thuộc địa ở châu Á, châu Phi và khu vực Mĩ La-tinh. + Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa. + Liên Xô trở thành chỗ dựa vững chắc cho p..."}, {"b": 3, "lv": "VietJack", "q": "[VietJack B3] Nội dung nào sau đây phản ánh đúng ý nghĩa quốc tế từ sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết?", "o": ["Làm thất bại ý đồ và hành động chia rẽ của các thế lực thù địch.", "Cổ vũ phong trào giải phóng dân tộc của các nước thuộc địa.", "Củng cố và tăng cường vị thế của Liên Xô trên trường quốc tế.", "Tạo điều kiện để các nước cộng hòa phát triển kinh tế - xã hội."], "a": 1, "e": "- Đối với quốc tế, sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết có ý nghĩa quan trọng: + Chứng minh tính khoa học, đúng đắn của chủ nghĩa Mác - Lênin. + Cổ vũ mạnh mẽ phong trào giải phóng dân tộc của các nước thuộc địa ở châu Á, châu Phi và khu vực Mĩ La-tinh. + Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa. + Liên Xô trở thành chỗ dựa vững chắc cho p..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Trong những năm 1944 -1945, điều kiện khách quan thuận lợi nào đã thúc đẩy nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân?", "o": ["Phát xít Đức chuyển hướng tấn công sang đánh chiếm các nước ở Bắc Âu và Tây Âu.", "Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu.", "Sự viện trợ về mọi mặt của các nước xã hội chủ nghĩa như: Liên Xô, Trung Quốc,…", "Phe Đồng minh suy yếu, liên tục thất bại và buộc phải rút khỏi mặt trận Đông Âu."], "a": 1, "e": "- Trong những năm 1944 -1945, thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu đã tạo điều kiện thuận lợi cho việc thành lập các nhà nước dân chủ nhân dân và sự phát triển của chủ nghĩa xã hội ở các nước Đông Âu (Ba Lan, Rumani, Hunggari, Tiệp Khắc, Anbani, Bungari, Cộng hòa Dân chủ Đức…)."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Trước năm 1945, quốc gia duy nhất trên thế giới đi theo con đường xã hội chủ nghĩa là", "o": ["Việt Nam.", "Trung Quốc.", "Liên Xô.", "Cu-ba."], "a": 2, "e": "Trước năm 1945, Liên Xô là quốc gia duy nhất trên thế giới đi theo con đường xã hội chủ nghĩa."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Từ năm 1949 đến nửa đầu những năm 70 của thế kỉ XX, các nước Đông Âu", "o": ["thực hiện những nhiệm vụ của cách mạng dân chủ nhân dân.", "đạt được nhiều thành tựu trong xây dựng chủ nghĩa xã hội.", "lâm vào suy thoái, khủng hoảng kinh tế - xã hội trầm trọng.", "tiến hành cải cách để đưa đất nước thoái khỏi khủng hoảng."], "a": 1, "e": "Từ năm 1949 đến nửa đầu những năm 70 của thế kỉ XX, với sự giúp đỡ của Liên Xô, sự nỗ lực của toàn thể nhân dân, các nước Đông Âu đã đạt được nhiều thành tựu trong xây dựng chủ nghĩa xã hội, như: thực hiện công nghiệp hoá, điện khí hoá toàn quốc, phát triển nông nghiệp.... Từ những nước nghèo, các nước xã hội chủ nghĩa Đông Âu trở thành những quốc gia có nền công nghiệp, nôn..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] . Năm 1949, Trung Quốc đã", "o": ["lâm vào suy thoái, khủng hoảng nghiêm trọng về kinh tế - xã hội.", "lựa chọn con đường phát triển đất nước theo hướng tư bản chủ nghĩa.", "hoàn thành thắng lợi cuộc cách mạng dân tộc dân chủ nhân dân.", "tiến hành cải cách mở cửa để đưa đất nước thoát khỏi khủng hoảng."], "a": 2, "e": "Sau Chiến tranh thế giới thứ hai, năm 1949, Trung Quốc đã hoàn thành thắng lợi cuộc cách mạng dân tộc dân chủ nhân dân, kết thúc thời kì nô dịch và thống trị của đế quốc, xóa bỏ tàn dư phong kiến. Ngày 1/10/1949, nước Cộng hòa Nhân dân Trung Hoa ra đời và lựa chọn con đường đi lên chủ nghĩa xã hội."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Hiện nay, quốc gia nào ở châu Á đi theo con đường xã hội chủ nghĩa?", "o": ["Nhật Bản.", "Cộng hòa In-đô-nê-xi-a.", "Đại Hàn Dân Quốc.", "Cộng hòa Nhân dân Trung Hoa."], "a": 3, "e": "Một số quốc gia châu Á đi theo con đường xã hội chủ nghĩa là: Cộng hòa nhân dân Trung Hoa, Cộng hòa xã hội chủ nghĩa Việt Nam, Cộng hòa Dân chủ Nhân dân Lào…"}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Quốc gia nào dưới đây không đi theo con đường xã hội chủ nghĩa?", "o": ["Cộng hòa xã hội chủ nghĩa Việt Nam.", "Cộng hòa Dân chủ Nhân dân Lào.", "Cộng hòa nhân dân Trung Hoa.", "Đại Hàn Dân Quốc."], "a": 3, "e": "Một số quốc gia châu Á đi theo con đường xã hội chủ nghĩa là: Cộng hòa nhân dân Trung Hoa, Cộng hòa xã hội chủ nghĩa Việt Nam, Cộng hòa Dân chủ Nhân dân Lào…"}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Từ năm 1961, Cu-ba", "o": ["tiến hành công cuộc đổi mới đất nước.", "phá bỏ được sự bao vây, cấm vận của Mĩ.", "bình thường hóa quan hệ ngoại giao với Mĩ.", "bước vào thời kì xây dựng chủ nghĩa xã hội."], "a": 3, "e": "Từ năm 1961, Cuba bước vào thời kì xây dựng xã hội chủ nghĩa. Mặc dù phải đối mặt với nhiều khó khăn, thách thức, đặc biệt là chính sách cấm vận của Mỹ, nhưng nhân dân Cuba vẫn kiên định đi theo con đường xã hội chủ nghĩa."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Từ nửa cuối những năm 70 -đầu những năm 80 của thế kỉ XX, các nước xã hội chủ nghĩa ở Đông Âu và Liên Xô", "o": ["bước vào giai đoạn phát triển đỉnh cao.", "lâm vào suy thoái, khủng hoảng trên nhiều lĩnh vực.", "ra đời và bước đầu đạt được nhiều thành tựu.", "tiến hành cải cách, đưa đất nước thoát khỏi khủng hoảng."], "a": 1, "e": "Từ nửa sau những năm 70 của thế kỉ XX, các nước xã hội chủ nghĩa ở Đông Âu và Liên Xô lâm vào suy thoái, khủng hoảng trên nhiều lĩnh vực."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Chế độ xã hội chủ nghĩa sụp đổ ở Liên Xô vào thời gian nào?", "o": ["1990.", "1992.", "1991.", "1993."], "a": 2, "e": "Ở Liên Xô, sự thất bại của công cuộc cải tổ đã đẩy đất nước lâm vào tình trạng khủng hoảng. Tháng 12/1991, Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ xã hội chủ nghĩa ở Liên Xô sau 74 năm tồn tại."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Nội dung nào dưới đây không phản ánh đúng nguyên nhân dẫn đến sự sụp đổ của mô hình xã hội chủ nghĩa ở Đông Âu và Liên Xô?", "o": ["Phạm nhiều sai lầm nghiêm trọng trong quá trình thực hiện cải cách, cải tổ.", "Chế độ xã hội chủ nghĩa không phù hợp với nguyện vọng của nhân dân.", "Không bắt kịp sự phát triển của cuộc cách mạng khoa học -công nghệ.", "Hoạt động chống phá của các thế lực thù địch trong và ngoài nước."], "a": 1, "e": "Nguyên nhân dẫn đến sự khủng hoảng và sụp đổ của chủ nghĩa xã hội Đông Âu và Liên Xô là tổng hợp của nhiều yếu tố. Trong đó, nguyên nhân cơ bản bao gồm: - Nguyên nhân chủ quan: + Đường lối lãnh đạo của Đảng Cộng sản Liên Xô và các nước Đông Âu mang tính chủ quan, duy ý chí; áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp trong nhiều năm; chậm đổi mới cơ chế và ..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Nội dung nào dưới đây không phản ánh đúng những bài học kinh nghiệm được rút ra từ sự sụp của chế độ xã hội chủ nghĩa ở Liên Xô và các nước Đông Âu?", "o": ["Coi trọng việc nghiên cứu và ứng dụng các thành tựu khoa học -công nghệ.", "Cảnh giác trước âm mưu và hành động chống phá của các thế lực thù địch.", "Lấy cải tổ về chính trị - tư tưởng làm trọng tâm của công cuộc đổi mới đất nước.", "Thực hiện đường lối lãnh đạo đúng đắn, phù hợp với tình hình đất nước và thế giới."], "a": 1, "e": "- Mội số bài học kinh nghiệm được rút ra từ sự sụp của chế độ xã hội chủ nghĩa ở Liên Xô và các nước Đông Âu: + Cảnh giác trước âm mưu và hành động chống phá của các thế lực thù địch. + Coi trọng việc nghiên cứu và ứng dụng các thành tựu khoa học -công nghệ. + Thực hiện đường lối lãnh đạo đúng đắn, phù hợp với tình hình đất nước và thế giới."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Công cuộc xây dựng chủ nghĩa xã hội từ sau năm 1991 tiếp tục được duy trì và đẩy mạnh ở những quốc gia nào sau đây?", "o": ["Hàn Quốc, Triều Tiên, Việt Nam, Cu-ba.", "Trung Quốc, Nga, Việt Nam, Lào.", "Trung Quốc, Việt Nam, Lào, Cu-ba.", "Lào, Cu-ba, Hàn Quốc, Nhật Bản."], "a": 2, "e": "Công cuộc xây dựng chủ nghĩa xã hội từ sau năm 1991 tiếp tục được duy trì và đẩy mạnh ở một số quốc gia, như: Trung Quốc, Việt Nam, Lào, Cu-ba."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Từ năm 1978 đến nay, Trung Quốc", "o": ["lâm vào suy thoái, khủng hoảng nghiêm trọng.", "tiến hành cuộc Cách mạng Văn hóa vô sản.", "thực hiện đường lối Ba ngọn cờ hồng.", "tiến hành công cuộc cải cách mở cửa."], "a": 3, "e": "Từ năm 1978 đến nay, Trung Quốc đã và đang tiến hành công cuộc cải cách mở cửa."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Từ năm 1986 đến nay, Lào", "o": ["đấu tranh chống lại sự cấm vận của Mĩ.", "thực hiện đường lối đổi mới toàn diện.", "lâm vào suy thoái, khủng hoảng nghiêm trọng.", "bước vào thời kì xây dựng chủ nghĩa cộng sản."], "a": 1, "e": "Từ năm 1986, Lào thực hiện đường lối đổi mới toàn diện theo định hướng xã hội chủ nghĩa, tiến hành công nghiệp hoá, hiện đại hoá. Sau hơn 35 năm đổi mới, nhân dân Lào giành được những thành tựu cơ bản, thực hiện thành công hai nhiệm vụ chiến lược: xây dựng, bảo vệ đất nước và hội nhập quốc tế, đồng thời tạo điều kiện cho người dân được thụ hưởng thành quả phát triển kinh tế,..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Trọng tâm trong đường lối đổi mới ở Việt Nam (từ năm 1986) là", "o": ["cải tổ chính trị.", "đổi mới văn hóa.", "phát triển kinh tế.", "đổi mới hệ tư tưởng."], "a": 2, "e": "Trọng tâm trong đường lối đổi mới ở Việt Nam (từ năm 1986) là phát triển kinh tế."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Thành tựu trong công cuộc xây dựng chủ nghĩa xã hội ở Trung Quốc, Việt Nam, Lào, Cu-ba từ năm 1991 đã chứng minh", "o": ["chủ nghĩa tư bản không còn là một hệ thống duy nhất trên thế giới.", "sức sống của chủ nghĩa xã hội trong một thế giới có nhiều biến động.", "chủ nghĩa xã hội ngày càng phát triển và mở rộng về không gian địa lí.", "chủ nghĩa xã hội đã trở thành một hệ thống trên phạm vi thế giới."], "a": 1, "e": "Thành tựu trong công cuộc xây dựng chủ nghĩa xã hội ở Trung Quốc, Việt Nam, Lào, Cu-ba từ năm 1991 đã chứng minh sức sống của chủ nghĩa xã hội trong một thế giới có nhiều biến động."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Những thành tựu của công cuộc đổi mới, cải cách ở các nước châu Á, khu vực Mỹ La-tinh là cơ sở để khẳng định", "o": ["chủ nghĩa xã hội đã trở thành một hệ thống trên phạm vi thế giới.", "chủ nghĩa xã hội ngày càng phát triển và mở rộng về không gian địa lí.", "chủ nghĩa tư bản không còn là một hệ thống duy nhất trên thế giới.", "con đường đi lên chủ nghĩa xã hội phù hợp với xu thế phát triển của thời đại."], "a": 3, "e": "Những thành tựu của công cuộc đổi mới, cải cách ở các nước châu Á, khu vực Mỹ Latinh là cơ sở vững chắc để chứng minh chủ nghĩa xã hội có sức sống, có triển vọng thực sự trên thế giới, đồng thời khẳng định con đường đi lên chủ nghĩa xã hội là phù hợp với thực tiễn và xu thế phát triển của thời đại."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Tình hình thế giới và trong nước từ cuối những năm 70 của thế kỉ XX đặt ra yêu cầu cấp bách nào đối với Trung Quốc?", "o": ["Hoàn thành tập thể hóa nông nghiệp.", "Tiến hành công cuộc cải cách đất nước.", "Hoàn thành công nghiệp hóa, hiện đại hóa.", "Tập trung phát triển công nghiệp nặng."], "a": 1, "e": "♦ Phân tích tình hình thế giới và Trung Quốc: - Thế giới: + Cuộc khủng hoảng năng lượng năm 1973, đã gây những ảnh hưởng nghiêm trọng tới nền kinh tế, chính trị, xã hội của nhiều quốc gia trên thế giới. Để thích nghi với hoàn cảnh, thoát khỏi tình trạng khủng hoảng, suy yếu và trì trệ, các nước tư bản phát triển như : Mĩ, Anh, Pháp... đã nhanh chóng thực hiện những điều chỉn..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Nội dung nào sau đây không phản ánh đúng thành tựu mà nhân dân Trung Quốc đạt được trong công cuộc cải cách mở cửa (từ năm 1978 đến nay)?", "o": ["Xây dựng được hệ thống lí luận về chủ nghĩa xã hội đặc sắc Trung Quốc.", "Vai trò và vị thế quốc tế của Trung Quốc ngày càng được nâng cao.", "Trở thành quốc gia thứ 3 trên thế giới có tàu đưa con người bay vào vũ trụ.", "Xây dựng được nền kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp."], "a": 3, "e": "- Trong công cuộc cải cách mở cửa (từ năm 1978 đến nay), Đảng và nhà nước Trung Quốc chủ trương: xóa bỏ nền kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp; chuyển sang xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Nội dung nào sau đây không phản ánh đúng ý nghĩa của công cuộc cải cách mở cửa ở Trung Quốc (từ năm 1978 đến nay?", "o": ["Chứng tỏ sức sống của chủ nghĩa xã hội.", "Củng cố tiềm lực cho hệ thống xã hội chủ nghĩa.", "Để lại nhiều kinh nghiệm cho các nước khác.", "Nâng cao vị thế quốc tế của Trung Quốc."], "a": 1, "e": "- Những thành tựu trong công cuộc cải cách mở cửa đã khẳng định đường lối cải cách, mở cửa của Đảng Cộng sản Trung Quốc là đúng đắn; nâng cao vị thế của Trung Quốc trên trường quốc tế, đồng thời chứng tỏ sức sống của chủ nghĩa xã hội. - Những thành tựu trong công cuộc cải cách mở cửa của Trung Quốc cũng để lại nhiều bài học kinh nghiệm cho các nước xã hội chủ nghĩa khác, tro..."}, {"b": 4, "lv": "VietJack", "q": "[VietJack B4] Nội dung nào không phản ánh đúng đường lối trong công cuộc cải cách -mở cửa ở Trung Quốc (từ 1978 -nay)?", "o": ["Lấy phát triển kinh tế làm trọng tâm.", "Xây dựng nền kinh tế thị trường xã hội chủ nghĩa.", "Xóa bỏ cơ chế kế hoạch quá, quan liêu, bao cấp.", "Lấy cải tổ chính trị làm trọng tâm."], "a": 3, "e": "- Nội dung cơ bản trong đường lối cải cách mở cửa ở Trung Quốc: lấy phát triển kinh tế làm trung tâm, tiến hành cải cách mở cửa, chuyển nền kinh tế kế hoạch hoá tập trung sang nền kinh tế thị trường xã hội chủ nghĩa linh hoạt hơn nhằm hiện đại hoá và xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc, với mục tiêu đưa Trung Quốc thành quốc gia giàu mạnh, dân chủ và văn minh."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung nào dưới đây không phản ánh đúng nguyên nhân các nước thực dân phương Tây đẩy mạnh xâm lược Đông Nam Á?", "o": ["Tư bản phương Tây có nhu cầu cao về nguyên liệu, nhân công, thị trường.", "Đông Nam Á có vị trí quan trọng trong tuyến đường giao thương trên biển.", "Kinh tế của các nước tư bản phương Tây đang bị Đông Nam Á cạnh tranh.", "Khu vực Đông Nam Á có tài nguyên phong phú, nguồn nhân công dồi dào."], "a": 2, "e": "- Nguyên nhân các nước phương Tây đẩy mạnh xâm lược Đông Nam Á: + Sau các cuộc phát kiến địa lí, nền sản xuất của các nước phương Tây phát triển, đặt ra nhu cầu ngày càng lớn về: nguyên liệu, nhân công, thị trường tiêu thụ,… + Đông Nam Á là khu vực có vị trí quan trọng cho giao thương trên biển; giàu hương liệu, nguyên liệu và nhân công,… + Mặt khác, từ nửa sau thế kỉ XVI, c..."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung nào dưới đây không phản ánh đúng thủ đoạn mà các nước tư bản phương Tây sử dụng trong quá trình xâm nhập, xâm lược vào khu vực Đông Nam Á?", "o": ["Khống chế chính trị, ép kí hiệp ước bất bình đẳng.", "Sử dụng hoạt động buôn bán, truyền giáo.", "Truyền bá học thuyết “Đại Đông Á”.", "Dùng vũ lực để thôn tính đất đai."], "a": 2, "e": "Trong các thế kỉ XVI - XIX, bằng nhiều cách thức, thủ đoạn khác nhau, như: ngoại giao, buôn bán, truyền giáo, khống chế chính trị ép kí các hiệp ước bất bình đẳng và dùng vũ lực thôn tính,… thực dân phương Tây đã từng bước xâm chiếm gần hết các quốc gia trong khu vực Đông Nam Á"}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Quá trình xâm lược của thực dân phương Tây diễn ra trong bối cảnh phần lớn các nước Đông Nam Á", "o": ["mới được hình thành.", "đang là thuộc địa của Trung Hoa.", "bước vào thời kì suy thoái, khủng hoảng.", "đang ở giai đoạn phát triển đỉnh cao."], "a": 2, "e": "Quá trình xâm lược của thực dân phương Tây diễn ra trong bối cảnh phần lớn các nước Đông Nam Á bước vào thời kì suy thoái, khủng hoảng của chế độ phong kiến về chính trị, kinh tế, xã hội, với nhiều cuộc nổi dậy nhất là của nông dân."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Có nhiều nguyên nhân thúc đẩy thực dân phương Tây xâm lược các nước Đông Nam Á hải đảo, ngoại trừ việc khu vực này", "o": ["có nguồn hương liệu và hàng hóa phong phú.", "có nguồn tài nguyên phong phú, dân cư đông đúc.", "nằm trên tuyến đường biển nối liền phương Đông và phương Tây.", "là địa điểm bắt đầu của “con đường tơ lụa trên biển”."], "a": 3, "e": "Các nước Đông Nam Á hải đảo là đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây, bởi đây là khu vực giàu tài nguyên, có nguồn hương liệu và hàng hoá phong phú, nhiều thương cảng sầm uất nằm trên tuyến đường biển huyết mạch nối liền phương Đông và phương Tây."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Năm 1511, Bồ Đào Nha đánh chiếm vương quốc nào ở Đông Nam Á?", "o": ["Lan Xang.", "Đại Việt.", "Ma-lắc-ca.", "Cam-pu-chia."], "a": 2, "e": "Năm 1511, Bồ Đào Nha đánh chiếm vương quốc Ma-lắc-ca. Sự kiện này đã mở đầu quá trình xâm chiếm, áp đặt sự thống trị, biến các nước Đông Nam Á thành thuộc địa của thực dân phương Tây."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Trong các thế kỉ XV - XVI, những thế lực thực dân nào đã cạnh tranh ảnh hưởng ở In-đô-nê-xi-a?", "o": ["Anh và Pháp.", "Anh và Mĩ.", "Bồ Đào Nha và Hà Lan.", "Hà Lan, Anh và Mĩ."], "a": 2, "e": "Trong các thế kỉ XV - XVI, thực dân Bồ Đào Nha và Hà Lan đã cạnh tranh ảnh hưởng ở In-đô-nê-xi-a. Đến cuối thế kỉ XIX, Hà Lan hoàn thành việc xâm chiếm và thiết lập ách thống trị thực dân trên đất nước này."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến cuối thế kỉ XIX, In-đô-nê-xi-a đã trở thành thuộc địa của", "o": ["thực dân Pháp.", "thực dân Anh.", "thực dân Hà Lan.", "thực dân Tây Ban Nha."], "a": 2, "e": "Đến cuối thế kỉ XIX, thực dân Hà Lan đã cơ bản hoàn thành quá trình xâm lược In-đô-nê-xi-a."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Từ giữa thế kỉ XVI đến đầu thế kỉ XX, nước nào ở Đông Nam Á đã trở thành thuộc địa của thực dân Tây Ban Nha?", "o": ["Mi-an-ma.", "In-đô-nê-xi-a.", "Phi-líp-pin.", "Cam-pu-chia."], "a": 2, "e": "Giữa thế kỉ XVI, Philíppin chính thức bị thực dân Tây Ban Nha xâm lược và thống trị. Sau cuộc chiến tranh Mỹ - Tây Ban Nha (1898), Philíppin đã trở thành thuộc địa của Mỹ."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Từ giữa thế kỉ XVI đến đầu thế kỉ XX, thực dân Tây Ban Nha đã xâm lược và thiết lập ách cai trị ở quốc gia Đông Nam Á nào sau đây?", "o": ["Mi-an-ma.", "Phi-líp-pin.", "In-đô-nê-xi-a.", "Cam-pu-chia."], "a": 1, "e": "Giữa thế kỉ XVI, Philíppin chính thức bị thực dân Tây Ban Nha xâm lược và thống trị. Sau cuộc chiến tranh Mỹ - Tây Ban Nha (1898), Philíppin đã trở thành thuộc địa của Mỹ."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến đầu thế kỉ XX, Phi-líp-pin đã trở thành thuộc địa của", "o": ["Anh.", "Mỹ.", "Pháp.", "Hà Lan."], "a": 1, "e": "Đến đầu thế kỉ XX, Phi-líp-pin đã trở thành thuộc địa của Mỹ."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến cuối thế kỉ XIX - đầu thế kỉ XX, quốc gia duy nhất ở Đông Nam Á vẫn giữ được độc lập là", "o": ["Việt Nam.", "Mi-an-ma.", "Xiêm.", "In-đô-nê-xi-a."], "a": 2, "e": "Đến cuối thế kỉ XIX - đầu thế kỉ XX, quốc gia duy nhất ở Đông Nam Á vẫn giữ được độc lập là Xiêm."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến cuối thế kỉ XIX, ba nước Đông Dương (Việt Nam, Lào, Cam-pu-chia) đã trở thành thuộc địa của", "o": ["thực dân Anh.", "thực dân Pháp.", "thực dân Hà Lan.", "thực dân Tây Ban Nha."], "a": 1, "e": "Đến cuối thế kỉ XIX, ba nước Đông Dương (Việt Nam, Lào, Cam-pu-chia) đã trở thành thuộc địa của thực dân Pháp."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến cuối thế kỉ XIX - đầu thế kỉ XX, thực dân Anh đã cơ bản hoàn thành quá trình xâm lược các quốc gia nào ở Đông Nam Á?", "o": ["Việt Nam và Cam-pu-chia.", "In-đô-nê-xi-a và Lào.", "Phi-líp-pin và Mi-an-ma.", "Mi-an-ma và Ma-lai-xi-a."], "a": 3, "e": "Đến cuối thế kỉ XIX - đầu thế kỉ XX, thực dân Anh đã chiếm toàn bộ bán đảo Ma-lay-a (Malaya), phía Bắc đảo Booc-nê-ô (Borneo) và Mi-an-ma (Myanmar)"}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến cuối thế kỉ XIX - đầu thế kỉ XX, mặc dù giữ được độc lập, nhưng Xiêm vẫn lệ thuộc về kinh tế và chính trị vào những nước nào?", "o": ["Hà Lan và Anh.", "Anh và Pháp.", "Mỹ và Tây Ban Nha.", "Anh và Mỹ."], "a": 1, "e": "Nhờ canh tân đất nước và thực hiện chính sách ngoại giao mềm dẻo, nên Xiêm vẫn giữ được độc lập dân tộc, nhưng vẫn chịu sự lệ thuộc về kinh tế và chính trị vào Anh và Pháp."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Đến đầu thế kỉ XX, các nước thực dân phương Tây", "o": ["từng bước chuẩn bị cho quá trình xâm lược Đông Nam Á.", "bắt đầu mở rộng quá trình xâm nhập vào Đông Nam Á.", "đã hoàn thành quá trình thôn tính Đông Nam Á.", "buộc phải trao trả độc lập cho các nước Đông Nam Á."], "a": 2, "e": "Đến đầu thế kỉ XX, các nước thực dân phương Tây đã hoàn thành quá trình thôn tính Đông Nam Á. Hầu hết các nước trong khu vực đều trở thành thuộc địa của thực dân phương Tây."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Quá trình xâm lược của thực dân phương Tây đối với các quốc gia Đông Nam Á lục địa chính thức bắt đầu vào", "o": ["thế kỉ XVII.", "thế kỉ XVIII.", "thế kỉ XIX.", "thế kỉ XX."], "a": 2, "e": "Quá trình xâm lược của thực dân phương Tây đối với các quốc gia Đông Nam Á lục địa bắt đầu muộn hơn so với Đông Nam Á hải đảo, chính thức bắt đầu vào thế kỉ XIX."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung nào dưới đây không phản ánh đúng tình hình chính trị ở các nước Đông Nam Á vào cuối thế kỉ XIX - đầu thế kỉ XX?", "o": ["Chính quyền thực dân thi hành chính sách “chia để trị”.", "Triều đình phong kiến đầu hàng, lệ thuộc vào chính quyền thực dân.", "Quan lại thực dân cai trị ở địa phương; cử người bản xứ cai quản trung ương.", "Quan lại thực dân cai trị ở trung ương; cử người bản xứ cai quản địa phương."], "a": 2, "e": "- Tình hình chính trị: + Chính quyền thực dân thi hành chính sách “chia để trị” (chia một nước hoặc một vùng thuộc địa thành các đơn vị hành chính với những chinh sách cai trị khác nhau) + Triều đình phong kiến đầu hàng, lệ thuộc vào chính quyền thực dân. + Về bộ máy hành chính, quan lại thực dân cai trị trực tiếp ở trung ương; cử người bản xứ cai quản ở địa phương."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Thực dân phương Tây đã sử dụng chính sách nào để chia rẽ khối đoàn kết và làm suy yếu sức mạnh dân tộc của các nước Đông Nam Á?", "o": ["“Cấm đạo Thiên Chúa”.", "“Kinh tế chỉ huy”.", "“Chia để trị”.", "“Tìm và diệt”."], "a": 2, "e": "Chính sách “chia để trị” là phương thức phổ biến được thực dân phương Tây sử dụng nhằm chia rẽ, làm suy yếu sức mạnh dân tộc của các nước Đông Nam Á."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung nào sau đây phản ánh đúng chính sách cai trị trên lĩnh vực chính trị của thực dân phương Tây ở các nước Đông Nam Á?", "o": ["Tiêu diệt các thế lực phong kiến địa phương để thâu tóm quyền hành.", "Đàn áp các cuộc đấu tranh yêu nước của nhân dân Đông Nam Á.", "Để cho người bản xứ nắm các chức vụ chủ chốt trong bộ máy cai trị.", "Không cho phép người bản xứ tham gia vào bộ máy hành chính."], "a": 1, "e": "- Một số chính sách cai trị trên lĩnh vực chính trị của thực dân phương Tây ở các nước Đông Nam Á: + Duy trì các thế lực phong kiến địa phương như một công cụ để thi hành chính sách cai trị thuộc địa. + Nắm các quyền hành chính, lập pháp, tư pháp, ngoại giao, quân sự... + Dùng chính sách “chia để trị” nhằm chia rẽ, làm suy yếu sức mạnh dân tộc của các nước Đông Nam Á. + Chú ..."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Trong quá trình cai trị Đông Nam Á, thực dân phương Tây chú trọng phát triển hệ thống giao thông vận tải, nhằm", "o": ["truyền bá văn hóa, khai hóa văn minh cho cư dân trong khu vực.", "hỗ trợ các nước trong khu vực khôi phục và phát triển nền kinh tế.", "phục vụ các chương trình khai thác thuộc địa và mục đích quân sự.", "nâng cao đời sống vật chất và tinh thần cho người dân Đông Nam Á."], "a": 2, "e": "Trong quá trình cai trị Đông Nam Á, thực dân phương Tây chú trọng phát triển hệ thống giao thông vận tải, nhằm phục vụ các chương trình khai thác thuộc địa và mục đích quân sự."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Trong quá trình cai trị Đông Nam Á, thực dân phương Tây đã thi hành chính sách nào trên lĩnh vực nông nghiệp?", "o": ["Phát triển hệ thống giao thông vận tải.", "Chú trọng hoạt động khai thác khoáng sản.", "Chia ruộng đất cho nông dân nghèo cày cấy.", "Cướp đoạt ruộng đất để lập đông điền."], "a": 3, "e": "Trong quá trình cai trị Đông Nam Á, trên lĩnh vực nông nghiệp, chính quyền thực dân thực hiện chính sách cướp đoạt ruộng đất để lập đồn điền trồng các cây công nghiệp."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Những lực lượng xã hội nào mới xuất hiện ở các nước Đông Nam Á do tác động từ chính sách cai trị của thực dân phương Tây?", "o": ["Nông dân, thợ thủ công, thương nhân.", "Nho sĩ phong kiến, tư sản dân tộc, trí thức mới.", "Tư sản dân tộc, trí thức mới, tiểu tư sản, công nhân.", "Công nhân, nông dân, địa chủ phong kiến, trí thức nho học."], "a": 2, "e": "- Dưới tác động từ chính sách cai trị của thực dân phương Tây, trong xã hội Đông Nam Á xuất hiện các lực lượng mới, như: tư sản dân tộc, trí thức mới, tiểu tư sản, công nhân,…"}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung nào dưới đây phản ánh đúng tình hình xã hội của các nước Đông Nam Á dưới tác động từ chính sách cai trị của thực dân phương Tây?", "o": ["Trật tự xã hội truyền thống ở Đông Nam Á vẫn được duy trì.", "Các giai cấp cũ bị xóa bỏ, trong xã hội xuất hiện nhiều lực lượng mới.", "Các giai cấp cũ bị phân hóa, xuất hiện những lực lượng xã hội mới.", "Xã hội văn minh, bắt kịp với trình độ phát triển của phương Tây."], "a": 2, "e": "- Dưới tác động từ chính sách cai trị của thực dân phương Tây, kết cấu xã hội ở các nước Đông Nam Á có sự chuyển biến: + Các giai cấp cũ (nông dân, địa chủ phong kiến,…) bị phân hóa + Xuất hiện các lực lượng mới, như: tư sản dân tộc, trí thức mới, tiểu tư sản, công nhân,…"}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Vào giữa thế kỉ XIX, Vương quốc Xiêm", "o": ["phải đối phó với cuộc chiến tranh xâm lược của thực dân Anh.", "đứng trước sự đe dọa xâm lược của thực dân phương Tây.", "giành được độc lập và phát triển theo con đường xã hội chủ nghĩa.", "phải đối phó với cuộc chiến tranh xâm lược của thực dân Pháp."], "a": 1, "e": "Vào giữa thế kỉ XIX, Vương quốc Xiêm đứng trước sự đe dọa xâm lược của thực dân phương Tây, nhất là thực dân Anh và Pháp."}, {"b": 5, "lv": "VietJack", "q": "[VietJack B5] Nội dung sau đây không phản ánh đúng chính sách cải cách trên lĩnh vực kinh tế của Xiêm (cuối thế kỉ XIX - đầu thế kỉ XX)?", "o": ["Miễn trừ và giảm thuế nông nghiệp.", "Khuyến khích tư nhân đầu tư kinh doanh.", "Nghiêm cấm tư bản nước ngoài đầu tư kinh doanh.", "Khuyến khích việc khai khẩn đất hoang."], "a": 2, "e": "- Chính sách cải cách trên lĩnh vực kinh tế của Xiêm (cuối thế kỉ XIX - đầu thế kỉ XX): giảm thuế nông nghiệp; tạo điều kiện phát triển sản xuất nông nghiệp và khai khẩn đất hoang; xóa bỏ chế độ lao dịch; khuyến khích tư nhân bỏ vốn kinh doanh, xây dựng nhà máy, mở hiệu buôn, ngân hàng,… Tư bản nước ngoài được phép đầu tư kinh doanh."}, {"b": 3, "lv": "Biết", "q": "Đại hội Xô viết toàn Nga lần thứ hai khai mạc vào đêm nào theo lịch Nga (lịch cũ) và lịch mới?", "o": ["Đêm 01/01/1918 (14/01/1918 theo lịch mới).", "Đêm 30/12/1922 (12/01/1923 theo lịch mới).", "Đêm 21/01/1924 (03/02/1924 theo lịch mới).", "Đêm 25/10/1917 (07/11/1917 theo lịch mới)."], "a": 3, "e": "Trang 6: Đại hội Xô viết toàn Nga lần thứ hai khai mạc đêm 25/10/1917 (07/11/1917 theo lịch mới)."}, {"b": 3, "lv": "Biết", "q": "Trong giai đoạn 1918–1921, các nước Cộng hòa XHCN Xô viết đã đoàn kết, giúp đỡ nhau để làm gì?", "o": ["Mở rộng lãnh thổ sang Tây Âu và Bắc Mỹ.", "Đấu tranh chống thù trong, giặc ngoài, giữ vững chính quyền Xô viết.", "Ký hiệp ước thương mại tự do với các nước tư bản.", "Xây dựng hệ thống định vị vệ tinh và hàng không vũ trụ."], "a": 1, "e": "Trang 6: Trong đấu tranh thù trong, giặc ngoài (1918–1921), các nước Cộng hòa XHCN Xô viết đã đoàn kết, giúp đỡ giữ vững chính quyền Xô viết."}, {"b": 3, "lv": "Biết", "q": "Sau khi V.I. Lê-nin qua đời (21/01/1924), ai là người tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô?", "o": ["Đặng Tiểu Bình.", "Góoc-ba-chốp.", "Xta-lin.", "Phi-đen Ca-xtơ-rô."], "a": 2, "e": "Trang 6: Ngày 21/1/1924, V.I. Lê-nin qua đời. Xta-lin tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô."}, {"b": 3, "lv": "Biết", "q": "Ý nghĩa trong nước của sự ra đời Liên Xô là giải quyết đúng đắn vấn đề dân tộc trên cơ sở nào?", "o": ["Cạnh tranh kinh tế tự do giữa các bang.", "Đồng hóa văn hóa các dân tộc thiểu số.", "Phân chia quyền lực theo quy mô dân số.", "Bình đẳng và sự giúp đỡ lẫn nhau."], "a": 3, "e": "Trang 7: Giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết trên cơ sở bình đẳng và sự giúp đỡ lẫn nhau."}, {"b": 3, "lv": "Biết", "q": "Sự ra đời của Liên Xô đã cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở những khu vực nào?", "o": ["Châu Á, châu Phi và khu vực Mỹ La-tinh.", "Tây Âu, Bắc Mỹ và châu Đại Dương.", "Chỉ giới hạn ở các nước Đông Âu.", "Chỉ các nước thuộc địa của Tây Ban Nha."], "a": 0, "e": "Trang 7: Cổ vũ mạnh mẽ phong trào giải phóng dân tộc tại những nước thuộc địa và phụ thuộc ở châu Á, châu Phi và khu vực Mỹ La-tinh."}, {"b": 4, "lv": "Biết", "q": "Từ năm 1945 đến năm 1949, các nước Đông Âu hoàn thành nhiệm vụ của cuộc cách mạng nào?", "o": ["Cách mạng dân chủ nhân dân.", "Cách mạng công nghiệp lần thứ tư.", "Cách mạng tư sản dân quyền kiểu cũ.", "Cách mạng xanh trong nông nghiệp."], "a": 0, "e": "Trang 7: 1945–1949: hoàn thành nhiệm vụ của cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa nhà máy/xí nghiệp tư bản, thực hiện quyền tự do dân chủ)."}, {"b": 4, "lv": "Biết", "q": "Trong giai đoạn 1949 – giữa những năm 70, với sự giúp đỡ của Liên Xô, các nước Đông Âu đã thực hiện công cuộc nào?", "o": ["Công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp.", "Tư nhân hóa toàn bộ các xí nghiệp nhà nước.", "Đóng cửa biên giới, không giao lưu với bên ngoài.", "Thực hiện chính sách chia để trị."], "a": 0, "e": "Trang 7–8: 1949 – giữa những năm 70: công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp -> trở thành những quốc gia có nền công nghiệp, nông nghiệp phát triển."}, {"b": 4, "lv": "Biết", "q": "Tháng 12/1975, sau khi hoàn thành cách mạng giải phóng dân tộc, quốc gia nào ở châu Á chính thức thành lập và đi lên CNXH?", "o": ["Nước Cộng hòa Dân chủ Nhân dân Lào.", "Nước Cộng hòa Nhân dân Trung Hoa.", "Nước Cộng hòa Cu-ba.", "Vương quốc Xiêm."], "a": 0, "e": "Trang 8: Tháng 12/1975, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi lên con đường xây dựng CNXH."}, {"b": 4, "lv": "Hiểu", "q": "Ý nghĩa của việc các nước châu Á (Trung Quốc, Việt Nam, Lào) lựa chọn con đường xây dựng CNXH là gì?", "o": ["Đánh dấu sự mở rộng, tăng cường sức mạnh của CNXH trên phạm vi toàn cầu.", "Chấm dứt hoàn toàn sự tồn tại của CNTB ở châu Âu.", "Khiến hệ thống XHCN chỉ còn tồn tại ở châu Á.", "Làm suy yếu phong trào giải phóng dân tộc ở Mỹ La-tinh."], "a": 0, "e": "Trang 8: Việc các nước châu Á lựa chọn con đường xây dựng CNXH đã đánh dấu sự mở rộng, tăng cường sức mạnh của CNXH trên phạm vi toàn cầu."}, {"b": 4, "lv": "Biết", "q": "Từ năm 1961, Cu-ba bước vào thời kì xây dựng CNXH và phải đối mặt đặc biệt với thách thức nào từ bên ngoài?", "o": ["Chính sách cấm vận của Mỹ.", "Chiến tranh xâm lược của thực dân Hà Lan.", "Cuộc bao vây kinh tế của thực dân Tây Ban Nha.", "Sự chia cắt lãnh thổ bởi Anh và Pháp."], "a": 0, "e": "Trang 8: Từ năm 1961, Cu-ba bước vào thời kì xây dựng CNXH, đối mặt nhiều khó khăn, đặc biệt là chính sách cấm vận của Mỹ."}, {"b": 4, "lv": "Hiểu", "q": "Sau Chiến tranh thế giới thứ hai, phạm vi không gian của hệ thống XHCN thế giới trải dài như thế nào?", "o": ["Từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh.", "Chỉ giới hạn ở Liên Xô và các nước Đông Âu.", "Chỉ tập trung ở Đông Nam Á và Nam Á.", "Trải dài từ Bắc Mỹ sang Tây Âu và châu Phi."], "a": 0, "e": "Trang 8: CNXH từ phạm vi một nước trở thành hệ thống thế giới, trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh."}, {"b": 4, "lv": "Biết", "q": "Tốc độ tăng trưởng kinh tế của các nước XHCN Đông Âu bắt đầu suy giảm từ thời điểm nào?", "o": ["Từ nửa sau những năm 70 của thế kỉ XX.", "Từ ngay sau năm 1945.", "Từ đầu thế kỉ XXI.", "Từ giữa những năm 50 của thế kỉ XX."], "a": 0, "e": "Trang 8: Từ nửa sau những năm 70, tốc độ tăng trưởng kinh tế của các nước XHCN Đông Âu bắt đầu có sự suy giảm."}, {"b": 4, "lv": "Biết", "q": "Theo nguyên nhân thứ nhất, mô hình kinh tế mà Liên Xô và Đông Âu áp dụng máy móc là gì?", "o": ["Mô hình kinh tế tập trung, quan liêu, bao cấp.", "Mô hình kinh tế thị trường định hướng XHCN.", "Mô hình kinh tế mở cửa, tự do thương mại.", "Mô hình kinh tế hỗn hợp có điều tiết."], "a": 0, "e": "Trang 8: Nguyên nhân thứ nhất: đường lối lãnh đạo chủ quan, duy ý chí; áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp."}, {"b": 4, "lv": "Hiểu", "q": "Trong công cuộc cải cách, cải tổ ở Liên Xô và Đông Âu, sai lầm nghiêm trọng nào trực tiếp làm khủng hoảng trầm trọng hơn và dẫn đến sụp đổ?", "o": ["Sự xóa bỏ vai trò lãnh đạo của Đảng Cộng sản.", "Tăng cường ứng dụng thành tựu khoa học – công nghệ vào sản xuất.", "Mở rộng cải cách giáo dục trung hạn và dài hạn.", "Thực hiện xóa đói giảm nghèo và an sinh xã hội."], "a": 0, "e": "Trang 9: Nguyên nhân thứ ba: Sự xóa bỏ vai trò lãnh đạo của Đảng Cộng sản khiến khủng hoảng ngày càng nghiêm trọng, dẫn đến sụp đổ ở Đông Âu và tan rã Liên Xô."}, {"b": 4, "lv": "Biết", "q": "Trong công cuộc cải cách mở cửa (từ 12/1978), tốc độ tăng trưởng GDP bình quân hằng năm của Trung Quốc giai đoạn 1980–2017 đạt khoảng bao nhiêu?", "o": ["Khoảng 9,5%/năm.", "Khoảng 3,5%/năm.", "Khoảng 15,8%/năm.", "Khoảng 5,0%/năm."], "a": 0, "e": "Trang 9: Bình quân tăng trưởng hằng năm của Trung Quốc là khoảng 9,5% (1980–2017)."}, {"b": 4, "lv": "Biết", "q": "Trong lĩnh vực khoa học – công nghệ, Trung Quốc đã xây dựng hệ thống định vị vệ tinh mang tên gì?", "o": ["Hệ thống định vị vệ tinh Bắc Đẩu.", "Hệ thống định vị vệ tinh GPS.", "Hệ thống định vị vệ tinh Galileo.", "Hệ thống định vị vệ tinh Sputnik."], "a": 0, "e": "Trang 9: Khoa học – công nghệ Trung Quốc: phát triển hàng không vũ trụ, xây dựng hệ thống định vị vệ tinh Bắc Đẩu, hạ tầng kĩ thuật số, AI, công nghệ sinh học..."}, {"b": 5, "lv": "Biết", "q": "Trong thời gian đầu (đầu thế kỉ XVI), quá trình xâm nhập của các nước phương Tây vào Đông Nam Á được tiến hành thông qua hoạt động nào?", "o": ["Buôn bán và truyền giáo.", "Đổ bộ quân sự đồng loạt vào tất cả các nước lục địa.", "Ký kết hiệp ước quân sự tập thể.", "Xây dựng hệ thống đường sắt xuyên lục địa."], "a": 0, "e": "Trang 10: Trong thời gian đầu, quá trình xâm nhập tiến hành thông qua các hoạt động buôn bán và truyền giáo, mở thương điểm chuẩn bị xâm lược."}, {"b": 5, "lv": "Hiểu", "q": "Vì sao Đông Nam Á hải đảo là đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây?", "o": ["Giàu tài nguyên, nguồn hương liệu và hàng hóa phong phú, nằm trên tuyến đường biển huyết mạch nối phương Đông và phương Tây.", "Có chế độ phong kiến phát triển cực thịnh, ổn định nhất thế giới.", "Không có dân cư sinh sống nên dễ dàng chiếm đóng.", "Nằm sâu trong lục địa, cách xa các tuyến hàng hải quốc tế."], "a": 0, "e": "Trang 10: Đông Nam Á hải đảo giàu tài nguyên, nguồn hương liệu và hàng hóa phong phú, nằm trên tuyến đường biển huyết mạch nối liền phương Đông và phương Tây."}, {"b": 5, "lv": "Biết", "q": "Thực dân Hà Lan xâm nhập In-đô-nê-xi-a từ cuối thế kỉ XVI và hoàn thành việc chiếm đóng vào thời điểm nào?", "o": ["Giữa thế kỉ XIX.", "Đầu thế kỉ XVII.", "Cuối thế kỉ XVIII.", "Giữa thế kỉ XX."], "a": 0, "e": "Trang 10 (Bảng): Hà Lan xâm nhập In-đô-nê-xi-a từ cuối thế kỉ XVI, giữa thế kỉ XIX hoàn thành việc chiếm đóng."}, {"b": 5, "lv": "Biết", "q": "Phi-lip-pin bị Tây Ban Nha xâm lược từ giữa thế kỉ XVI và đến năm 1898 trở thành thuộc địa của nước nào?", "o": ["Mĩ.", "Anh.", "Pháp.", "Hà Lan."], "a": 0, "e": "Trang 10 (Bảng): Phi-lip-pin bị Tây Ban Nha xâm lược từ giữa thế kỉ XVI; năm 1898 trở thành thuộc địa của Mĩ."}, {"b": 5, "lv": "Biết", "q": "Thực dân Anh đã mất hơn 60 năm (1824–1885) với bao nhiêu cuộc chiến tranh để chiếm được Miến Điện (Mi-an-ma)?", "o": ["Ba cuộc chiến tranh.", "Một cuộc chiến tranh chớp nhoáng.", "Năm cuộc chiến tranh.", "Không dùng chiến tranh mà chỉ mua lại."], "a": 0, "e": "Trang 10 (Bảng): Anh sau hơn 60 năm (1824–1885), tiến hành ba cuộc chiến tranh mới chiếm được Miến Điện (Mi-an-ma)."}, {"b": 5, "lv": "Biết", "q": "Thực dân Pháp hoàn thành việc xâm chiếm 3 nước Đông Dương qua cuộc chiến tranh kéo dài trong giai đoạn nào?", "o": ["Gần nửa thế kỉ (1858–1893).", "Hơn 60 năm (1824–1885).", "Khoảng 10 năm (1898–1908).", "Từ đầu thế kỉ XVI đến giữa thế kỉ XVII."], "a": 0, "e": "Trang 11 (Bảng): 3 nước Đông Dương: cuộc chiến tranh xâm lược kéo dài gần nửa thế kỉ (1858–1893) Pháp mới hoàn thành xâm chiếm."}, {"b": 5, "lv": "Hiểu", "q": "Trong chính sách cai trị về chính trị ở Đông Nam Á, thực dân phương Tây dùng biện pháp nào để đàn áp phong trào đấu tranh?", "o": ["Thực hiện chính sách “chia để trị” và xây dựng quân đội bản địa.", "Trao toàn quyền hành chính, quân sự cho nhân dân thuộc địa.", "Xóa bỏ hoàn toàn các thế lực phong kiến địa phương.", "Tổ chức tổng tuyển cử tự do dân chủ ở tất cả thuộc địa."], "a": 0, "e": "Trang 11: Thực hiện chính sách “chia để trị” và xây dựng quân đội bản địa để đàn áp phong trào đấu tranh."}, {"b": 5, "lv": "Biết", "q": "Trong công cuộc cải cách ở Xiêm, năm 1874 Chính phủ Xiêm đã thực hiện biện pháp kinh tế nào?", "o": ["Miễn trừ và giảm thuế nông nghiệp, khai hoang.", "Ban hành Chương trình giáo dục đầu tiên.", "Cải cách bộ máy hành chính theo mô hình phương Tây.", "Nhượng vùng ảnh hưởng ở Lào và Cam-pu-chia cho Pháp."], "a": 0, "e": "Trang 11 (Bảng): Năm 1874, Chính phủ miễn trừ và giảm thuế nông nghiệp, khai hoang."}, {"b": 5, "lv": "Biết", "q": "Năm 1892 và năm 1898 đánh dấu hai cải cách nào của Xiêm dưới thời vua Ra-ma V?", "o": ["1892: cải cách bộ máy hành chính theo mô hình phương Tây; 1898: ban hành Chương trình giáo dục đầu tiên ở Xiêm.", "1892: giảm thuế nông nghiệp; 1898: nhượng Mã Lai cho Anh.", "1892: vua Ra-ma IV lên ngôi; 1898: mở cửa cảng Băng Cốc.", "1892: xóa bỏ chế độ nô lệ; 1898: gia nhập khối quân sự phương Tây."], "a": 0, "e": "Trang 11–12: 1892 cải cách bộ máy hành chính theo mô hình phương Tây; 1898 ban hành Chương trình giáo dục đầu tiên ở Xiêm."}, {"b": 5, "lv": "Hiểu", "q": "Ý nghĩa lớn nhất của công cuộc cải cách ở Xiêm cuối thế kỉ XIX – đầu thế kỉ XX là gì?", "o": ["Thúc đẩy kinh tế phát triển theo hướng TBCN, tăng cường tiềm lực đất nước, giúp Xiêm giữ được độc lập và chủ quyền, không bị rơi vào tình trạng thuộc địa.", "Biến Xiêm thành nước xã hội chủ nghĩa đầu tiên ở Đông Nam Á.", "Giúp Xiêm đánh bại và biến Anh, Pháp thành thuộc địa.", "Xóa bỏ hoàn toàn mọi ảnh hưởng kinh tế của phương Tây tại Băng Cốc."], "a": 0, "e": "Trang 12 (Bảng Ý nghĩa): Đưa Xiêm theo hướng TBCN, tăng cường tiềm lực, giúp Xiêm giữ được độc lập và chủ quyền, không bị rơi vào tình trạng thuộc địa."}];
+
+const SU_TF = [{"b": "Bài 3 (Hình thành)", "passage": "“Sau thắng lợi của Cách mạng tháng Mười Nga, nhiệm vụ hàng đầu của Chính quyền Xô viết là đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động. Đại hội Xô viết toàn Nga lần thứ hai khai mạc đêm 25/10/1917 (07/11/1917 theo lịch mới) ra tuyên bố thành lập Chính quyền Xô viết do Lê-nin đứng đầu.”", "items": [{"t": "Nhiệm vụ hàng đầu của Chính quyền Xô viết sau CM tháng Mười là đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của người lao động.", "a": true, "e": "Đúng — nguyên văn trang 6."}, {"t": "Chính quyền Xô viết ra đời đêm 25/10/1917 (07/11/1917 lịch mới) do V.I. Lê-nin đứng đầu.", "a": true, "e": "Đúng — nguyên văn trang 6."}, {"t": "Trong giai đoạn 1918–1921, các nước Cộng hòa Xô viết xảy ra xung đột nội bộ, không hợp tác với nhau.", "a": false, "e": "Sai — Trong đấu tranh thù trong giặc ngoài (1918–1921), các nước CH XHCN Xô viết đoàn kết, giúp đỡ giữ vững chính quyền."}, {"t": "Ngày 30/12/1922 tại Mát-xcơ-va, Đại hội lần I các Xô viết toàn Liên bang đã thông qua Tuyên ngôn thành lập Liên Xô và Hiệp ước Liên bang.", "a": true, "e": "Đúng — nguyên văn trang 6."}]}, {"b": "Bài 3 (Ý nghĩa & Hiến pháp)", "passage": "“Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua, hoàn thành quá trình thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa đầu tiên trên thế giới. Ngày 21/1/1924, V.I. Lê-nin lãnh tụ vĩ đại giai cấp vô sản qua đời. Xta-lin tiếp tục lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô.”", "items": [{"t": "Bản Hiến pháp đầu tiên tháng 1/1924 đánh dấu hoàn thành quá trình thành lập Nhà nước Liên Xô.", "a": true, "e": "Đúng — nguyên văn trang 6."}, {"t": "Tư tưởng chỉ đạo của Lê-nin khi lập Liên Xô là bình đẳng về mọi mặt, quyền dân tộc tự quyết, xây dựng cộng đồng anh em.", "a": true, "e": "Đúng — nguyên văn trang 6."}, {"t": "Về ý nghĩa trong nước, sự ra đời Liên Xô đã tăng cường vị thế Liên Xô trên trường quốc tế và giải quyết đúng đắn vấn đề dân tộc.", "a": true, "e": "Đúng — nguyên văn trang 7."}, {"t": "Sự ra đời của Liên Xô năm 1922 đã ngay lập tức thành lập xong hệ thống XHCN thế giới ở cả châu Âu, châu Á và Mỹ La-tinh.", "a": false, "e": "Sai — Chỉ tạo TIỀN ĐỀ ra đời hệ thống XHCN (trang 7); phải sau CTTG II mới trở thành hệ thống thế giới."}]}, {"b": "Bài 4 (Đông Âu 1945–1975)", "passage": "“Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu đã tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân. Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ năm 1945 đến giữa những năm 70 thế kỉ XX trải qua hai giai đoạn chính.”", "items": [{"t": "Thắng lợi của Hồng quân Liên Xô tiêu diệt phát xít là điều kiện thuận lợi giúp nhân dân Đông Âu giành chính quyền.", "a": true, "e": "Đúng — nguyên văn trang 7."}, {"t": "Từ 1945–1949, các nước Đông Âu hoàn thành cách mạng dân chủ nhân dân: cải cách ruộng đất, quốc hữu hóa xí nghiệp tư bản, tự do dân chủ.", "a": true, "e": "Đúng — nguyên văn bảng trang 7."}, {"t": "Giai đoạn 1949 – giữa những năm 70 là thời kỳ các nước Đông Âu lâm vào suy thoái, khủng hoảng trầm trọng.", "a": false, "e": "Sai — Đây là giai đoạn phát triển xây dựng CNXH (công nghiệp hóa, điện khí hóa), đưa Đông Âu thành nước công–nông nghiệp phát triển."}, {"t": "Thành tựu của Liên Xô sau CTTG II là nguồn cổ vũ mạnh mẽ cho công cuộc xây dựng CNXH ở Đông Âu.", "a": true, "e": "Đúng — nguyên văn trang 7."}]}, {"b": "Bài 4 (Châu Á & Mỹ La-tinh)", "passage": "“Sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội từ phạm vi một nước đã trở thành một hệ thống thế giới, trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh. Các nước XHCN ngày càng phát triển, có vị trí quan trọng trên thế giới.”", "items": [{"t": "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập và đi lên chủ nghĩa xã hội.", "a": true, "e": "Đúng — trang 8."}, {"t": "Sau chiến thắng chống Pháp năm 1954, cả hai miền Nam – Bắc Việt Nam cùng tiến lên xây dựng chủ nghĩa xã hội.", "a": false, "e": "Sai — Năm 1954 chỉ có MIỀN BẮC được giải phóng xây dựng CNXH; sau 4/1975 và thống nhất (1975) cả nước mới cùng đi lên CNXH."}, {"t": "Tháng 12/1975, nước Cộng hòa Dân chủ Nhân dân Lào thành lập và đi lên xây dựng CNXH.", "a": true, "e": "Đúng — trang 8."}, {"t": "Sau cách mạng 1959, từ năm 1961 Cu-ba bước vào xây dựng CNXH và kiên định bất chấp chính sách cấm vận của Mỹ.", "a": true, "e": "Đúng — trang 8."}]}, {"b": "Bài 4 (Khủng hoảng & Sụp đổ)", "passage": "“Từ nửa sau những năm 70, tốc độ tăng trưởng kinh tế của các nước xã hội chủ nghĩa Đông Âu bắt đầu có sự suy giảm. Từ những năm 80, các nước Đông Âu lâm vào thời kì suy thoái, khủng hoảng kinh tế - xã hội trầm trọng. Tháng 12/1991, Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ xã hội chủ nghĩa ở Liên Xô sau hơn 70 năm tồn tại.”", "items": [{"t": "Chế độ CNXH tan rã ở Đông Âu vào cuối những năm 80 và ở Liên Xô vào tháng 12/1991.", "a": true, "e": "Đúng — trang 8."}, {"t": "Áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp là một trong các nguyên nhân cơ bản dẫn tới khủng hoảng.", "a": true, "e": "Đúng — nguyên nhân thứ nhất, trang 8."}, {"t": "Liên Xô và Đông Âu luôn ứng dụng kịp thời mọi thành tựu cách mạng khoa học – công nghệ hiện đại vào sản xuất.", "a": false, "e": "Sai — Nguyên nhân thứ hai: thành tựu CM KH–CN hiện đại KHÔNG được áp dụng kịp thời vào sản xuất."}, {"t": "Quá trình cải cách, cải tổ sai lầm và xóa bỏ vai trò lãnh đạo của Đảng Cộng sản làm khủng hoảng trầm trọng dẫn đến sụp đổ.", "a": true, "e": "Đúng — nguyên nhân thứ ba, trang 9."}]}, {"b": "Bài 4 (Mục III — CNXH từ 1991)", "passage": "“Từ năm 1991 đến nay, ở châu Á, các nước Trung Quốc, Việt Nam, Lào,... từng bước tiến hành cải cách, mở cửa, đổi mới, kiên định con đường xây dựng chủ nghĩa xã hội, đạt được những thành tựu to lớn. Ở khu vực Mỹ La-tinh, mặc dù phải tiếp tục đối mặt khó khăn, Cu-ba vẫn quyết tâm đi theo đường xây dựng chủ nghĩa xã hội.”", "items": [{"t": "Sau năm 1991, toàn bộ các nước xã hội chủ nghĩa trên thế giới đều sụp đổ và chuyển sang con đường tư bản chủ nghĩa.", "a": false, "e": "Sai — Trung Quốc, Việt Nam, Lào, Cu-ba vẫn kiên định con đường xây dựng CNXH và đổi mới đạt thành tựu to lớn."}, {"t": "Các nước Trung Quốc, Việt Nam, Lào đã từng bước tiến hành cải cách, mở cửa, đổi mới và đạt nhiều thành tựu to lớn.", "a": true, "e": "Đúng — trang 9."}, {"t": "Ở Mỹ La-tinh, Cu-ba vẫn quyết tâm đi theo con đường xây dựng CNXH dù đối mặt nhiều khó khăn.", "a": true, "e": "Đúng — trang 9."}, {"t": "Thành tựu đổi mới, cải cách chứng minh CNXH có sức sống, phù hợp với thực tiễn và xu thế của thời đại.", "a": true, "e": "Đúng — trang 9."}]}, {"b": "Bài 4 (Mục III — Trung Quốc)", "passage": "“Tháng 12/1978, Trung Quốc thực hiện công cuộc cải cách mở cửa, chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa và đạt nhiều thành tựu to lớn. Tổng sản phẩm trong nước (GDP) tăng từ 367,9 tỷ nhân dân tệ (1978) lên hơn 114 nghìn tỷ nhân dân tệ (2021).”", "items": [{"t": "Công cuộc cải cách mở cửa của Trung Quốc bắt đầu từ tháng 12/1978, chuyển sang nền kinh tế thị trường XHCN.", "a": true, "e": "Đúng — trang 9."}, {"t": "Bình quân tăng trưởng GDP hằng năm của Trung Quốc giai đoạn 1980–2017 đạt khoảng 9,5%.", "a": true, "e": "Đúng — trang 9."}, {"t": "Quy mô GDP của Trung Quốc vươn lên đứng vị trí thứ nhất thế giới vào năm 2010.", "a": false, "e": "Sai — Từ thứ 8 (thập niên 80) vươn lên vị trí THỨ HAI thế giới năm 2010 (trang 9)."}, {"t": "Về KH–CN, Trung Quốc phát triển hàng không vũ trụ, vệ tinh định vị Bắc Đẩu, hạ tầng số, AI, công nghệ sinh học.", "a": true, "e": "Đúng — trang 9."}]}, {"b": "Bài 5 (Quá trình xâm lược)", "passage": "“Đầu thế kỉ XVI, các nước phương Tây bắt đầu mở rộng quá trình xâm nhập vào các nước Đông Nam Á. Trong thời gian đầu, quá trình này được tiến hành thông qua các hoạt động buôn bán và truyền giáo. Đông Nam Á hải đảo là đối tượng đầu tiên thu hút sự chú ý của thực dân phương Tây.”", "items": [{"t": "Đầu thế kỉ XVI, phương Tây xâm nhập Đông Nam Á ban đầu thông qua hoạt động buôn bán, truyền giáo và lập thương điểm.", "a": true, "e": "Đúng — trang 10."}, {"t": "Đông Nam Á lục địa bị xâm lược từ đầu thế kỉ XVI, sớm hơn so với Đông Nam Á hải đảo.", "a": false, "e": "Sai — ĐNA hải đảo bị xâm lược trước (đầu TK XVI); ĐNA lục địa muộn hơn, bắt đầu vào TK XIX."}, {"t": "In-đô-nê-xi-a bị Hà Lan chiếm đóng; Phi-lip-pin bị Tây Ban Nha xâm lược rồi năm 1898 trở thành thuộc địa của Mĩ.", "a": true, "e": "Đúng — bảng trang 10."}, {"t": "Pháp mất gần nửa thế kỉ (1858–1893) để chiếm 3 nước Đông Dương; Anh mất hơn 60 năm (1824–1885) qua 3 cuộc chiến mới chiếm được Miến Điện.", "a": true, "e": "Đúng — bảng trang 10–11."}]}, {"b": "Bài 5 (Chính sách cai trị)", "passage": "“Đầu thế kỉ XX, các nước thực dân phương Tây đã hoàn thành quá trình thôn tính Đông Nam Á. Hầu hết các nước trong khu vực đều trở thành thuộc địa của thực dân phương Tây và chịu sự cai trị hà khắc về chính trị, kinh tế, văn hóa – xã hội.”", "items": [{"t": "Bên cạnh chính quyền thực dân, các thế lực phong kiến địa phương ở Đông Nam Á vẫn được duy trì.", "a": true, "e": "Đúng — bảng trang 11."}, {"t": "Ở các thuộc địa cai trị gián tiếp, vua phong kiến bản xứ nắm toàn bộ quyền hành chính, lập pháp, quân sự và ngoại giao.", "a": false, "e": "Sai — Dù cai trị trực tiếp hay gián tiếp, mọi quyền hành chính, lập pháp, quân sự, ngoại giao đều nằm trong tay thực dân."}, {"t": "Thực dân phương Tây thực hiện chính sách 'chia để trị' và xây dựng quân đội bản địa để đàn áp phong trào đấu tranh.", "a": true, "e": "Đúng — bảng trang 11."}, {"t": "Về kinh tế – văn hóa, thực dân biến ĐNA thành nơi cung cấp nguyên liệu, thị trường tiêu thụ và kìm hãm người dân trong lạc hậu, nghèo đói.", "a": true, "e": "Đúng — bảng trang 11."}]}, {"b": "Bài 5 (Công cuộc cải cách ở Xiêm)", "passage": "“Giữa thế kỉ XIX, Xiêm đứng trước sự đe dọa xâm lược của thực dân phương Tây. Năm 1851, vua Ra-ma IV đã tiến hành cải cách, chủ trương mở cửa buôn bán với nước ngoài. Năm 1868, dưới thời vua Ra-ma V, Xiêm đã tiến hành hàng loạt cải cách quan trọng về kinh tế, xã hội, hành chính, giáo dục, ngoại giao,...”", "items": [{"t": "Công cuộc cải cách ở Xiêm được khởi xướng bởi Ra-ma IV (1851) và đẩy mạnh toàn diện dưới thời Ra-ma V (từ 1868).", "a": true, "e": "Đúng — trang 11."}, {"t": "Về kinh tế và hành chính, Xiêm mở cửa đưa Băng Cốc thành trung tâm buôn bán, giảm thuế nông nghiệp (1874) và cải cách hành chính theo mô hình phương Tây (1892).", "a": true, "e": "Đúng — trang 11."}, {"t": "Năm 1898, Xiêm ban hành Chương trình giáo dục đầu tiên; đồng thời gặp gỡ Anh, Pháp, Đức, Nga xóa bỏ hiệp ước bất bình đẳng.", "a": true, "e": "Đúng — trang 12."}, {"t": "Nhờ cải cách, Xiêm không phải nhượng bất kỳ vùng ảnh hưởng nào và hoàn toàn không lệ thuộc nước ngoài về mọi mặt.", "a": false, "e": "Sai — Xiêm vẫn bị lệ thuộc về nhiều mặt làm vùng đệm Anh–Pháp, và phải nhượng vùng ảnh hưởng ở Lào, Campuchia cho Pháp (1907) và Mã Lai cho Anh (1909)."}]}, {"b": "Bài 3 (Tư tưởng & Sự kiện 1917–1924)", "passage": "“Tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang CHXHCN Xô viết là bình đẳng về mọi mặt, quyền dân tộc tự quyết, xây dựng cộng đồng anh em giữa các dân tộc. Ngày 30/12/1922 tại Mát-xcơ-va, Đại hội lần thứ nhất các Xô viết toàn Liên bang thông qua bản Tuyên ngôn thành lập Liên Xô và bản Hiệp ước Liên bang.” (Trang 6)", "items": [{"t": "Bình đẳng về mọi mặt và quyền dân tộc tự quyết là tư tưởng chỉ đạo của Lê-nin khi thành lập Liên Xô.", "e": "Đúng nguyên văn Trang 6.", "a": true}, {"t": "Bản Tuyên ngôn thành lập Liên Xô được thông qua tại Xanh Pê-téc-bua vào tháng 1/1924.", "e": "Sai: thông qua tại Mát-xcơ-va ngày 30/12/1922; tháng 1/1924 là thông qua Hiến pháp đầu tiên.", "a": false}, {"t": "Sau khi Lê-nin qua đời (21/1/1924), Xta-lin tiếp tục lãnh đạo xây dựng và bảo vệ đất nước Liên Xô.", "e": "Đúng nguyên văn Trang 6.", "a": true}, {"t": "Sự ra đời của Liên Xô đã tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa trên thế giới.", "e": "Đúng nguyên văn Ý nghĩa quốc tế (Trang 7).", "a": true}]}, {"b": "Bài 4 (CNXH ở Đông Âu 1945–1970s)", "passage": "“Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ năm 1945 đến giữa những năm 70 thế kỉ XX trải qua hai giai đoạn chính: 1945–1949 và 1949 – giữa những năm 70.” (Trang 7–8)", "items": [{"t": "Thắng lợi của Hồng quân Liên Xô tiêu diệt chủ nghĩa phát xít ở châu Âu tạo điều kiện thuận lợi cho nhân dân Đông Âu giành chính quyền.", "e": "Đúng nguyên văn Trang 7.", "a": true}, {"t": "Giai đoạn 1945–1949, các nước Đông Âu đã hoàn thành công nghiệp hóa, điện khí hóa toàn quốc.", "e": "Sai: 1945–1949 là hoàn thành CM dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa...); công nghiệp hóa, điện khí hóa thuộc giai đoạn 1949 – giữa những năm 70.", "a": false}, {"t": "Từ những nước nghèo, đến giữa những năm 70, các nước XHCN Đông Âu trở thành những quốc gia có nền công nghiệp, nông nghiệp phát triển.", "e": "Đúng nguyên văn Trang 7–8.", "a": true}, {"t": "Từ đầu những năm 50, các nước Đông Âu đã lâm vào khủng hoảng kinh tế – xã hội trầm trọng và tan rã.", "e": "Sai: nửa sau năm 70 mới suy giảm, những năm 80 mới suy thoái/khủng hoảng và cuối năm 80 mới tan rã.", "a": false}]}, {"b": "Bài 4 (CNXH Châu Á & Mỹ La-tinh)", "passage": "“Sau Chiến tranh thế giới thứ hai, chủ nghĩa xã hội từ phạm vi một nước đã trở thành một hệ thống thế giới, trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh.” (Trang 8)", "items": [{"t": "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập và đi lên chủ nghĩa xã hội.", "e": "Đúng nguyên văn Trang 8.", "a": true}, {"t": "Sau kháng chiến chống Pháp thắng lợi (1954), cả hai miền Nam – Bắc Việt Nam cùng tiến hành xây dựng CNXH ngay lập tức.", "e": "Sai: 1954 miền Bắc được giải phóng và xây dựng CNXH; sau 4/1975 và thống nhất đất nước (1975) cả nước mới tiến lên CNXH.", "a": false}, {"t": "Năm 1959, cách mạng Cu-ba thắng lợi thành lập nước Cộng hòa Cu-ba; từ năm 1961 Cu-ba bước vào thời kì xây dựng CNXH.", "e": "Đúng nguyên văn Trang 8.", "a": true}, {"t": "Tháng 12/1975, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi lên CNXH.", "e": "Đúng nguyên văn Trang 8.", "a": true}]}, {"b": "Bài 4 (Cải cách mở cửa Trung Quốc 1978–nay)", "passage": "“Tháng 12/1978, Trung Quốc thực hiện công cuộc cải cách mở cửa, chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa và đạt nhiều thành tựu to lớn.” (Trang 9)", "items": [{"t": "GDP của Trung Quốc tăng từ 367,9 tỷ nhân dân tệ (1978) lên hơn 114 nghìn tỷ nhân dân tệ (2021).", "e": "Đúng nguyên văn Trang 9.", "a": true}, {"t": "Quy mô GDP của Trung Quốc vươn lên vị trí thứ hai thế giới vào năm 2010.", "e": "Đúng nguyên văn Trang 9.", "a": true}, {"t": "Về khoa học – công nghệ, Trung Quốc xây dựng hệ thống định vị vệ tinh Bắc Đẩu, phát triển hàng không vũ trụ và hạ tầng kĩ thuật số.", "e": "Đúng nguyên văn Trang 9.", "a": true}, {"t": "Công cuộc cải cách mở cửa của Trung Quốc từ bỏ hoàn toàn con đường xã hội chủ nghĩa để đi theo mô hình tư bản phương Tây.", "e": "Sai: Trung Quốc chuyển sang kinh tế thị trường XHCN và kiên định con đường xây dựng CNXH.", "a": false}]}, {"b": "Bài 5 (Xâm lược Đông Nam Á Hải đảo & Lục địa)", "passage": "“Đầu thế kỉ XVI, các nước phương Tây bắt đầu mở rộng quá trình xâm nhập vào các nước Đông Nam Á... Đến đầu thế kỉ XX, các nước thực dân phương Tây đã hoàn thành quá trình thôn tính Đông Nam Á.” (Trang 10–11)", "items": [{"t": "Quá trình xâm lược Đông Nam Á lục địa bắt đầu vào thế kỉ XIX, muộn hơn so với Đông Nam Á hải đảo.", "e": "Đúng nguyên văn Trang 10.", "a": true}, {"t": "Mã Lai, Xin-ga-po và Bru-nây đến đầu thế kỉ XX thuộc sự cai trị của thực dân Pháp.", "e": "Sai: Ma-lai-xi-a (Mã Lai), Xin-ga-po, Bru-nây thuộc sự cai trị của Anh.", "a": false}, {"t": "Thực dân phương Tây đã xóa bỏ hoàn toàn các thế lực phong kiến địa phương ở tất cả thuộc địa Đông Nam Á.", "e": "Sai: Trang 11 ghi rõ “Bên cạnh sự cai trị của chính quyền thực dân thì các thế lực phong kiến địa phương vẫn được duy trì.”", "a": false}, {"t": "Chính sách kinh tế của thực dân phương Tây là bóc lột, biến Đông Nam Á thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc.", "e": "Đúng nguyên văn Trang 11.", "a": true}]}];
+
+const SU_ESSAYS = [{"tag": "Bài 4 – Mục III (1.0đ Vận dụng) • Dạng 1", "q": "1. Vì sao nói những thành tựu của công cuộc đổi mới, cải cách ở các nước XHCN (Trung Quốc, Việt Nam, Lào, Cu-ba) từ năm 1991 đến nay chứng minh sức sống của chủ nghĩa xã hội?", "ans": "<ul class=\"clean\"><li><strong>Bối cảnh (0.25đ):</strong> Sau khi CNXH ở Đông Âu và Liên Xô sụp đổ (1991), các nước XHCN ở châu Á (Trung Quốc, Việt Nam, Lào) và Mỹ La-tinh (Cu-ba) vẫn kiên định con đường CNXH, chủ động tiến hành cải cách, mở cửa, đổi mới.</li><li><strong>Dẫn chứng thành tựu cụ thể của Trung Quốc (0.5đ):</strong><br>– <em>Kinh tế:</em> Từ 12/1978 chuyển sang kinh tế thị trường XHCN; GDP tăng từ 367,9 tỉ NDT (1978) lên >114 nghìn tỉ NDT (2021); tăng trưởng TB 9,5%/năm (1980–2017); từ thứ 8 vươn lên thứ 2 thế giới (2010).<br>– <em>KH–CN &amp; VH–GD–XH:</em> Hàng không vũ trụ, vệ tinh định vị Bắc Đẩu, hạ tầng số, AI, công nghệ sinh học; cải cách giáo dục toàn diện (2010–2020), xóa đói giảm nghèo, an sinh xã hội.</li><li><strong>Khẳng định (0.25đ):</strong> Sự sụp đổ năm 1991 chỉ là sụp đổ của một mô hình cũ lỗi thời; những thành tựu thực tiễn là cơ sở vững chắc chứng minh CNXH có sức sống, phù hợp thực tiễn và xu thế thời đại.</li></ul>"}, {"tag": "Bài 4 – Mục III (1.0đ Vận dụng) • Dạng 2", "q": "2. Công cuộc cải cách mở cửa của Trung Quốc (từ 1978) để lại những bài học kinh nghiệm nào cho công cuộc xây dựng và phát triển đất nước ở Việt Nam hiện nay?", "ans": "<ul class=\"clean\"><li><strong>1. Kiên định định hướng chính trị (0.25đ):</strong> Kiên định mục tiêu đi lên CNXH và <strong>giữ vững vai trò lãnh đạo của Đảng Cộng sản</strong> (rút kinh nghiệm từ sai lầm cải tổ ở Liên Xô).</li><li><strong>2. Phát triển kinh tế làm trọng tâm (0.25đ):</strong> Vận hành hiệu quả nền kinh tế thị trường định hướng XHCN, chủ động mở cửa, hội nhập kinh tế quốc tế sâu rộng.</li><li><strong>3. Đột phá Khoa học – Công nghệ &amp; Giáo dục (0.25đ):</strong> Đầu tư mạnh vào hạ tầng số, trí tuệ nhân tạo, đổi mới sáng tạo và cải cách giáo dục toàn diện để xây dựng nguồn nhân lực chất lượng cao.</li><li><strong>4. Giải quyết tốt vấn đề xã hội (0.25đ):</strong> Gắn tăng trưởng kinh tế với xóa đói giảm nghèo, nâng cao đời sống nhân dân và đảm bảo an sinh xã hội.</li></ul>"}, {"tag": "Bài 4 – Mục III (1.0đ Vận dụng) • Dạng 3", "q": "3. Từ thành tựu KH–CN và giáo dục của công cuộc cải cách ở Trung Quốc và công cuộc đổi mới ở Việt Nam, liên hệ trách nhiệm của bản thân học sinh THPT hiện nay.", "ans": "<ul class=\"clean\"><li><strong>1. Nhận thức đúng đắn (0.25đ):</strong> Tin tưởng vào con đường đi lên CNXH của đất nước, cảnh giác trước các luận điệu xuyên tạc của thế lực thù địch.</li><li><strong>2. Học tập &amp; Làm chủ công nghệ (0.5đ):</strong> Tích cực rèn luyện kiến thức, ngoại ngữ, kỹ năng số, AI và tư duy đổi mới sáng tạo để trở thành nguồn nhân lực chất lượng cao phục vụ đất nước.</li><li><strong>3. Trách nhiệm cộng đồng (0.25đ):</strong> Sống có lý tưởng, giữ gìn bản sắc văn hóa dân tộc, tham gia các hoạt động tình nguyện, an sinh xã hội tại địa phương.</li></ul>"}, {"tag": "Bài 5 (2.0đ) • Trọng tâm 1 (Rất cao)", "q": "4. Trình bày hoàn cảnh, nội dung và ý nghĩa của công cuộc cải cách ở Xiêm (cuối thế kỉ XIX – đầu thế kỉ XX).", "ans": "<ul class=\"clean\"><li><strong>1. Hoàn cảnh (0.4đ):</strong> Giữa thế kỉ XIX, Xiêm đứng trước sự đe dọa xâm lược của thực dân phương Tây. Năm 1851, vua Ra-ma IV tiến hành cải cách, mở cửa buôn bán. Năm 1868, dưới thời vua Ra-ma V, Xiêm tiến hành hàng loạt cải cách toàn diện về kinh tế, xã hội, hành chính, giáo dục, ngoại giao.</li><li><strong>2. Nội dung 4 lĩnh vực (1.1đ):</strong><br>– <em>Kinh tế:</em> Khuyến khích đầu tư công nghiệp, xây đường sắt; mở cửa kinh tế, đưa Băng Cốc thành trung tâm buôn bán khu vực; năm 1874 miễn trừ và giảm thuế nông nghiệp, khai hoang; đầu TK XX ban hành quy định quản lí ruộng đất hiện đại.<br>– <em>Hành chính:</em> Năm 1892, cải cách bộ máy hành chính theo mô hình phương Tây.<br>– <em>Giáo dục:</em> Chú trọng phát triển giáo dục; năm 1898 ban hành Chương trình giáo dục đầu tiên ở Xiêm.<br>– <em>Ngoại giao:</em> Gặp gỡ đại diện Anh, Pháp, Đức, Nga,... xóa bỏ các hiệp ước bất bình đẳng; chấp nhận nhượng một số vùng ảnh hưởng ở Lào, Cam-pu-chia cho Pháp (1907) và ở Mã Lai cho Anh (1909) để bảo vệ độc lập.</li><li><strong>3. Ý nghĩa (0.5đ):</strong> Thúc đẩy kinh tế phát triển, mở cửa giao thương, đưa Xiêm theo hướng tư bản chủ nghĩa, từng bước hội nhập thế giới; tăng cường tiềm lực đất nước, giúp Xiêm giữ được độc lập và chủ quyền, không bị rơi vào tình trạng thuộc địa.</li></ul>"}, {"tag": "Bài 5 (2.0đ) • Trọng tâm 2", "q": "5. Trình bày chính sách cai trị của thực dân phương Tây ở Đông Nam Á trên 3 lĩnh vực: Chính trị, Kinh tế, Văn hóa – Xã hội và nêu hậu quả.", "ans": "<ul class=\"clean\"><li><strong>1. Chính trị (0.8đ):</strong> Thiết lập nền thống trị dưới nhiều hình thức khác nhau; duy trì các thế lực phong kiến địa phương bên cạnh chính quyền thực dân; dù cai trị trực tiếp hay gián tiếp, mọi quyền hành chính, lập pháp, quân sự, ngoại giao đều nằm trong tay chính quyền thực dân; thực hiện chính sách <strong>“chia để trị”</strong> và xây dựng quân đội bản địa để đàn áp phong trào đấu tranh.</li><li><strong>2. Kinh tế (0.6đ):</strong> Bóc lột, khai thác thuộc địa; biến Đông Nam Á thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc.</li><li><strong>3. Văn hóa – Xã hội (0.6đ):</strong> Kìm hãm người dân thuộc địa trong tình trạng lạc hậu, nghèo đói, xói mòn các giá trị truyền thống của các quốc gia Đông Nam Á.</li></ul>"}, {"tag": "Bài 5 (2.0đ) • Trọng tâm 3", "q": "6. Vì sao hầu hết các nước Đông Nam Á rơi vào ách thuộc địa của thực dân phương Tây nhưng Xiêm lại là nước duy nhất giữ được độc lập?", "ans": "<ul class=\"clean\"><li><strong>1. Nguyên nhân đa số nước ĐNA mất độc lập (0.8đ):</strong> Giàu tài nguyên, hương liệu, nằm trên tuyến đường biển huyết mạch Đông–Tây nên bị phương Tây nhòm ngó sớm; bên trong phần lớn các nước lâm vào suy thoái, khủng hoảng phong kiến kéo dài, bảo thủ đóng cửa không chịu cải cách.</li><li><strong>2. Nguyên nhân Xiêm giữ được độc lập (1.2đ):</strong><br>– <em>Chủ quan (quyết định):</em> Tiến hành cải cách toàn diện, kịp thời từ Ra-ma IV (1851) đến Ra-ma V (1868) về kinh tế (mở cửa, đường sắt, 1874 giảm thuế), hành chính (1892), giáo dục (1898) giúp tăng cường tiềm lực theo hướng TBCN.<br>– <em>Ngoại giao mềm dẻo &amp; khách quan:</em> Chủ động gặp gỡ Anh, Pháp, Đức, Nga xóa hiệp ước bất bình đẳng; khôn khéo lợi dụng mâu thuẫn giữa Anh và Pháp để trở thành <strong>vùng đệm</strong>, chấp nhận nhượng vùng ảnh hưởng (Lào, Campuchia cho Pháp 1907; Mã Lai cho Anh 1909) để giữ vững độc lập, chủ quyền.</li></ul>"}, {"tag": "Bài 4 – Mục III (1.0đ Vận dụng) • Dạng 4", "q": "7. Liên hệ từ những thành tựu của công cuộc cải cách mở cửa ở Trung Quốc (từ 1978), Việt Nam có thể rút ra những bài học kinh nghiệm gì cho sự nghiệp Đổi mới hiện nay?", "ans": "<p><strong>1. Kiên định mục tiêu độc lập dân tộc và CNXH:</strong> Giữ vững vai trò lãnh đạo của Đảng, không xa rời định hướng XHCN như sai lầm của Liên Xô/Đông Âu.</p><p><strong>2. Phát triển kinh tế là trung tâm:</strong> Chuyển đổi sang kinh tế thị trường định hướng XHCN, mở cửa hội nhập quốc tế, thu hút vốn đầu tư và công nghệ.</p><p><strong>3. Đột phá về KH-CN và Giáo dục – Đào tạo:</strong> Đầu tư mạnh vào chuyển đổi số, AI, hạ tầng công nghệ cao và nguồn nhân lực chất lượng cao (như kế hoạch 2010–2020 của Trung Quốc).</p><p><strong>4. Gắn tăng trưởng kinh tế với an sinh xã hội:</strong> Giải quyết hài hòa vấn đề xóa đói giảm nghèo, nâng cao đời sống nhân dân.</p>"}, {"tag": "Bài 5 – (2.0đ Thông hiểu/Vận dụng) • Dạng 4", "q": "8. Phân tích nguyên nhân vì sao Xiêm là quốc gia duy nhất ở Đông Nam Á giữ được nền độc lập tương đối trước sự xâm lược của thực dân phương Tây cuối thế kỉ XIX – đầu thế kỉ XX?", "ans": "<p><strong>1. Đường lối cải cách kịp thời, toàn diện của vua Ra-ma IV (1851) và Ra-ma V (1868):</strong> Mở cửa kinh tế, phát triển công nghiệp, đường sắt, giảm thuế nông nghiệp (1874), cải cách hành chính theo phương Tây (1892), ban hành chương trình giáo dục đầu tiên (1898) -> tăng cường tiềm lực đất nước.</p><p><strong>2. Chính sách ngoại giao mềm dẻo, khôn khéo:</strong> Lợi dụng mâu thuẫn giữa Anh và Pháp, chấp nhận làm “vùng đệm”; chủ động gặp gỡ đại diện Anh, Pháp, Đức, Nga xóa bỏ hiệp ước bất bình đẳng; chấp nhận nhượng bộ một số vùng ảnh hưởng (Lào, Cam-pu-chia cho Pháp 1907; Mã Lai cho Anh 1909) để bảo vệ chủ quyền cốt lõi.</p>"}, {"tag": "Bài 5 – (2.0đ Nhận biết/Thông hiểu) • Dạng 5", "q": "9. Trình bày chính sách cai trị của thực dân phương Tây ở Đông Nam Á trên 3 lĩnh vực (Chính trị, Kinh tế, Văn hóa – xã hội) và nêu hệ quả đối với các nước trong khu vực.", "ans": "<p><strong>Chính trị:</strong> Thiết lập nền thống trị dưới nhiều hình thức (trực tiếp/gián tiếp); duy trì thế lực phong kiến địa phương; mọi quyền hành chính, lập pháp, quân sự, ngoại giao nằm trong tay thực dân; thực hiện chính sách <em>“chia để trị”</em> và xây dựng quân đội bản địa đàn áp đấu tranh.</p><p><strong>Kinh tế:</strong> Bóc lột, khai thác thuộc địa; biến Đông Nam Á thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc.</p><p><strong>Văn hóa – xã hội:</strong> Kìm hãm người dân thuộc địa trong tình trạng lạc hậu, nghèo đói, xói mòn giá trị truyền thống của các quốc gia Đông Nam Á.</p><p><strong>Hệ quả:</strong> Đời sống nhân dân cực khổ, mâu thuẫn dân tộc gay gắt -> làm bùng nổ phong trào đấu tranh giải phóng dân tộc mạnh mẽ.</p>"}, {"tag": "Bài 4 – (1.0đ Vận dụng) • Dạng 5", "q": "10. Giải thích vì sao công cuộc cải cách, đổi mới ở Trung Quốc, Việt Nam, Lào và Cu-ba từ năm 1991 đến nay chứng minh sức sống của chủ nghĩa xã hội?", "ans": "<p><strong>1.</strong> Sau khi Liên Xô tan rã (12/1991) và Đông Âu sụp đổ, nhiều thế lực cho rằng CNXH đã cáo chung. Tuy nhiên, các nước XHCN ở châu Á (Trung Quốc, Việt Nam, Lào) và Mỹ La-tinh (Cu-ba) vẫn kiên định con đường XHCN.</p><p><strong>2.</strong> Thông qua cải cách, mở cửa, đổi mới đúng đắn, các nước này đạt thành tựu to lớn về kinh tế (Trung Quốc vươn lên GDP thứ 2 thế giới năm 2010), KH-CN, giáo dục, xóa đói giảm nghèo, nâng cao vị thế quốc tế.</p><p><strong>3. Kết luận:</strong> Thực tiễn đó là cơ sở vững chắc chứng minh CNXH có sức sống mãnh liệt, sự sụp đổ ở Liên Xô/Đông Âu chỉ là sụp đổ của một mô hình cũ, không phải sụp đổ của bản chất CNXH.</p>"}];
+
+let curSuMcqList = [], suMcqAns = {};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderSuMcq(mode){
+  suMcqAns={}; document.getElementById('suMcqScore').textContent='';
+  if(mode==='mock'){
+    curSuMcqList=[...shuffle(SU_MCQ.filter(x=>x.b===3)).slice(0,2),...shuffle(SU_MCQ.filter(x=>x.b===4&&x.lv==='Biết')).slice(0,3),...shuffle(SU_MCQ.filter(x=>x.b===4&&x.lv==='Hiểu')).slice(0,2),...shuffle(SU_MCQ.filter(x=>x.b===5&&x.lv==='Biết')).slice(0,3),...shuffle(SU_MCQ.filter(x=>x.b===5&&x.lv==='Hiểu')).slice(0,2)];
+  } else if(mode==='all') curSuMcqList=SU_MCQ.slice();
+  else curSuMcqList=SU_MCQ.filter(x=>x.b===mode);
+  const L=['A','B','C','D'];
+  document.getElementById('suMcqList').innerHTML=curSuMcqList.map((it,idx)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${idx+1}: ${it.q}</div><span class="badge">Bài ${it.b} • ${it.lv}</span></div><div class="opts">${it.o.map((op,oi)=>`<button class="opt-btn" id="sumcq-${idx}-${oi}" onclick="pickSuMcq(${idx},${oi})"><strong>${L[oi]}.</strong> ${op}</button>`).join('')}</div><div class="explain" id="sumcq-exp-${idx}"></div></div>`).join('');
+}
+function pickSuMcq(q,o){suMcqAns[q]=o;for(let i=0;i<4;i++){const el=document.getElementById(`sumcq-${q}-${i}`);el.classList.remove('selected','correct','wrong');if(i===o)el.classList.add('selected');}}
+function gradeSuMcq(){
+  let ok=0;const L=['A','B','C','D'];
+  curSuMcqList.forEach((it,idx)=>{const p=suMcqAns[idx];for(let i=0;i<4;i++){const el=document.getElementById(`sumcq-${idx}-${i}`);el.classList.remove('selected','correct','wrong');if(i===it.a)el.classList.add('correct');else if(i===p)el.classList.add('wrong');}if(p===it.a)ok++;const exp=document.getElementById(`sumcq-exp-${idx}`);exp.innerHTML=`<strong>Đáp án ${L[it.a]}:</strong> ${it.e}`;exp.classList.add('show');});
+  document.getElementById('suMcqScore').textContent=`Đúng ${ok}/${curSuMcqList.length} câu (${curSuMcqList.length===12?(ok*0.25).toFixed(2)+'/3.0đ':Math.round(ok*100/curSuMcqList.length)+'%'})`;
+}
+const tfPicks={};
+function renderSuTf(){
+  document.getElementById('suTfList').innerHTML=SU_TF.map((q,qi)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${qi+1}</div><span class="badge">${q.b}</span></div><div class="passage">${q.passage}</div>${q.items.map((it,ii)=>{const k=`su-${qi}-${ii}`;return `<div class="tf-row"><div class="tf-text"><strong>${['a','b','c','d'][ii]})</strong> ${it.t}<div class="explain" id="exp-${k}"></div></div><div class="tf-btns"><button class="tf-btn" id="btn-${k}-T" onclick="pickTf('${k}',true)">Đúng</button><button class="tf-btn" id="btn-${k}-F" onclick="pickTf('${k}',false)">Sai</button></div></div>`;}).join('')}</div>`).join('');
+}
+function pickTf(k,v){tfPicks[k]=v;document.getElementById(`btn-${k}-T`).className='tf-btn'+(v===true?' sel':'');document.getElementById(`btn-${k}-F`).className='tf-btn'+(v===false?' sel':'');}
+function gradeSuTf(){
+  let sc=0,r=0;const S=[0,0.1,0.25,0.5,1.0];
+  SU_TF.forEach((q,qi)=>{let qr=0;q.items.forEach((it,ii)=>{const k=`su-${qi}-${ii}`,p=tfPicks[k],bT=document.getElementById(`btn-${k}-T`),bF=document.getElementById(`btn-${k}-F`);bT.className='tf-btn';bF.className='tf-btn';if(it.a)bT.classList.add('ok');else bF.classList.add('ok');if(p!==undefined&&p!==it.a){if(p)bT.classList.add('no');else bF.classList.add('no');}if(p===it.a){qr++;r++;}const e=document.getElementById(`exp-${k}`);e.innerHTML=it.e;e.classList.add('show');});sc+=S[qr];});
+  document.getElementById('suTfScore').textContent=`Đúng ${r}/${SU_TF.length*4} ý • Điểm chuẩn Bộ GD: ${sc.toFixed(2)}/${SU_TF.length}.00đ`;
+}
+function resetSuTf(){Object.keys(tfPicks).forEach(k=>delete tfPicks[k]);document.getElementById('suTfScore').textContent='';renderSuTf();}
+document.getElementById('suEssayList').innerHTML=SU_ESSAYS.map((e,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">${e.q}</div><span class="badge">${e.tag}</span></div><textarea class="draft" placeholder="Gõ nhanh ý chính..."></textarea><button class="btn" onclick="document.getElementById('se-${i}').classList.toggle('show')">Hiện / Ẩn Đáp Án Chuẩn</button><div class="ans-box" id="se-${i}">${e.ans}</div></div>`).join('');
+renderSuMcq('mock'); renderSuTf();
+
+renderTabs();
+
+
+// === BOTANICAL MULTI-TAB COLOR + MOBILE SUPER-TOOLKIT ===
+(function(){
+  const PAGE_KEY = 'antila_v3_' + (location.pathname.split('/').pop() || 'study');
+  const IS_EN = PAGE_KEY.toLowerCase().includes('tieng_anh');
+  let starred = new Set(JSON.parse(localStorage.getItem(PAGE_KEY + '_stars') || '[]'));
+  let onlyStarred = false;
+  let fontScale = parseFloat(localStorage.getItem('antila_font_scale') || '1');
+  if (fontScale >= 0.85 && fontScale <= 1.3) document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  // 1. Scroll progress bar
+  const prog = document.createElement('div');
+  prog.id = 'scrollProg';
+  document.body.prepend(prog);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+  }, { passive: true });
+
+  // 2. Wrap all tables in responsive scroll container
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('tbl-scroll')) {
+      const w = document.createElement('div');
+      w.className = 'tbl-scroll';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    }
+  });
+
+  // 3. Upgrade renderTabs & switchTab so each tab gets its own unique color theme!
+  function applyTabTheme(id) {
+    const idx = Math.max(0, (typeof TABS !== 'undefined' ? TABS.findIndex(t => t.id === id) : 0));
+    document.body.setAttribute('data-tab-theme', String(idx % 6));
+    const bar = document.getElementById('tabsBar');
+    if (bar && typeof TABS !== 'undefined') {
+      bar.innerHTML = TABS.map((t, i) =>
+        `<button class="tab-btn ${activeTab===t.id?'active':''}" data-ti="${i%6}" onclick="switchTab('${t.id}')"><span class="tab-dot"></span>${t.label}</button>`
+      ).join('');
+      const act = bar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    setTimeout(() => { decorateCards(); applyFilters(); }, 40);
+  }
+  const origSwitch = window.switchTab;
+  window.switchTab = function(id) {
+    if (origSwitch) origSwitch(id);
+    applyTabTheme(id);
+  };
+  window.renderTabs = function() { applyTabTheme(activeTab); };
+
+  // 4. Inject Study HUD (Search + Font A-/A+ + Star Filter + Focus Drill + Timer)
+  const mainEl = document.querySelector('main');
+  const hud = document.createElement('div');
+  hud.className = 'study-hud';
+  hud.innerHTML = `
+    <div class="hud-search">
+      <span>🔍</span>
+      <input id="hudSearchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa, công thức trong tab này..." autocomplete="off">
+      <span id="hudMatchCount" style="font-size:.75rem;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <button class="hud-pill" id="hudStarBtn" onclick="window._toggleStarFilter()">⭐ Đã lưu (<span id="starCount">${starred.size}</span>)</button>
+    <button class="hud-pill" onclick="window._openFocusDrill()">🎯 Luyện từng câu</button>
+    <button class="hud-pill" id="hudTimerBtn" onclick="window._openTimer()">⏱ <span id="hudTimerLbl">15:00</span></button>
+    <button class="hud-pill" onclick="window._stepFont(-0.08)">A-</button>
+    <button class="hud-pill" onclick="window._stepFont(0.08)">A+</button>
+  `;
+  if (mainEl) mainEl.prepend(hud);
+
+  // 5. Inject Fixed Bottom Mobile Action Dock
+  const dock = document.createElement('nav');
+  dock.className = 'mobile-dock';
+  dock.innerHTML = `
+    <button class="dock-btn" onclick="document.getElementById('hudSearchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🔍</span>Tìm</button>
+    <button class="dock-btn" id="dockStar" onclick="window._toggleStarFilter()"><span class="ic">⭐</span>Đã lưu</button>
+    <button class="dock-btn" onclick="window._openFocusDrill()"><span class="ic">🎯</span>Từng câu</button>
+    <button class="dock-btn" onclick="window._openTimer()"><span class="ic">⏱️</span>Đồng hồ</button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⬆️</span>Lên đầu</button>
+  `;
+  document.body.appendChild(dock);
+
+  // 6. Inject Timer Modal + Focus Drill Modal
+  const modalWrap = document.createElement('div');
+  modalWrap.innerHTML = `
+    <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:1.05rem;font-weight:800">⏱️ Đồng Hồ Ôn Thi & Đếm Ngược</h2>
+          <button class="btn" onclick="document.getElementById('timerModal').classList.remove('show')">✕</button>
+        </div>
+        <div class="timer-display" id="timerBig">15:00</div>
+        <div class="filter-bar" style="justify-content:center">
+          <button class="btn" onclick="window._setTimer(900)">15 phút (KT 15p)</button>
+          <button class="btn" onclick="window._setTimer(1500)">25 phút (Pomodoro)</button>
+          <button class="btn" onclick="window._setTimer(2700)">45 phút (Cuối kì)</button>
+          <button class="btn" onclick="window._setTimer(0)">Bấm giờ tăng</button>
+        </div>
+        <div class="filter-bar" style="justify-content:center;margin-top:10px">
+          <button class="btn btn-main" id="timerToggleBtn" onclick="window._toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="window._resetTimer()">↻ Đặt lại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="focusModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card" id="focusCardBody"></div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  // 7. Decorate every .q-box and .fc with Bookmark ⭐ and Speak 🔊 buttons
+  function getItemId(el, idx) {
+    const t = (el.querySelector('.q-title, .fc-q') || el).textContent.trim().slice(0, 55);
+    return activeTab + '::' + t;
+  }
+  function decorateCards() {
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+      if (el.dataset.decorated === '1') return;
+      el.dataset.decorated = '1';
+      const id = getItemId(el, idx);
+      el.dataset.starId = id;
+      if (starred.has(id)) el.classList.add('is-starred');
+      const head = el.querySelector('.q-head, .fc-q');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'q-tools';
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'q-mini-btn star' + (starred.has(id) ? ' on' : '');
+      starBtn.title = 'Đánh dấu câu cần học lại';
+      starBtn.textContent = starred.has(id) ? '★' : '☆';
+      starBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (starred.has(id)) { starred.delete(id); el.classList.remove('is-starred'); starBtn.classList.remove('on'); starBtn.textContent = '☆'; }
+        else { starred.add(id); el.classList.add('is-starred'); starBtn.classList.add('on'); starBtn.textContent = '★'; }
+        localStorage.setItem(PAGE_KEY + '_stars', JSON.stringify([...starred]));
+        document.getElementById('starCount').textContent = starred.size;
+        if (onlyStarred) applyFilters();
+      };
+      const spkBtn = document.createElement('button');
+      spkBtn.type = 'button';
+      spkBtn.className = 'q-mini-btn';
+      spkBtn.title = 'Đọc câu hỏi bằng giọng nói';
+      spkBtn.textContent = '🔊';
+      spkBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const txt = (el.querySelector('.q-title, .fc-q') || el).textContent.replace(/[★☆🔊]/g, '').trim();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = IS_EN ? 'en-US' : 'vi-VN';
+        u.rate = IS_EN ? 0.95 : 1.05;
+        window.speechSynthesis.speak(u);
+      };
+      tools.appendChild(spkBtn);
+      tools.appendChild(starBtn);
+      head.appendChild(tools);
+    });
+  }
+
+  // Observe dynamic re-renders inside panels (e.g. MCQ filter buttons)
+  const obs = new MutationObserver(() => { decorateCards(); });
+  if (mainEl) obs.observe(mainEl, { childList: true, subtree: true });
+
+  // 8. Real-time Search & Star Filter
+  function applyFilters() {
+    const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    if (!nodes.length) {
+      document.getElementById('hudMatchCount').textContent = '';
+      return;
+    }
+    let vis = 0;
+    nodes.forEach(n => {
+      const okQ = !q || n.textContent.toLowerCase().includes(q);
+      const okS = !onlyStarred || n.classList.contains('is-starred');
+      if (okQ && okS) { n.classList.remove('hidden-by-filter'); vis++; }
+      else { n.classList.add('hidden-by-filter'); }
+    });
+    document.getElementById('hudMatchCount').textContent = (q || onlyStarred) ? `${vis}/${nodes.length}` : `${nodes.length} mục`;
+  }
+  document.getElementById('hudSearchInput')?.addEventListener('input', applyFilters);
+
+  window._toggleStarFilter = function() {
+    onlyStarred = !onlyStarred;
+    document.getElementById('hudStarBtn').classList.toggle('on', onlyStarred);
+    document.getElementById('dockStar').classList.toggle('on', onlyStarred);
+    applyFilters();
+  };
+
+  window._stepFont = function(delta) {
+    fontScale = Math.max(0.85, Math.min(1.28, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    localStorage.setItem('antila_font_scale', fontScale);
+  };
+
+  // 9. Study Timer
+  let tSec = 900, tBase = 900, tUp = false, tInt = null;
+  function fmtT(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function updT() {
+    const str = fmtT(tSec);
+    document.getElementById('timerBig').textContent = str;
+    document.getElementById('hudTimerLbl').textContent = str;
+  }
+  window._openTimer = () => document.getElementById('timerModal').classList.add('show');
+  window._setTimer = (sec) => {
+    clearInterval(tInt); tInt = null;
+    tUp = (sec === 0); tBase = sec; tSec = sec;
+    document.getElementById('timerToggleBtn').textContent = '▶ Bắt đầu';
+    updT();
+  };
+  window._resetTimer = () => window._setTimer(tBase);
+  window._toggleTimer = () => {
+    if (tInt) {
+      clearInterval(tInt); tInt = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Tiếp tục';
+    } else {
+      document.getElementById('timerToggleBtn').textContent = '⏸ Tạm dừng';
+      tInt = setInterval(() => {
+        if (tUp) { tSec++; updT(); }
+        else if (tSec > 0) { tSec--; updT(); }
+        else {
+          clearInterval(tInt); tInt = null;
+          document.getElementById('timerToggleBtn').textContent = '✔ Hết giờ!';
+          try { new AudioContext().resume(); } catch(e){}
+          alert('⏰ Hết thời gian làm bài!');
+        }
+      }, 1000);
+    }
+  };
+
+  // 10. Mobile 1-by-1 Focus Drill Mode (for active MCQ or Flashcards!)
+  let focusList = [], focusIdx = 0;
+  function getActiveDrillSource() {
+    // Detect MCQ array on current page
+    const candidates = ['SU_MCQ','HOA_MCQ','ANH_MCQ','LY_MCQ','CN_MCQ'];
+    for (const name of candidates) {
+      try { const arr = eval(name); if (Array.isArray(arr) && arr.length) return arr; } catch(e){}
+    }
+    return [];
+  }
+  function renderFocusCard() {
+    const box = document.getElementById('focusCardBody');
+    if (!focusList.length) {
+      box.innerHTML = `<p>Không có câu hỏi để luyện.</p><button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">Đóng</button>`;
+      return;
+    }
+    const item = focusList[focusIdx];
+    const L = ['A','B','C','D'];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="badge">🎯 Câu ${focusIdx+1} / ${focusList.length}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="window._shuffleFocus()">🔀 Xáo</button>
+          <button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:14px;line-height:1.55">${item.q}</div>
+      <div class="opts" style="grid-template-columns:1fr" id="focusOpts">
+        ${item.o.map((o, i) => `<button class="opt-btn" onclick="window._pickFocus(${i})"><strong>${L[i]}.</strong> ${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="focusExp" style="margin-top:12px">${item.e || ''}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+        <button class="btn" style="flex:1" onclick="window._stepFocus(-1)">◀ Trước</button>
+        <button class="btn btn-main" style="flex:1" onclick="window._stepFocus(1)">Tiếp ▶</button>
+      </div>
+    `;
+  }
+  window._openFocusDrill = () => {
+    focusList = [...getActiveDrillSource()];
+    focusIdx = 0;
+    renderFocusCard();
+    document.getElementById('focusModal').classList.add('show');
+  };
+  window._shuffleFocus = () => {
+    for (let i = focusList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [focusList[i], focusList[j]] = [focusList[j], focusList[i]];
+    }
+    focusIdx = 0;
+    renderFocusCard();
+  };
+  window._pickFocus = (i) => {
+    const item = focusList[focusIdx];
+    const btns = document.querySelectorAll('#focusOpts .opt-btn');
+    btns.forEach((b, idx) => {
+      b.classList.remove('correct', 'wrong');
+      if (idx === item.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    document.getElementById('focusExp').classList.add('show');
+  };
+  window._stepFocus = (d) => {
+    focusIdx = (focusIdx + d + focusList.length) % focusList.length;
+    renderFocusCard();
+  };
+
+  // Init Light Botanical theme on first load!
+  applyTabTheme(typeof activeTab !== 'undefined' ? activeTab : '');
+})();
+
+</script>
+</body>
+</html>

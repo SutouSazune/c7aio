@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Ôn Kiểm Tra Miệng — Vật Lí 11 KNTT (Full Chương 2 Sóng & Đầu Chương 3 Điện Trường)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+
+/* === BOTANICAL LIGHT MULTI-TAB THEME + MOBILE SUPER-TOOLKIT === */
+:root {
+  --main: #059669;
+  --main-dark: #047857;
+  --main-light: #ECFDF5;
+  --main-mid: #A7F3D0;
+  --bg: #F6FBF8;
+  --bg-mesh: rgba(16, 185, 129, 0.11);
+  --card: #FFFFFF;
+  --surface: #F0F7F4;
+  --border: #DCEBE4;
+  --text: #0F241D;
+  --muted: #527065;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --err: #E11D48;
+  --err-bg: #FFF1F2;
+  --radius: 16px;
+  --shadow: 0 6px 22px -6px rgba(5, 150, 105, 0.10), 0 2px 6px rgba(15, 36, 29, 0.04);
+  --font-scale: 1;
+}
+
+/* Per-Tab Distinct Bright Palettes (Light Mode) */
+body[data-tab-theme="0"] { --main:#059669; --main-dark:#047857; --main-light:#ECFDF5; --main-mid:#A7F3D0; --bg:#F5FBF8; --bg-mesh:rgba(16,185,129,.12); --border:#D6EBE1; }
+body[data-tab-theme="1"] { --main:#4D7C0F; --main-dark:#3F6212; --main-light:#F7FEE7; --main-mid:#BEF264; --bg:#FAFDF4; --bg-mesh:rgba(132,204,22,.14); --border:#DFECCB; }
+body[data-tab-theme="2"] { --main:#0D9488; --main-dark:#0F766E; --main-light:#F0FDFA; --main-mid:#99F6E4; --bg:#F4FCFB; --bg-mesh:rgba(20,184,166,.13); --border:#CDECE8; }
+body[data-tab-theme="3"] { --main:#0284C7; --main-dark:#0369A1; --main-light:#F0F9FF; --main-mid:#BAE6FD; --bg:#F4FAFF; --bg-mesh:rgba(14,165,233,.12); --border:#D2E8F8; }
+body[data-tab-theme="4"] { --main:#D97706; --main-dark:#B45309; --main-light:#FFFBEB; --main-mid:#FDE68A; --bg:#FFFCF3; --bg-mesh:rgba(245,158,11,.13); --border:#F3E5C2; }
+body[data-tab-theme="5"] { --main:#E11D48; --main-dark:#BE123C; --main-light:#FFF1F2; --main-mid:#FECDD3; --bg:#FFF7F8; --bg-mesh:rgba(244,63,94,.11); --border:#F6D7DF; }
+
+/* Optional Dark Mode (clean emerald slate) */
+body[data-theme="dark"] {
+  --bg: #08120F; --card: #0F1E19; --surface: #142821; --border: #1E382E;
+  --text: #ECFDF5; --muted: #8FB3A5; --ok: #34D399; --ok-bg: #064E3B;
+  --err: #FB7185; --err-bg: #4C0519; --shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+body[data-theme="dark"][data-tab-theme="0"] { --main:#34D399; --main-dark:#10B981; --main-light:#064E3B; --main-mid:#065F46; --bg-mesh:rgba(52,211,153,.10); }
+body[data-theme="dark"][data-tab-theme="1"] { --main:#A3E635; --main-dark:#84CC16; --main-light:#1A2E05; --main-mid:#365314; --bg-mesh:rgba(163,230,53,.10); }
+body[data-theme="dark"][data-tab-theme="2"] { --main:#2DD4BF; --main-dark:#14B8A6; --main-light:#042F2E; --main-mid:#115E59; --bg-mesh:rgba(45,212,191,.10); }
+body[data-theme="dark"][data-tab-theme="3"] { --main:#38BDF8; --main-dark:#0EA5E9; --main-light:#082F49; --main-mid:#075985; --bg-mesh:rgba(56,189,248,.10); }
+body[data-theme="dark"][data-tab-theme="4"] { --main:#FBBF24; --main-dark:#F59E0B; --main-light:#451A03; --main-mid:#78350F; --bg-mesh:rgba(251,191,36,.10); }
+body[data-theme="dark"][data-tab-theme="5"] { --main:#FB7185; --main-dark:#F43F5E; --main-light:#4C0519; --main-mid:#881337; --bg-mesh:rgba(251,113,133,.10); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 4%, var(--bg-mesh) 0%, transparent 42%),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.06) 0%, transparent 36%),
+    radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Scroll Progress Strip */
+#scrollProg {
+  position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+  background: linear-gradient(90deg, var(--main), var(--main-mid));
+  z-index: 999; transition: width 0.08s linear, background 0.25s ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Glassmorphic Header */
+header {
+  position: sticky; top: 0; z-index: 120;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 0 8px;
+  box-shadow: 0 4px 18px -6px rgba(15, 36, 29, 0.07);
+}
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.brand h1 {
+  font-size: clamp(1rem, 3.2vw, 1.24rem); font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 10%, var(--main) 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  padding: 8px 13px; min-height: 38px; border-radius: 11px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  touch-action: manipulation;
+}
+.btn:hover { border-color: var(--main); color: var(--main); background: var(--main-light); }
+.btn:active { transform: scale(0.97); }
+.btn-main {
+  background: linear-gradient(135deg, var(--main), var(--main-dark));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--main) 45%, transparent);
+}
+.btn-main:hover { color: #fff; filter: brightness(1.06); background: linear-gradient(135deg, var(--main), var(--main-dark)); }
+
+/* Multi-color Per-Tab Pill Bar */
+.tabs {
+  display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  white-space: nowrap; scroll-snap-align: start;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1); touch-action: manipulation;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.tab-btn[data-ti="0"] .tab-dot { background: #059669; }
+.tab-btn[data-ti="1"] .tab-dot { background: #65A30D; }
+.tab-btn[data-ti="2"] .tab-dot { background: #0D9488; }
+.tab-btn[data-ti="3"] .tab-dot { background: #0284C7; }
+.tab-btn[data-ti="4"] .tab-dot { background: #D97706; }
+.tab-btn[data-ti="5"] .tab-dot { background: #E11D48; }
+
+.tab-btn[data-ti="0"].active { background: linear-gradient(135deg,#059669,#10B981); color:#fff; border-color:#059669; box-shadow:0 5px 14px -4px rgba(5,150,105,.55); }
+.tab-btn[data-ti="1"].active { background: linear-gradient(135deg,#4D7C0F,#65A30D); color:#fff; border-color:#4D7C0F; box-shadow:0 5px 14px -4px rgba(77,124,15,.55); }
+.tab-btn[data-ti="2"].active { background: linear-gradient(135deg,#0D9488,#14B8A6); color:#fff; border-color:#0D9488; box-shadow:0 5px 14px -4px rgba(13,148,136,.55); }
+.tab-btn[data-ti="3"].active { background: linear-gradient(135deg,#0284C7,#0EA5E9); color:#fff; border-color:#0284C7; box-shadow:0 5px 14px -4px rgba(2,132,199,.55); }
+.tab-btn[data-ti="4"].active { background: linear-gradient(135deg,#D97706,#F59E0B); color:#fff; border-color:#D97706; box-shadow:0 5px 14px -4px rgba(217,119,6,.55); }
+.tab-btn[data-ti="5"].active { background: linear-gradient(135deg,#E11D48,#F43F5E); color:#fff; border-color:#E11D48; box-shadow:0 5px 14px -4px rgba(225,29,72,.55); }
+.tab-btn.active .tab-dot { background: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+
+/* Smart Study Toolkit Bar */
+.study-hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  box-shadow: var(--shadow);
+}
+.hud-search {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 11px;
+}
+.hud-search:focus-within { border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.hud-search input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 0.88rem; padding: 9px 0; outline: none;
+}
+.hud-pill {
+  font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+  background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.hud-pill.on { background: var(--main); color: #fff; border-color: var(--main); }
+
+main { padding-top: 6px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid var(--main);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); transition: border-color 0.25s ease;
+}
+.card h2 { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 14px 0 6px; color: var(--main); }
+.card h4 { font-size: 0.91rem; font-weight: 700; margin: 10px 0 4px; }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; background: var(--main-light); color: var(--main); border: 1px solid var(--main-mid); }
+.b-warn { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+
+/* Responsive Tables */
+.tbl-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.87rem; min-width: 480px; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: var(--main-light); color: var(--main-dark); font-weight: 700; }
+
+ul.clean { padding-left: 20px; margin: 6px 0; }
+ul.clean li { margin-bottom: 6px; font-size: 0.92rem; }
+.kw { font-weight: 700; color: var(--main); background: var(--main-light); padding: 1px 5px; border-radius: 5px; }
+body.cloze-on .kw { background: var(--main-mid); color: transparent; cursor: pointer; user-select: none; }
+body.cloze-on .kw.revealed { background: #FEF3C7; color: #92400E; }
+
+/* Question Cards */
+.q-box {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); position: relative; transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.q-box.is-starred { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-title { font-weight: 700; font-size: 0.95rem; line-height: 1.55; flex: 1; }
+.q-tools { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.q-mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.q-mini-btn:hover, .q-mini-btn.on { border-color: var(--main); background: var(--main-light); color: var(--main); }
+.q-mini-btn.star.on { border-color: #F59E0B; background: #FFFBEB; color: #D97706; }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+.opt-btn {
+  text-align: left; padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 0.9rem; cursor: pointer; line-height: 1.45;
+  transition: all 0.14s ease; touch-action: manipulation;
+}
+.opt-btn:hover { border-color: var(--main); background: var(--main-light); }
+.opt-btn.selected { border-color: var(--main); background: var(--main-light); color: var(--main-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--main-mid); }
+.opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); font-weight: 600; }
+
+.explain { margin-top: 10px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; background: var(--main-light); border-left: 4px solid var(--main); display: none; }
+.explain.show { display: block; }
+
+.passage { background: var(--main-light); border-left: 4px solid var(--main); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 0.9rem; font-style: italic; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px; border-bottom: 1px dashed var(--border); }
+.tf-row:last-child { border-bottom: none; }
+.tf-text { flex: 1 1 280px; font-size: 0.91rem; }
+.tf-btns { display: flex; gap: 7px; }
+.tf-btn { padding: 8px 16px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; touch-action: manipulation; }
+.tf-btn.sel { background: var(--main-light); border-color: var(--main); color: var(--main-dark); }
+.tf-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tf-btn.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+.blank-input { border: 1.5px solid var(--border); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 150px; max-width: 100%; margin: 3px 4px; }
+.blank-input:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px var(--main-light); }
+.blank-input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.blank-input.no { border-color: var(--err); background: var(--err-bg); }
+
+textarea.draft { width: 100%; min-height: 86px; padding: 11px 13px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.9rem; margin: 8px 0; resize: vertical; }
+.ans-box { display: none; background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 11px; padding: 13px 15px; margin-top: 9px; font-size: 0.9rem; }
+.ans-box.show { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+.callout { background: var(--main-light); border-left: 4px solid var(--main); padding: 11px 14px; border-radius: 0 11px 11px 0; margin: 8px 0; font-size: 0.9rem; }
+
+/* Flashcards */
+.fc { background: var(--card); border: 1.5px solid var(--border); border-left: 5px solid var(--main); border-radius: var(--radius); padding: 15px 17px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.16s; }
+.fc:hover { transform: translateY(-1px); border-color: var(--main); }
+.fc-q { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fc-a { display: none; margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text); }
+.fc.open { background: var(--main-light); }
+.fc.open .fc-a { display: block; }
+
+/* Fixed Bottom Mobile Action Dock */
+.mobile-dock {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--border);
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around; align-items: center; gap: 4px;
+  box-shadow: 0 -6px 24px rgba(15, 36, 29, 0.08);
+}
+.dock-btn {
+  flex: 1; max-width: 110px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 0.7rem; font-weight: 700; transition: all 0.15s; touch-action: manipulation;
+}
+.dock-btn span.ic { font-size: 1.15rem; line-height: 1; }
+.dock-btn:hover, .dock-btn.on { color: var(--main); background: var(--main-light); }
+
+/* Floating Timer & Focus-Card Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 300; background: rgba(15, 36, 29, 0.55);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  background: var(--card); border: 1.5px solid var(--border); border-top: 5px solid var(--main);
+  border-radius: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 800;
+  text-align: center; color: var(--main); margin: 12px 0; letter-spacing: 2px;
+}
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 11px; }
+  header { padding: 10px 0 6px; }
+  .brand p { display: none; }
+  .controls .btn { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+  .card { padding: 14px 14px; border-radius: 14px; }
+  .q-box { padding: 14px 13px; border-radius: 14px; }
+  .opts { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-btns { justify-content: flex-end; }
+  .blank-input { width: 100%; margin: 4px 0; }
+}
+
+</style>
+</head>
+<body data-theme="light" data-tab-theme="0">
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <div class="brand">
+          <h1>Ôn Kiểm Tra Miệng — Vật Lí 11 KNTT (Full Chương 2 Sóng & Đầu Chương 3 Điện Trường)</h1>
+          <p>Lý thuyết + 30 Flashcard KT Miệng + 32 TN + 4 Đúng/Sai (16 ý)</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btnCloze" onclick="toggleCloze()">Che từ khóa: TẮT</button>
+          <button class="btn" onclick="toggleTheme()">🌿 Sáng / Tối</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar"></div>
+    </div>
+  </header>
+  <main class="wrap">
+<section class="panel active" id="ly-notes">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Toàn Bộ Lý Thuyết &amp; Công Thức TX Cuối HK1 — Vật Lí 11 KNTT (Chương 2 Sóng &amp; Đầu Chương 3 Điện Trường)</h2>
+      <button class="btn btn-main" onclick="toggleCloze()">Bật / Tắt Che Từ Khóa</button>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>CHƯƠNG 2: SÓNG (Bài 8 → Bài 15)</h2>
+      <ul class="clean">
+        <li><strong>Bài 8 — Mô tả sóng:</strong> Sóng là dao động lan truyền trong không gian; quá trình truyền sóng là quá trình <span class="kw">truyền năng lượng</span> (phần tử môi trường chỉ dao động tại chỗ, không truyền đi).
+          <br>• Biên độ A, Chu kì T, Tần số f = 1/T (chỉ phụ thuộc nguồn sóng).
+          <br>• <strong>Bước sóng λ:</strong> Quãng đường sóng truyền trong 1 chu kì, hoặc khoảng cách ngắn nhất giữa 2 điểm dao động <span class="kw">cùng pha</span> trên cùng phương truyền: <span class="kw mono">λ = v·T = v / f</span>.
+          <br>• Cường độ sóng: <span class="kw mono">I = E / (S·Δt) = P / S</span> (đơn vị: <span class="kw">W/m²</span>).</li>
+        <li><strong>Bài 9 — Sóng ngang &amp; Sóng dọc:</strong>
+          <br>• <strong>Sóng ngang:</strong> Phương dao động <span class="kw">vuông góc</span> phương truyền sóng; truyền trong <span class="kw">chất rắn và bề mặt chất lỏng</span>.
+          <br>• <strong>Sóng dọc:</strong> Phương dao động <span class="kw">trùng</span> phương truyền sóng; truyền trong <span class="kw">rắn, lỏng, khí</span> (VD: sóng âm).</li>
+        <li><strong>Bài 10 — Sóng âm:</strong> Âm nghe được: <span class="kw">16 Hz – 20 000 Hz</span>; Hạ âm (&lt; 16 Hz); Siêu âm (&gt; 20 000 Hz). Độ cao gắn với <span class="kw">tần số f</span>; Độ to gắn với <span class="kw">biên độ/cường độ âm</span>.</li>
+        <li><strong>Bài 11 — Sóng điện từ:</strong> Là sóng <span class="kw">ngang</span>, truyền được trong <span class="kw">chân không</span> với tốc độ <span class="kw mono">c = 3×10⁸ m/s</span>.
+          <br>• Thang sóng ĐT (λ giảm dần, f tăng dần): <span class="kw">Sóng vô tuyến → Hồng ngoại → Ánh sáng nhìn thấy (0,38–0,76 μm) → Tử ngoại → Tia X → Tia Gamma</span>.</li>
+        <li><strong>Bài 12 — Giao thoa sóng:</strong>
+          <br>• Điều kiện 2 nguồn kết hợp: <span class="kw">cùng phương, cùng tần số, độ lệch pha không đổi</span>.
+          <br>• 2 nguồn cùng pha: Cực đại <span class="kw mono">d₂ - d₁ = kλ</span>; Cực tiểu <span class="kw mono">d₂ - d₁ = (k + 0,5)λ</span>.
+          <br>• Giao thoa ánh sáng Young: Khoảng vân <span class="kw mono">i = λ·D / a</span>; Vân sáng <span class="mono">x = k·i</span>; Vân tối <span class="mono">x = (k + 0,5)·i</span>.</li>
+        <li><strong>Bài 13 — Sóng dừng:</strong> Giao thoa giữa <span class="kw">sóng tới và sóng phản xạ</span> trên cùng phương.
+          <br>• Khoảng cách 2 nút (hoặc 2 bụng) liên tiếp: <span class="kw mono">λ/2</span>; Nút đến bụng gần nhất: <span class="kw mono">λ/4</span>.
+          <br>• 2 đầu cố định: <span class="kw mono">L = k·(λ/2)</span> (k bụng, k+1 nút).
+          <br>• 1 đầu cố định, 1 đầu tự do: <span class="kw mono">L = (2k+1)·(λ/4)</span> (k+1 bụng, k+1 nút).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>CHƯƠNG 3: ĐIỆN TRƯỜNG (Bài 16 → Bài 18)</h2>
+      <ul class="clean">
+        <li><strong>Bài 16 — Định luật Coulomb:</strong>
+          <br>• Điện tích nguyên tố: <span class="kw mono">e = 1,6×10⁻¹⁹ C</span>. Nhiễm điện: cọ xát, tiếp xúc, hưởng ứng.
+          <br>• Công thức: <span class="kw mono">F = k·|q₁q₂| / (ε·r²)</span> với <span class="kw mono">k = 9×10⁹ N·m²/C²</span>.
+          <br>• Hằng số điện môi <span class="mono">ε ≥ 1</span> (chân không ε = 1): đặt trong điện môi lực giảm ε lần.</li>
+        <li><strong>Bài 17 — Khái niệm điện trường:</strong>
+          <br>• Cường độ điện trường: <span class="kw mono">E = F / |q|</span> (đơn vị: <span class="kw">V/m</span>). Không phụ thuộc điện tích thử q.
+          <br>• Điện tích điểm Q: <span class="kw mono">E = k·|Q| / (ε·r²)</span>.
+          <br>• Chiều của <span class="mono">E⃗</span>: Q &gt; 0 hướng <span class="kw">ra xa Q</span>; Q &lt; 0 hướng <span class="kw">vào Q</span>.
+          <br>• Lực điện: <span class="kw mono">F⃗ = q·E⃗</span> (q &gt; 0 cùng chiều E⃗; q &lt; 0 ngược chiều E⃗).
+          <br>• Nguyên lí chồng chất: <span class="mono">E⃗ = E⃗₁ + E⃗₂ + ...</span>
+          <br>• Đường sức điện: Không cắt nhau; đi ra từ điện tích <span class="kw">dương</span>, đi vào điện tích <span class="kw">âm</span>; nơi E mạnh đường sức <span class="kw">dày</span>.</li>
+        <li><strong>Bài 18 — Điện trường đều:</strong>
+          <br>• Có vectơ <span class="mono">E⃗</span> như nhau tại mọi điểm; đường sức là các đường thẳng <span class="kw">song song, cách đều</span>.
+          <br>• Liên hệ U và d: <span class="kw mono">E = U / d</span>.
+          <br>• Điện tích bay vuông góc vào điện trường đều có quỹ đạo là <span class="kw">nhánh parabol</span> (tương tự vật ném ngang).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="ly-fc">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="renderLyFc('all')">Tất cả 30 câu KT Miệng</button>
+      <button class="btn" onclick="renderLyFc('C2')">Chương 2: Sóng (20 câu)</button>
+      <button class="btn" onclick="renderLyFc('C3')">Chương 3: Điện trường (10 câu)</button>
+      <button class="btn" onclick="toggleAllFc('lyFcList')">Mở / Đóng Tất Cả</button>
+    </div>
+  </div>
+  <div id="lyFcList"></div>
+</section>
+
+<section class="panel" id="ly-mcq">
+  <div class="card">
+    <div class="filter-bar">
+      <button class="btn btn-main" onclick="gradeLyMcq()">Chấm Điểm 32 Câu TN</button>
+      <button class="btn" onclick="renderLyMcq()">Làm Lại</button>
+      <span id="lyScore" style="font-weight:800;color:var(--ok);margin-left:auto;"></span>
+    </div>
+  </div>
+  <div id="lyMcqList"></div>
+</section>
+
+<section class="panel" id="ly-tf">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>Đúng / Sai — 4 Câu (= 16 Ý)</h2>
+      <div><button class="btn btn-main" onclick="gradeLyTf()">Chấm Điểm</button><button class="btn" onclick="resetLyTf()">Làm Lại</button></div>
+    </div>
+    <p id="lyTfScore" style="margin-top:6px;font-weight:700;color:var(--ok);font-size:0.88rem;"></p>
+  </div>
+  <div id="lyTfList"></div>
+</section>
+</main>
+<script>
+const TABS = [{id:'ly-notes',label:'1. Lý Thuyết & Công Thức (B8–18)'},{id:'ly-fc',label:'2. 50 Flashcard KT Miệng'},{id:'ly-mcq',label:'3. Trắc Nghiệm (124 câu + VietJack)'},{id:'ly-tf',label:'4. Đúng / Sai (10 câu • 40 ý)'}];
+let activeTab = TABS[0].id;
+function renderTabs() {
+  document.getElementById('tabsBar').innerHTML = TABS.map(t =>
+    `<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderTabs();
+}
+function toggleTheme() {
+  const b = document.body;
+  b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+function toggleCloze() {
+  const on = document.body.classList.toggle('cloze-on');
+  document.getElementById('btnCloze').textContent = 'Che từ khóa: ' + (on ? 'BẬT' : 'TẮT');
+  if (!on) document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+}
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('kw') && document.body.classList.contains('cloze-on')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+function toggleAllFc(id){
+  const cards=document.querySelectorAll('#'+id+' .fc-card');
+  const anyClosed=[...cards].some(c=>!c.classList.contains('open'));
+  cards.forEach(c=>c.classList.toggle('open',anyClosed));
+}
+const LY_MCQ = [{"u": "B8", "q": "Quá trình truyền sóng là quá trình truyền đi đại lượng nào?", "o": ["Năng lượng (và pha dao động).", "Các phần tử vật chất của môi trường.", "Khối lượng của nguồn sóng.", "Biên độ tăng dần theo khoảng cách."], "a": 0, "e": "Phần tử môi trường chỉ dao động quanh VTCB, sóng truyền năng lượng."}, {"u": "B8", "q": "Công thức liên hệ đúng giữa bước sóng λ, tốc độ truyền sóng v và tần số f là:", "o": ["λ = v·f.", "λ = v / f.", "λ = f / v.", "λ = 2πv / f."], "a": 1, "e": "λ = vT = v/f."}, {"u": "B8", "q": "Đơn vị của cường độ sóng I = P/S trong hệ SI là:", "o": ["J/s.", "N/m².", "W/m².", "Hz."], "a": 2, "e": "P (W) chia S (m²) = W/m²."}, {"u": "B8", "q": "Một sóng cơ có tần số 20 Hz, tốc độ truyền sóng 4 m/s. Bước sóng bằng bao nhiêu?", "o": ["80 m.", "5 m.", "0,5 m.", "0,2 m."], "a": 3, "e": "λ = v/f = 4/20 = 0,2 m."}, {"u": "B9", "q": "Sóng ngang là sóng có phương dao động của các phần tử môi trường:", "o": ["Vuông góc với phương truyền sóng.", "Trùng với phương truyền sóng.", "Hợp góc 45° với phương truyền sóng.", "Luôn nằm theo phương thẳng đứng."], "a": 0, "e": "Định nghĩa sóng ngang."}, {"u": "B9", "q": "Sóng ngang cơ học truyền được trong những môi trường nào?", "o": ["Rắn, lỏng và khí.", "Chất rắn và bề mặt chất lỏng.", "Chỉ trong chất khí.", "Chân không và chất khí."], "a": 1, "e": "Sóng ngang cơ học chỉ truyền trong rắn và bề mặt lỏng."}, {"u": "B9", "q": "Sóng âm trong không khí là loại sóng nào?", "o": ["Sóng ngang.", "Sóng điện từ.", "Sóng dọc.", "Sóng dừng."], "a": 2, "e": "Trong không khí chỉ truyền được sóng dọc."}, {"u": "B10", "q": "Dải tần số âm thanh mà tai người bình thường nghe được là:", "o": ["Dưới 16 Hz.", "Trên 20 000 Hz.", "Từ 100 Hz đến 1 000 Hz.", "Từ 16 Hz đến 20 000 Hz."], "a": 3, "e": "Âm nghe được: 16 Hz – 20 kHz."}, {"u": "B11", "q": "Sóng điện từ có đặc điểm nào sau đây?", "o": ["Là sóng ngang và truyền được trong chân không với tốc độ c = 3×10⁸ m/s.", "Là sóng dọc, không truyền được trong chân không.", "Chỉ truyền được trong kim loại.", "Có tốc độ trong chân không bằng 340 m/s."], "a": 0, "e": "Sóng điện từ là sóng ngang, truyền được trong chân không c = 3×10⁸ m/s."}, {"u": "B11", "q": "Trong thang sóng điện từ, bức xạ nào có bước sóng DÀI nhất?", "o": ["Tia gamma.", "Sóng vô tuyến.", "Tia X.", "Ánh sáng tím."], "a": 1, "e": "Vô tuyến > Hồng ngoại > Nhìn thấy > Tử ngoại > Tia X > Gamma."}, {"u": "B11", "q": "Tia nào sau đây được ứng dụng trong điều khiển từ xa (remote) tivi và máy ảnh nhiệt?", "o": ["Tia X.", "Tia tử ngoại.", "Tia hồng ngoại.", "Tia gamma."], "a": 2, "e": "Tia hồng ngoại có tác dụng nhiệt mạnh, dùng cho remote."}, {"u": "B11", "q": "Ánh sáng nhìn thấy có bước sóng nằm trong khoảng nào?", "o": ["0,01 nm – 10 nm.", "1 mm – 100 m.", "10 nm – 380 nm.", "0,38 μm – 0,76 μm."], "a": 3, "e": "Đỏ 0,76 μm đến Tím 0,38 μm."}, {"u": "B12", "q": "Hai nguồn sóng kết hợp là hai nguồn dao động:", "o": ["Cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian.", "Khác tần số nhưng cùng biên độ.", "Cùng biên độ nhưng ngược chiều truyền.", "Đặt cách nhau đúng 1 bước sóng."], "a": 0, "e": "Định nghĩa 2 nguồn kết hợp."}, {"u": "B12", "q": "Trong giao thoa sóng cơ với 2 nguồn cùng pha, điều kiện để điểm M có biên độ CỰC ĐẠI là:", "o": ["d₂ - d₁ = (k + 0,5)λ.", "d₂ - d₁ = kλ.", "d₂ + d₁ = kλ.", "d₂ - d₁ = kλ/4."], "a": 1, "e": "Cùng pha: cực đại d₂ - d₁ = kλ."}, {"u": "B12", "q": "Trong thí nghiệm Young về giao thoa ánh sáng, công thức tính khoảng vân i là:", "o": ["i = λa / D.", "i = aD / λ.", "i = λD / a.", "i = 2λD / a."], "a": 2, "e": "i = λD / a."}, {"u": "B12", "q": "Thí nghiệm Young có a = 1 mm, D = 2 m, λ = 0,6 μm. Khoảng vân i bằng:", "o": ["0,3 mm.", "0,6 mm.", "2,4 mm.", "1,2 mm."], "a": 3, "e": "i = (0,6×2)/1 = 1,2 mm."}, {"u": "B13", "q": "Trên sợi dây có sóng dừng, khoảng cách giữa hai nút sóng liên tiếp bằng:", "o": ["λ/2.", "λ.", "λ/4.", "2λ."], "a": 0, "e": "2 nút liên tiếp hoặc 2 bụng liên tiếp cách nhau λ/2."}, {"u": "B13", "q": "Khoảng cách ngắn nhất giữa một nút sóng và một bụng sóng trong sóng dừng là:", "o": ["λ/2.", "λ/4.", "λ.", "3λ/4."], "a": 1, "e": "Nút đến bụng gần nhất là λ/4."}, {"u": "B13", "q": "Điều kiện để có sóng dừng trên dây chiều dài L có HAI ĐẦU CỐ ĐỊNH là:", "o": ["L = (2k+1)λ/4.", "L = kλ/4.", "L = kλ/2.", "L = (k+0,5)λ."], "a": 2, "e": "2 đầu cố định: L = kλ/2."}, {"u": "B13", "q": "Dây dài 80 cm hai đầu cố định có sóng dừng với 4 bụng sóng. Bước sóng trên dây là:", "o": ["20 cm.", "10 cm.", "80 cm.", "40 cm."], "a": 3, "e": "80 = 4·(λ/2) ⇒ λ = 40 cm."}, {"u": "B13", "q": "Điều kiện để có sóng dừng trên dây dài L với MỘT ĐẦU CỐ ĐỊNH, MỘT ĐẦU TỰ DO là:", "o": ["L = (2k + 1)λ/4.", "L = kλ/2.", "L = kλ.", "L = 2kλ."], "a": 0, "e": "1 cố định – 1 tự do: L = (2k+1)λ/4."}, {"u": "B13", "q": "Sóng dừng trên dây 2 đầu cố định có 5 bụng sóng. Số nút sóng trên dây (kể cả 2 đầu) là:", "o": ["5 nút.", "6 nút.", "4 nút.", "10 nút."], "a": 1, "e": "Số nút = k + 1 = 5 + 1 = 6 nút."}, {"u": "B15", "q": "Trong thực hành đo tốc độ truyền âm bằng ống cộng hưởng có 1 đầu kín (pít-tông) và 1 đầu hở, khoảng cách giữa 2 vị trí liên tiếp nghe âm to nhất là:", "o": ["λ.", "λ/4.", "λ/2.", "2λ."], "a": 2, "e": "Hai vị trí cộng hưởng liên tiếp cách nhau Δl = λ/2."}, {"u": "B16", "q": "Nếu tăng khoảng cách giữa hai điện tích điểm lên 3 lần (giữ nguyên q₁, q₂) thì lực tương tác Coulomb sẽ:", "o": ["Tăng 3 lần.", "Tăng 9 lần.", "Giảm 3 lần.", "Giảm 9 lần."], "a": 3, "e": "F tỉ lệ nghịch với r² ⇒ r tăng 3 thì F giảm 9 lần."}, {"u": "B16", "q": "Đặt hai điện tích điểm trong môi trường điện môi có hằng số điện môi ε = 4 thì lực Coulomb so với trong chân không sẽ:", "o": ["Giảm 4 lần.", "Tăng 4 lần.", "Giảm 2 lần.", "Không đổi."], "a": 0, "e": "F = F₀ / ε ⇒ giảm 4 lần."}, {"u": "B17", "q": "Đơn vị đo cường độ điện trường E trong hệ SI là:", "o": ["N·m.", "V/m (hoặc N/C).", "C/m.", "J/C."], "a": 1, "e": "E = U/d = F/|q| ⇒ V/m hoặc N/C."}, {"u": "B17", "q": "Vectơ cường độ điện trường E⃗ do một điện tích điểm ÂM (Q < 0) gây ra tại điểm M có chiều:", "o": ["Hướng ra xa Q.", "Vuông góc với đường nối QM.", "Hướng vào Q.", "Trùng phương ngang."], "a": 2, "e": "Q > 0 hướng ra xa; Q < 0 hướng vào Q."}, {"u": "B17", "q": "Đặt điện tích âm (q < 0) trong điện trường có vectơ E⃗ thì lực điện tác dụng lên q:", "o": ["Cùng phương, cùng chiều với E⃗.", "Vuông góc với E⃗.", "Bằng không.", "Cùng phương, ngược chiều với E⃗."], "a": 3, "e": "F⃗ = qE⃗ ⇒ q < 0 ngược chiều E⃗."}, {"u": "B17", "q": "Cường độ điện trường E tại một điểm KHÔNG phụ thuộc vào yếu tố nào sau đây?", "o": ["Độ lớn điện tích thử q đặt tại điểm đó.", "Độ lớn điện tích nguồn Q.", "Khoảng cách r từ Q đến điểm đó.", "Hằng số điện môi ε."], "a": 0, "e": "E đặc trưng cho điện trường, không phụ thuộc điện tích thử q."}, {"u": "B18", "q": "Giữa hai bản kim loại phẳng song song cách nhau d = 2 cm có hiệu điện thế U = 100 V. Cường độ điện trường đều giữa 2 bản là:", "o": ["50 V/m.", "5000 V/m.", "200 V/m.", "2000 V/m."], "a": 1, "e": "E = U/d = 100 / 0,02 = 5000 V/m."}, {"u": "B18", "q": "Đường sức của điện trường đều có đặc điểm nào?", "o": ["Là các đường cong khép kín.", "Xuất phát từ bản âm đến bản dương.", "Là các đường thẳng song song và cách đều nhau.", "Cắt nhau tại tâm điện trường."], "a": 2, "e": "Điện trường đều: đường sức thẳng, song song, cách đều."}, {"u": "B18", "q": "Một electron bay vào điện trường đều theo phương vuông góc với đường sức điện sẽ chuyển động theo quỹ đạo hình gì?", "o": ["Đường tròn.", "Đường thẳng đều.", "Đường elip.", "Một nhánh parabol."], "a": 3, "e": "Tương tự bài toán ném ngang → nhánh parabol."}, {"u": "B8", "q": "[VietJack B8] Nhận xét nào sau đây là đúng nhất?", "o": ["Tốc độ truyền sóng v là tốc độ lan truyền dao động trong môi trường.", "Bước sóng λ là quãng đường mà sóng truyền được trong một chu kì.", "Đối với mỗi môi trường, tốc độ truyền sóng v có một giá trị không đổi.", "Cả A, B và C đều đúng."], "a": 3, "e": "Đáp án đúng: D (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Một nguồn phát sóng cơ dao động theo phương trình . Biết dao động tại hai điểm gần nhau nhất trên cùng một phương truyền sóng cách nhau 0,5 m có độ lệch pha là π 3 . Tốc độ truyền sóng đó là", "o": ["3 m.", "12 m.", "9 m.", "6 m."], "a": 3, "e": "Đáp án đúng: B (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Sóng cơ học là", "o": ["là một dạng chuyển động đặc biệt của môi trường.", "sự lan truyền vật chất theo thời gian.", "sự truyền chuyển động của các phần tử trong một môi trường.", "dao động cơ lan truyền trong một môi trường."], "a": 3, "e": "Đáp án đúng: A (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Trong môi trường đàn hồi có một sóng cơ có tần số 10 Hz, tốc độ truyền sóng là 40 cm/s. Hai điểm M và N trên phương truyền sóng dao động cùng pha nhau, giữa chúng chỉ có 2 điểm khác dao động ngược pha với M. Khoảng cách MN là", "o": ["6 cm.", "8 cm.", "11 cm.", "23 cm."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Tốc độ truyền sóng trong một môi trường đồng tính và đẳng hướng phụ thuộc vào", "o": ["bản chất môi trường.", "bản chất và nhiệt độ của môi trường.", "biên độ sóng.", "nhiệt độ môi trường."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Một sóng có tần số góc 110 rad/s truyền qua hai điểm M và N trên phương truyền sóng cách nhau gần nhất 0,45 m sao cho khi M qua vị trí cân bằng thì N ở vị trí có tốc độ dao động bằng 0. Tốc độ truyền sóng là", "o": ["30,8 m/s.", "34,7 m/s.", "40,2 m/s.", "31,5 m/s."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 8)."}, {"u": "B8", "q": "[VietJack B8] Một sóng ngang có tần số 100 Hz truyền trên một sợi dây nằm ngang với tốc độ 60 m/s, qua điểm M rồi đến điểm N cách nhau 7,95 m. Tại một thời điểm nào đó M có li độ âm và đang chuyển động đi lên thì điểm N đang có li độ", "o": ["dương và đang đi lên.", "dương và đang đi xuống.", "âm và đang đi lên.", "âm và đang đi xuống."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 8)."}, {"u": "B9", "q": "[VietJack B9] Sóng dọc là", "o": ["sóng truyền dọc theo một sợi dây.", "sóng trong đó phương dao động (của các phần tử của môi trường) trùng với phương truyền.", "sóng truyền theo trục tung của trục tọa độ.", "sóng trong đó các phần tử của môi trường dao động theo phương vuông góc với phương truyền sóng."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Một cái còi phát sóng âm có tần số 1000 Hz chuyển động đi ra xa một người đứng bên đường về phía vách đá với tốc độ 10 m/s. Lấy tốc độ âm trong không khí là 330 m/s. Tần số của âm người đó nghe trực tiếp từ cái còi là", "o": ["598,1 Hz.", "970,6 Hz.", "785,9 Hz.", "992,1 Hz."], "a": 1, "e": "Đáp án đúng: A (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Sóng dọc truyền được trong các môi trường", "o": ["rắn và lỏng.", "lỏng và khí.", "rắn, lỏng, khí và chân không.", "rắn, lỏng và khí."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Chọn câu đúng . Siêu âm là âm", "o": ["có tần số vô cùng nhỏ.", "có tần số trên 20 000 Hz.", "truyền trong mọi môi trường nhanh hơn âm.", "có cường lớn."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Một lá thép dao động với chu kì T = 80 (ms)thì có tần số bằng", "o": ["10 Hz.", "17,2 Hz.", "15 Hz.", "12,5Hz."], "a": 3, "e": "Đáp án đúng: B (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Tốc độ truyền sóng âm không phụ thuộc vào", "o": ["nhiệt độ của môi trường.", "không gian rộng hẹp của môi trường.", "khối lượng riêng của môi trường.", "tính đàn hồi của môi trường."], "a": 1, "e": "Đáp án đúng: A (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Một lá thép mỏng, một đầu giữ cố định, đầu còn lại được kích thích để dao động với chu kì bằng 0,05s. Âm do lá thép phát ra là", "o": ["truyền được trong chân không", "hạ âm", "siêu âm", "âm nghe được"], "a": 3, "e": "Đáp án đúng: A (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Một âm có tần số xác định lần lượt truyền trong nhôm, nước, không khí với tốc độ tương ứng là v 1 , v 2, v 3 . Nhận định nào sau đây là đúng?", "o": ["v 2 > v 1 > v 3", "v 1 > v 2 > v 3", "v 3 > v 1 > v 2", "v 1 > v 3 > v 2"], "a": 1, "e": "Đáp án đúng: A (VietJack Bài 9)."}, {"u": "B9", "q": "[VietJack B9] Một sóng âm truyền trong không khí với tốc độ 340 m/s và bước sóng 34 cm. Tần số của sóng này là", "o": ["100 Hz", "200 Hz", "1000 Hz", "2000 Hz"], "a": 2, "e": "Đáp án đúng: B (VietJack Bài 9)."}, {"u": "B11", "q": "[VietJack B11] Một sóng điện từ có tần số 60 GHz thì có bước sóng trong chân không là", "o": ["5 cm.", "5 mm.", "500 μm.", "50 μm."], "a": 1, "e": "Đáp án đúng: A (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Tác dụng nổi bật của tia hồng ngoại là tác dụng", "o": ["quang điện.", "thắp sáng.", "hóa học (làm đen phim ảnh).", "nhiệt."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Trong công nghiệp cơ khí, dựa vào tính chất nào sau đây của tia tử ngoại mà người ta dò tìm vết nứt trên bề mặt kim loại:", "o": ["Kích thích nhiều phản ứng hóa học.", "Tác dụng lên phim ảnh.", "Kích thích phát quang nhiều chất.", "Làm ion hóa không khí và nhiều chất khác."], "a": 2, "e": "Đáp án đúng: B (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Tia tử ngoại không có tính chất nào sau đây ?", "o": ["Quang điện.", "Thắp sáng.", "Kích thích sự phát quang.", "Sinh lí."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Trong các máy lọc nước RO ở các hộ gia đình hiện nay, bức xạ được sử dụng để tiêu diệt hoặc làm biến dạng hoàn toàn vi khuẩn là", "o": ["tia hồng ngoại.", "tia tử ngoại.", "ánh sáng nhìn thấy.", "sóng vô tuyến."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Cơ thể con người ở nhiệt độ khoảng 37 0 C phát ra những bức xạ nào sau đây ?", "o": ["Tia X.", "Bức xạ nhìn thấy.", "Tia tử ngoại.", "Tia hồng ngoại."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Tại sao người thợ hàn hồ quang phải cần “mặt nạ” che mặt, mỗi khi cho phóng hồ quang?", "o": ["Bức xạ phát ra từ hồ quang điện lúc hàn điện chứa rất nhiều tia tử ngoại có thể làm ion hóa không khí xung quanh thợ hàn.", "Bức xạ phát ra từ hồ quang điện lúc hàn điện chứa rất nhiều tia hồng ngoại có thể làm nóng cơ thể.", "Bức xạ phát ra từ hồ quang điện lúc hàn điện chứa rất nhiều tia tử ngoại có thể làm hỏng giác mạc của mắt và gây ung thư da.", "Bức xạ phát ra từ hồ quang điện lúc hàn điện chứa rất nhiều tia hồng ngoại có thể kích thích các phản ứng hóa học không có ích trong cơ thể con người."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Tia hồng ngoại và tia tử ngoại có tính chất chung nào sau đây:", "o": ["dùng trong y học điều trị còi xương", "truyền được trong chân không", "dùng trong công nghiệp và đời sống để sấy, sưởi", "gây ra phản ứng quang hợp"], "a": 1, "e": "Đáp án đúng: A (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Phát biểu nào sau đây là sai khi nói về sóng điện từ?", "o": ["Sóng điện từ là sóng ngang.", "Khi sóng điện từ lan truyền, vectơ cường độ điện trường luôn vuông góc với vectơ cảm ứng từ.", "Khi sóng điện từ lan truyền, vectơ cường độ điện trường luôn cùng phương với vectơ cảm ứng từ.", "Sóng điện từ lan truyền được trong chân không."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 11)."}, {"u": "B11", "q": "[VietJack B11] Bước sóng của bức xạ da cam trong chân không là 600 nm thì tần số của bức xạ đó là", "o": ["5.10 12 Hz.", "5.10 13 Hz.", "5.10 14 Hz.", "5.10 15 Hz."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 11)."}, {"u": "B12", "q": "[VietJack B12] Ở mặt nước có hai nguồn sóng dao động theo phương vuông góc với mặt nước, có cùng phương trình u = Acosωt. Trong miền gặp nhau của hai sóng, những điểm mà ở đó các phần tử nước dao động với biên độ cực đại sẽ có hiệu đường đi của sóng từ hai nguồn đến đó bằng", "o": ["một số lẻ lần bước sóng.", "một số lẻ lần nửa bước sóng.", "một số nguyên lần bước sóng.", "một số nguyên lần nửa bước sóng."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trên mặt nước, hai nguồn kết hợp A, B dao động cùng phương trình: x = 0,4cos(40πt) cm. Tại một điểm M trên mặt nước cách các nguồn A, B những khoảng lần lượt là 14 cm và 20 cm, luôn đứng yên. Giữa M và đường trung trực của AB có hai dãy cực đại khác. Tốc độ truyền sóng là", "o": ["30 cm/s", "37 cm/s", "48 cm/s", "41 cm/s"], "a": 2, "e": "Đáp án đúng: D (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong một thí nghiệm về giao thoa sóng trên mặt nước, hai nguồn kết hợp A, B dao động cùng pha, cùng tần số f = 32 Hz. Tại một điểm M trên mặt nước cách các nguồn A, B những khoảng d 1 = 28 cm, d 2 = 23,5 cm; sóng có biên độ cực đại. Giữa M và đường trung trực AB có 1 dãy cực đại khác. Tốc độ truyền sóng trên mặt nước là", "o": ["32 cm/s.", "64 cm/s.", "91 cm/s.", "72 cm/s."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong một thí nghiệm tạo vân giao thoa trên mặt nước, người ta dùng hai nguồn dao động đồng pha có tần số 50 Hz và đo được khoảng cách giữa hai vân cực tiểu liên tiếp nằm trên đường nối liền hai tâm dao động là 2 mm. Bước sóng và tốc độ truyền sóng có giá trị là", "o": ["4 mm; 100 mm/s.", "2 mm; 200 mm/s.", "4 mm; 200 mm/s.", "2 mm; 100 mm/s."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Hai nguồn phát sóng S 1 , S 2 trên mặt chất lỏng dao động theo phương vuông góc với bề mặt chất lỏng với cùng tần số 50 Hz và cùng pha ban đầu, coi biên độ sóng không đổi. Trên đoạn thẳng S 1 S 2 , ta thấy hai điểm cách nhau 9 cm dao động với biên độ cực đại. Biết tốc độ truyền sóng trên mặt chất lỏng có giá trị 1,5 m / s < v < 2,25 m / s . Tốc độ truyền sóng là", "o": ["1,5 m/s.", "1,6 m/s.", "1,7 m/s.", "1,8 m/s."], "a": 3, "e": "Đáp án đúng: D (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong một thí nghiệm I – âng về giao thoa ánh sáng, bước sóng ánh sáng đơn sắc là 600 nm, khoảng cách giữa hai khe hẹp là 1 mm. Khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là 2 m. Khoảng vân quan sát được trên màn có giá trị bằng", "o": ["0,3 mm.", "1,5 mm.", "0,9 mm.", "1,2 mm."], "a": 3, "e": "Đáp án đúng: A (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong thí nghiệm I-âng về giao thoa ánh sáng, các khe sáng được chiếu bằng ánh sáng đơn sắc. Khoảng cách giữa hai khe là 2 mm, khoảng cách từ hai khe đến màn là 4 m. Khoảng cách giữa 5 vân sáng liên tiếp đo được là 4,8 mm. Toạ độ của vân sáng bậc 3 là", "o": ["± 9,6 mm.", "± 3,6 mm.", "± 4,8 mm.", "± 2,4 mm."], "a": 1, "e": "Đáp án đúng: C (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong thí nghiệm I-âng về giao thoa ánh sáng, biết a = 0,4 mm; D = 1,2 m nguồn S phát ra bức xạ đơn sắc có λ = 600 nm. Khoảng cách giữa 2 vân sáng liên tiếp trên màn là", "o": ["1,6 mm.", "1,2 mm.", "1,8 mm.", "1,4 mm."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Trong thí nghiệm I-âng về giao thoa ánh sáng, biết a = 5 mm, D = 2 m. Khoảng cách giữa 6 vân sáng liên tiếp là 1,5 mm. Bước sóng của ánh sáng đơn sắc là", "o": ["0,65 μm.", "0,71 μm.", "0,75 μm.", "0,69 μm."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 12)."}, {"u": "B12", "q": "[VietJack B12] Ánh sáng trên bề mặt rộng 7,2 mm của vùng giao thoa người ta đếm được 9 vân sáng (hai rìa là hai vân sáng). Tại vị trí cách vân trung tâm 14,4 mm là vân", "o": ["tối thứ 18.", "tối thứ 16.", "sáng bậc 16.", "sáng bậc 18."], "a": 2, "e": "Đáp án đúng: D (VietJack Bài 12)."}, {"u": "B13", "q": "[VietJack B13] Phát biểu nào sau đây không đúng khi nói về sóng dừng?", "o": ["Các điểm nằm trên một bụng thì dao động cùng pha.", "Điểm nút là điểm mà sóng tới và sóng phản xạ ngược pha.", "Điểm bụng là điểm mà sóng tới và sóng phản xạ cùng pha.", "Trong sóng dừng có sự truyền pha từ điểm này sang điểm khác."], "a": 3, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Chọn câu đúng . Tại điểm phản xạ thì sóng phản xạ", "o": ["cùng pha với sóng tới nếu vật cản là cố định.", "ngược pha với sóng tới nếu vật cản là cố định.", "luôn cùng pha với sóng tới.", "luôn ngược pha với sóng tới."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Sóng dừng là", "o": ["sóng được tạo thành giữa hai điểm cố định trong một môi trường.", "sóng được tạo thành do sự giao thoa giữa sóng tới và sóng phản xạ.", "sóng được tạo thành do sự giao thoa của hai sóng kết hợp, trên đường thẳng nối giữa hai tâm phát sóng.", "sóng được tạo thành do sự giao thoa giữa sóng tới và sóng phản xạ."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Sóng dừng trên một sợi dây đàn hồi hai đầu cố định. Hai điểm A và B trên dây cách nhau 1m là hai nút. Biết tần số sóng khoảng từ 300 Hz đến 450 Hz. Tốc độ truyền dao động là 320 m/s. Tần số của sóng trên dây là", "o": ["100 Hz.", "400 Hz.", "160 Hz.", "320 Hz."], "a": 3, "e": "Đáp án đúng: A (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Trên sợi dây đàn hồi AB đang có sóng dừng với hai đầu dây cố định, tần số thay đổi được, chiều dài dây không đổi, coi tốc độ truyền sóng luôn không đổi. Khi tần số bằng f thì trên dây có ba bụng sóng. Tăng tần số thêm 20 Hz thì trên dây có năm bụng sóng. Để trên dây có bảy bụng sóng thì cần tiếp tục tăng tần số thêm", "o": ["5 Hz.", "10 Hz.", "20 Hz.", "15 Hz."], "a": 2, "e": "Đáp án đúng: D (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Một sợi dây đàn hồi dài 30 cm có hai đầu cố định. Trên dây đang có sóng dừng. Biết sóng truyền trên dây với bước sóng 20 cm và biên độ dao động của điểm bụng là 2 cm. Số điểm trên dây mà phần tử tại đó dao động với biên độ 6 mm là", "o": ["5.", "8.", "7.", "6."], "a": 3, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Một sợi dây đàn hồi dài 1,2 m có hai đầu cố định. Trên dây đang có sóng dừng. Không kể hai đầu dây, trên dây còn quan sát được hai điểm mà phần tử dây tại đó đứng yên. Biết sóng truyền trên dây với tốc độ 8 m/s. Khoảng thời gian giữa hai lần liên tiếp sợi dây duỗi thẳng là", "o": ["0,025 s.", "0,05 s.", "0,07 s.", "0,09 s."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Một sợi dây dài 1m, hai đầu cố định và rung với hai bó sóng thì bước sóng của dao động là", "o": ["0,5 m.", "1,0 m.", "1,2 m.", "1,5 m."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Trên một sợi dây dài 90 cm có sóng dừng. Kể cả 2 nút ở hai đầu dây thì trên dây có 10 nút sóng. Biết tần số của sóng truyền trên dây là 200 Hz. Sóng truyền trên dây có tốc độ là", "o": ["25 m/s.", "40 m/s.", "57 m/s.", "68 m/s."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 13)."}, {"u": "B13", "q": "[VietJack B13] Một dây đàn dài 0,6 m hai đầu cố định dao động với một bụng độc nhất (ở giữa dây). Bước sóng có giá trị là", "o": ["0,5 m.", "1,2 m.", "1,0 m.", "1,8 m."], "a": 1, "e": "Đáp án đúng: C (VietJack Bài 13)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích trái dấu sẽ:", "o": ["không tương tác với nhau.", "đẩy nhau.", "hút nhau.", "vừa hút vừa đẩy nhau."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Chọn phát biểu sai ?", "o": ["Điện tích điểm là điện tích coi như tập trung tại một điểm.", "Có hai loại điện tích là điện tích dương và điện tích âm.", "Các điện tích cùng dấu thì đẩy nhau, trái dấu thì hút nhau.", "Khi hút nhau các điện tích sẽ dịch chuyển lại gần nhau"], "a": 3, "e": "Đáp án đúng: D (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Nhận xét nào sau đây là đúng khi nói về điện môi?", "o": ["Điện môi là môi trường dẫn điện. Hằng số điện môi của chân không bằng 1.", "Hằng số điện môi có thể nhỏ hơn 1", "Hằng số điện môi của một môi trường cho biết lực tương tác giữa các điện tích trong môi trường đó lớn hơn so với khi chúng đặt trong chân không bao nhiêu lần.", "Điện môi là môi trường cách điện. Hằng số điện môi của chân không bằng 1."], "a": 3, "e": "Đáp án đúng: B (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Độ lớn lực tương tác giữa hai điện tích điểm đặt trong không khí", "o": ["tỉ lệ với bình phương khoảng cách giữa 2 điện tích.", "tỉ lệ nghịch với bình phương khoảng cách giữa 2 điện tích.", "tỉ lệ nghịch với khoảng cách giữa 2 điện tích.", "tỉ lệ với khoảng cách giữa 2 điện tích."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích q 1 = 6.10 -8 C và q 2 = 3.10 -8 C đặt trong chân không, để tương tác nhau bằng lực có độ lớn 1,8.10 -2 N thì chúng phải đặt cách nhau", "o": ["0,3 cm.", "3 cm.", "3 m.", "0,03 m."], "a": 3, "e": "Đáp án đúng: D (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích điểm được đặt cố định và cách điện trong một bình không khí thì hút nhau 1 lực là 42 N. Nếu đổ đầy dầu hỏa có hằng số điện môi 2,1 vào bình thì hai điện tích đó sẽ", "o": ["hút nhau 1 lực bằng 42 N.", "đẩy nhau một lực bằng 42 N.", "đẩy nhau 1 lực bằng 20 N.", "hút nhau một lực bằng 20 N."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích điểm cùng độ lớn 5.10 -4 C đặt trong chân không, để tương tác nhau bằng lực có độ lớn 2,5.10 -2 N thì chúng phải đặt cách nhau", "o": ["3 m.", "30 m.", "300 m.", "3000 m."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích điểm cùng độ lớn được đặt cách nhau 1 m trong parafin có hằng số điện môi bằng 2 thì tương tác với nhau một lực bằng 8 N. Độ lớn của mỗi điện tích là", "o": ["4,2.10 -3 C.", "4,2.10 -4 C .", "4,2.10 -5 C .", "4,2.10 -6 C."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích q 1 = 6.10 -8 C, q 2 = - 6.10 -8 C đặt tại A, B trong không khí (AB = 8 cm). Xác định lực tác dụng lên q 3 = 6.10 -8 C, nếu: CA = 5 cm, CB = 3 cm", "o": ["5 N.", "0,5 N.", "0,05 N.", "0,005 N."], "a": 2, "e": "Đáp án đúng: C (VietJack Bài 16)."}, {"u": "B16", "q": "[VietJack B16] Hai điện tích điểm cùng dấu có cùng độ lớn 3.10 -7 C đặt cách nhau 1 m trong chân không thì chúng", "o": ["đẩy nhau một lực 4 N.", "hút nhau một lực 8,1.10 -4 N.", "đẩy nhau một lực 8,1.10 -4 N.", "đẩy nhau một lực 4.10 -4 N."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 16)."}, {"u": "B17", "q": "[VietJack B17] Điện trường là", "o": ["môi trường bao quanh điện tích, gắn với điện tích và tác dụng lực điện lên các điện tích khác đặt trong nó.", "môi trường chứa các điện tích.", "môi trường không khí quanh điện tích.", "môi trường dẫn điện."], "a": 0, "e": "Đáp án đúng: C (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Véctơ cường độ điện trường tại mỗi điểm có chiều", "o": ["phụ thuộc độ lớn điện tích thử.", "cùng chiều với lực điện tác dụng lên điện tích thử tại điểm đó.", "cùng chiều với lực điện tác dụng lên điện tích thử dương tại điểm đó.", "phụ thuộc nhiệt độ của môi trường."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Trong các đơn vị sau, đơn vị của cường độ điện trường là:", "o": ["V/m.", "V.m.", "V.", "N"], "a": 0, "e": "Đáp án đúng: C (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Cho 2 điện tích điểm q 1 = 5.10 -9 C; q 2 = 5.10 -9 C lần lượt đặt tại 2 điểm A, B cách nhau 10 cm trong chân không. Xác định cường độ điện trường tại điểm M nằm tại trung điểm của AB ?", "o": ["9000 V/m hướng về phía điện tích dương.", "bằng 0.", "9000 V/m hướng về phía điện tích âm.", "9000 V/m hướng vuông góc với đường nối hai điện tích."], "a": 2, "e": "Đáp án đúng: B (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Nếu khoảng cách từ điện tích nguồn đến điểm đang xét tăng 3 lần thì cường độ điện trường", "o": ["giảm 3 lần.", "giảm 9 lần.", "tăng 3 lần.", "tăng 9 lần."], "a": 1, "e": "Đáp án đúng: C (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Quả cầu nhỏ mang điện tích 10 -9 C đặt trong không khí. Cường độ điện trường tại 1 điểm cách quả cầu 5 cm là", "o": ["6.10 5 V/m.", "2.10 4 V/m.", "3,6.10 3 V/m.", "7,2.10 3 V/m."], "a": 2, "e": "Đáp án đúng: D (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Một điện tích điểm q = 5.10 -7 C đặt tại điểm M trong điện trường, chịu tác dụng của lực điện trường có độ lớn 6.10 -2 N. Cường độ điện trường tại M là:", "o": ["2,4.10 5 V/m.", "1,2 V/m.", "12.10 -6 V/m.", "1,2.10 5 V/m."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Một điện tích - 2.10 -6 C đặt trong chân không sinh ra điện trường tại một điểm cách nó 1m có độ lớn và hướng là", "o": ["9000 V/m, hướng về phía nó.", "18000 V/m, hướng ra xa nó.", "18000 V/m, hướng về phía nó.", "9000 V/m, hướng ra xa nó."], "a": 2, "e": "Đáp án đúng: A (VietJack Bài 17)."}, {"u": "B17", "q": "[VietJack B17] Tại một điểm có 2 cường độ điện trường thành phần vuông góc với nhau và có độ lớn là 6000 V/m và 8000V/m. Độ lớn cường độ điện trường tổng hợp là", "o": ["10000 V/m.", "7000 V/m.", "5000 V/m.", "6000 V/m."], "a": 0, "e": "Đáp án đúng: A (VietJack Bài 17)."}, {"u": "B18", "q": "[VietJack B18] Hai bản kim loại phẳng song song mang điện tích trái dấu, cách nhau 2 cm, cường độ điện trường giữa hai bản là 3.10 3 V/m. Một hạt mang điện q = 1,5.10 -2 C di chuyển từ bản dương sang bản âm với vận tốc ban đầu bằng 0, khối lượng của hạt mang điện là 4,5.10 -6 g. Vận tốc của hạt mang điện khi đập vào bản âm là", "o": ["2.10 4 m/s.", "4.10 4 m/s.", "6.10 4 m/s.", "10 5 m/s."], "a": 0, "e": "Đáp án đúng: B (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Đặc điểm nào sau đây là đặc điểm của điện trường đều?", "o": ["cường độ điện trường có hướng như nhau tại mọi điểm.", "đường sức điện là những đường thẳng song song, cách đều.", "cường độ điện trường có độ lớn giảm dần theo thời gian.", "cường độ điện trường có độ lớn như nhau tại mọi điểm."], "a": 1, "e": "Đáp án đúng: D (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Một hạt bụi nhỏ có khối lượng m = 0,1 mg, nằm lơ lửng trong điện trường giữa hai bản kim loại phẳng. Các đường sức điện có phương thẳng đứng và chiều hướng từ dưới lên trên. Hiệu điện thế giữa hai bản là 120 V. Khoảng cách giữa hai bản là 1 cm. Xác định điện tích của hạt bụi. Lấy g = 10 m/s 2 .", "o": ["8,9.10 -11 C.", "8,0.10 -10 C.", "3,8.10 -11 C.", "8,3.10 -8 C."], "a": 3, "e": "Đáp án đúng: A (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Nối hai cực của nguồn điện không đổi có hiệu điện thế 50 V lên hai bản của tụ điện phẳng có khoảng cách giữa hai bản tụ bằng 5 cm. Trong vùng không gian giữa hai bản tụ, 1 proton có điện tích 1,6.10 -19 C và khối lượng 1,67.10 -27 kg chuyển động từ điểm M cách bản âm của tụ điện 6 cm đến điểm N cách bản âm của tụ 2 cm. Biết tốc độ của proton tại M bằng 10 5 m/s. Tốc độ của proton tại N bằng", "o": ["1,33.10 5 m/s.", "3,57.10 5 m/s.", "1,73.10 5 m/s.", "1,57.10 6 m/s."], "a": 0, "e": "Đáp án đúng: A (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Hiệu điện thế giữa hai bản tụ điện phẳng bằng U = 300 V. Một hạt bụi nằm cân bằng giữa hai bản tụ điện và cách bản dưới của tụ điện d 1 = 0,8 cm. Hỏi trong bao nhiêu lâu hạt bụi sẽ rơi xuống mặt bản tụ, nếu hiệu điện thế giữa hai bản giảm đi một lượng ΔU = 60 V.", "o": ["t = 0,09 s.", "t = 0,19 s.", "t = 0,9 s.", "t = 0,29 s."], "a": 0, "e": "Đáp án đúng: C (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Một quả câu tích điện có khối lượng 0,1 g nằm cân bằng giữa hai bản tụ điện phẳng đứng cạnh nhau d = 1 cm. Khi hai bản tụ được nối với hiệu điện thế U = 1000 V thì dây treo quả cầu lệch khỏi phương thẳng đứng một góc a = 10°. Điện tích của quả cầu bằng", "o": ["q o = 1,33.10 -9 C.", "q o = 1,31.10 -9 C.", "q o = 1,76.10 -9 C.", "q o = 1,13.10 -9 C."], "a": 2, "e": "Đáp án đúng: D (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Phát biểu nào sau đây không phải đặc điểm của lực điện tác dụng lên một điện tích dương đặt trong điện trường đều là:", "o": ["Điểm đặt tại điện tích điểm.", "Phương song song với các đường sức từ.", "Độ lớn F = qE.", "Ngược chiều với E → ."], "a": 3, "e": "Đáp án đúng: C (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Giữa hai bản kim loại phẳng song song cách nhau 4 cm có một hiệu điện thế không đổi 50 V. Cường độ điện trường ở khoảng giữa hai bản kim loại là", "o": ["5000 V/m.", "2500 V/m.", "1250 V/m.", "1000 V/m."], "a": 2, "e": "Đáp án đúng: B (VietJack Bài 18)."}, {"u": "B18", "q": "[VietJack B18] Một electron chuyển động dọc theo đường sức của một điện trường đều. Cường độ điện trường có độ lớn bằng 100 V/m. Vận tốc ban đầu của electron là 3.10 5 m/s, khối lượng của electron là 9,1.10 -31 kg. Từ lúc bắt đầu chuyển động đến khi có vận tốc bằng 0 thì electron đã đi được quãng đường", "o": ["5,12 mm.", "0,256 m.", "5,12 m.", "2,56 mm."], "a": 1, "e": "Đáp án đúng: B (VietJack Bài 18)."}, {"u": "B8", "q": "Một sóng cơ truyền với tốc độ v = 2 m/s, tần số f = 4 Hz. Bước sóng λ bằng bao nhiêu?", "o": ["8 m.", "0,5 m.", "2 m.", "0,25 m."], "a": 1, "e": "λ = v / f = 2 / 4 = 0,5 m."}, {"u": "B8", "q": "Khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha nhau bằng:", "o": ["λ/2.", "λ.", "λ/4.", "2λ."], "a": 0, "e": "Cùng pha gần nhất: λ; ngược pha gần nhất: λ/2; vuông pha gần nhất: λ/4."}, {"u": "B9", "q": "Sóng ngang truyền được trong những môi trường nào sau đây?", "o": ["Chất rắn và bề mặt chất lỏng.", "Chỉ trong chất khí.", "Cả rắn, lỏng, khí và chân không.", "Chỉ trong chất lỏng và chất khí."], "a": 0, "e": "Sóng ngang (phương dao động ⊥ phương truyền sóng) chỉ truyền trong chất rắn và bề mặt chất lỏng."}, {"u": "B9", "q": "Cường độ sóng I được định nghĩa là năng lượng sóng truyền qua một đơn vị diện tích vuông góc với phương truyền sóng trong một đơn vị thời gian. Đơn vị của I là:", "o": ["W/m².", "J/m.", "N/m².", "W·m²."], "a": 0, "e": "I = P / S, đơn vị chuẩn SI là W/m²."}, {"u": "B11", "q": "Sắp xếp các sóng điện từ sau theo thứ tự bước sóng TĂNG dần (tần số giảm dần):", "o": ["Tia gamma < Tia X < Tử ngoại < Ánh sáng nhìn thấy < Hồng ngoại < Sóng vô tuyến.", "Sóng vô tuyến < Hồng ngoại < Ánh sáng nhìn thấy < Tử ngoại < Tia X < Tia gamma.", "Tia X < Tia gamma < Hồng ngoại < Ánh sáng nhìn thấy < Sóng vô tuyến.", "Ánh sáng nhìn thấy < Tia X < Tia gamma < Sóng vô tuyến."], "a": 0, "e": "Bước sóng nhỏ nhất là tia gamma (~10⁻¹² m), lớn nhất là sóng vô tuyến (đến hàng km)."}, {"u": "B11", "q": "Tốc độ truyền của mọi sóng điện từ trong chân không có giá trị bằng:", "o": ["c = 3×10⁸ m/s.", "340 m/s.", "3×10⁵ m/s.", "1500 m/s."], "a": 0, "e": "Trong chân không, mọi sóng điện từ đều truyền với tốc độ c = 3×10⁸ m/s."}, {"u": "B12", "q": "Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng vân i được tính theo công thức nào?", "o": ["i = λD / a.", "i = aD / λ.", "i = λa / D.", "i = D / (λa)."], "a": 0, "e": "Khoảng vân i = λD / a (với a là khoảng cách hai khe, D là khoảng cách từ hai khe đến màn)."}, {"u": "B12", "q": "Trong giao thoa hai nguồn sóng cơ cùng pha, điều kiện để một điểm M có biên độ cực đại là hiệu đường đi d₂ – d₁ bằng:", "o": ["kλ (với k ∈ Z).", "(k + 0,5)λ (với k ∈ Z).", "kλ/4 (với k ∈ Z).", "(2k + 1)λ/4."], "a": 0, "e": "Hai nguồn cùng pha: cực đại khi d₂ - d₁ = kλ; cực tiểu khi d₂ - d₁ = (k + 0,5)λ."}, {"u": "B13", "q": "Trên một sợi dây có sóng dừng, khoảng cách giữa hai nút sóng liên tiếp (hoặc hai bụng sóng liên tiếp) bằng:", "o": ["λ/2.", "λ.", "λ/4.", "2λ."], "a": 0, "e": "Khoảng cách 2 nút liên tiếp = 2 bụng liên tiếp = λ/2; nút đến bụng gần nhất = λ/4."}, {"u": "B13", "q": "Điều kiện để có sóng dừng trên sợi dây chiều dài L có hai đầu cố định là:", "o": ["L = k·λ/2 (k = 1, 2, 3...).", "L = (2k + 1)·λ/4.", "L = k·λ.", "L = k·λ/4."], "a": 0, "e": "Hai đầu cố định: L = k·λ/2 (có k bụng sóng và k+1 nút sóng)."}, {"u": "B13", "q": "Trên dây dài L có 1 đầu cố định, 1 đầu tự do, điều kiện để có sóng dừng là:", "o": ["L = (2k + 1)·λ/4 (k = 0, 1, 2...).", "L = k·λ/2.", "L = k·λ.", "L = (k + 1)·λ."], "a": 0, "e": "Một đầu cố định, một đầu tự do: L = (2k + 1)·λ/4."}, {"u": "B16", "q": "Khi tăng khoảng cách giữa hai điện tích điểm lên 3 lần (giữ nguyên điện tích và môi trường), lực tương tác tĩnh điện giữa chúng sẽ:", "o": ["Giảm 9 lần.", "Giảm 3 lần.", "Tăng 9 lần.", "Tăng 3 lần."], "a": 0, "e": "F = k|q₁q₂|/(εr²) => r tăng 3 lần thì F giảm 3² = 9 lần."}, {"u": "B16", "q": "Hằng số điện môi ε của chân không bằng bao nhiêu?", "o": ["ε = 1.", "ε = 0.", "ε = 9×10⁹.", "ε = 81."], "a": 0, "e": "Chân không có ε = 1; không khí khô xấp xỉ 1; các môi trường điện môi khác đều có ε > 1."}, {"u": "B17", "q": "Đơn vị chuẩn SI của cường độ điện trường E là gì?", "o": ["V/m (hoặc N/C).", "J/C.", "N·m.", "C/m²."], "a": 0, "e": "E = F/|q| = U/d => đơn vị là V/m hoặc N/C."}, {"u": "B17", "q": "Vectơ cường độ điện trường E do một điện tích điểm dương Q > 0 gây ra tại điểm M có chiều:", "o": ["Hướng ra xa điện tích Q.", "Hướng về phía điện tích Q.", "Vuông góc với đường nối Q và M.", "Bằng 0 tại mọi điểm."], "a": 0, "e": "Q > 0: đường sức đi ra (E hướng ra xa Q); Q < 0: đường sức đi vào (E hướng về phía Q)."}, {"u": "B18", "q": "Giữa hai bản kim loại phẳng song song tích điện trái dấu đặt cách nhau d = 2 cm có hiệu điện thế U = 100 V. Cường độ điện trường đều giữa hai bản bằng:", "o": ["5000 V/m.", "50 V/m.", "200 V/m.", "2000 V/m."], "a": 0, "e": "E = U / d = 100 / 0,02 = 5000 V/m."}, {"u": "B18", "q": "Khi một electron (q < 0) bay vào điện trường đều theo phương vuông góc với đường sức điện, quỹ đạo chuyển động của nó có dạng:", "o": ["Một nhánh parabol cong về phía bản dương.", "Đường thẳng đều.", "Đường tròn đều.", "Một nhánh parabol cong về phía bản âm."], "a": 0, "e": "Electron mang điện âm chịu lực F ngược chiều E -> bị hút cong về phía bản dương theo quỹ đạo parabol (tương tự ném ngang)."}, {"u": "B18", "q": "Đặc điểm của các đường sức điện trong điện trường đều là gì?", "o": ["Những đường thẳng song song, cách đều nhau và cùng chiều.", "Những đường cong khép kín.", "Những đường thẳng cắt nhau tại tâm bản cực.", "Các vòng tròn đồng tâm."], "a": 0, "e": "Điện trường đều có vectơ E như nhau tại mọi điểm -> đường sức là các đường thẳng song song, cách đều, cùng chiều."}];
+
+const LY_FC = [{"c": "C2", "t": "Bài 8", "q": "1. Sóng cơ là gì? Quá trình truyền sóng có truyền phần tử vật chất đi không?", "a": "Sóng cơ là dao động cơ lan truyền trong môi trường vật chất. <strong>KHÔNG</strong> truyền phần tử vật chất mà chỉ <strong>truyền năng lượng và pha dao động</strong> (phần tử chỉ dao động tại chỗ)."}, {"c": "C2", "t": "Bài 8", "q": "2. Định nghĩa bước sóng λ và viết công thức tính.", "a": "λ là quãng đường sóng truyền trong 1 chu kì (hoặc khoảng cách ngắn nhất giữa 2 điểm dao động cùng pha trên cùng phương truyền): <strong>λ = v·T = v/f</strong>."}, {"c": "C2", "t": "Bài 8", "q": "3. Khi sóng truyền từ không khí vào nước, đại lượng nào không đổi, đại lượng nào thay đổi?", "a": "<strong>Tần số f (và chu kì T) KHÔNG ĐỔI</strong> (vì chỉ phụ thuộc nguồn); tốc độ truyền sóng v và bước sóng λ thay đổi."}, {"c": "C2", "t": "Bài 8", "q": "4. Viết công thức và đơn vị cường độ sóng I.", "a": "<strong>I = E / (S·Δt) = P / S</strong> (đơn vị: <strong>W/m²</strong>)."}, {"c": "C2", "t": "Bài 9", "q": "5. Phân biệt sóng ngang và sóng dọc về phương dao động và môi trường truyền.", "a": "• <strong>Sóng ngang:</strong> Phương dao động ⊥ phương truyền; truyền trong rắn và bề mặt lỏng.<br>• <strong>Sóng dọc:</strong> Phương dao động trùng phương truyền; truyền trong rắn, lỏng, khí."}, {"c": "C2", "t": "Bài 9", "q": "6. So sánh tốc độ truyền âm trong rắn, lỏng, khí.", "a": "<strong>v_rắn > v_lỏng > v_khí</strong>. Sóng âm KHÔNG truyền được trong chân không."}, {"c": "C2", "t": "Bài 10", "q": "7. Phân biệt hạ âm, âm nghe được và siêu âm.", "a": "Hạ âm: f < 16 Hz | Âm nghe được: 16 Hz ≤ f ≤ 20 000 Hz | Siêu âm: f > 20 000 Hz."}, {"c": "C2", "t": "Bài 10", "q": "8. Độ cao và độ to của âm phụ thuộc vào đại lượng vật lí nào?", "a": "Độ cao phụ thuộc <strong>tần số f</strong>; độ to phụ thuộc <strong>biên độ / cường độ âm</strong>."}, {"c": "C2", "t": "Bài 11", "q": "9. Nêu 3 tính chất cơ bản của sóng điện từ.", "a": "(1) Là sóng <strong>ngang</strong>; (2) Truyền được trong <strong>chân không</strong> với c = 3×10⁸ m/s; (3) Mang năng lượng, có phản xạ, khúc xạ, giao thoa."}, {"c": "C2", "t": "Bài 11", "q": "10. Đọc thuộc thang sóng điện từ theo thứ tự bước sóng GIẢM DẦN (tần số tăng dần).", "a": "<strong>Sóng vô tuyến → Tia hồng ngoại → Ánh sáng nhìn thấy (Đỏ→Tím) → Tia tử ngoại → Tia X → Tia Gamma.</strong>"}, {"c": "C2", "t": "Bài 11", "q": "11. Nêu 1 ứng dụng thực tế của mỗi loại: Hồng ngoại, Tử ngoại, Tia X, Gamma.", "a": "• Hồng ngoại: remote, sấy khô, camera nhiệt.<br>• Tử ngoại: tiệt trùng, tìm vết nứt bề mặt.<br>• Tia X: chụp X-quang y tế, soi hành lí sân bay.<br>• Gamma: xạ trị ung thư."}, {"c": "C2", "t": "Bài 12", "q": "12. Điều kiện để xảy ra giao thoa sóng là gì?", "a": "Hai nguồn phải là <strong>hai nguồn kết hợp</strong>: dao động cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian."}, {"c": "C2", "t": "Bài 12", "q": "13. Với 2 nguồn cùng pha, viết điều kiện cực đại và cực tiểu giao thoa.", "a": "• Cực đại: <strong>d₂ - d₁ = kλ</strong> (k ∈ Z).<br>• Cực tiểu: <strong>d₂ - d₁ = (k + 0,5)λ</strong>."}, {"c": "C2", "t": "Bài 12", "q": "14. Trong giao thoa ánh sáng Young, viết công thức khoảng vân i, vị trí vân sáng, vân tối.", "a": "• <strong>i = λD / a</strong>.<br>• Vân sáng: x = k·i | Vân tối: x = (k + 0,5)·i."}, {"c": "C2", "t": "Bài 12", "q": "15. Nhẩm nhanh: Thí nghiệm Young có a = 2 mm, D = 2 m, λ = 0,5 μm. Tính i và vị trí vân sáng bậc 3.", "a": "i = (0,5×2)/2 = <strong>0,5 mm</strong>. Vân sáng bậc 3: x₃ = 3i = <strong>1,5 mm</strong>."}, {"c": "C2", "t": "Bài 13", "q": "16. Sóng dừng là gì? Nút sóng và bụng sóng khác nhau ra sao?", "a": "Sóng dừng là sự giao thoa giữa sóng tới và sóng phản xạ trên cùng phương truyền. <strong>Nút sóng</strong> luôn đứng yên (biên độ = 0); <strong>Bụng sóng</strong> dao động với biên độ cực đại."}, {"c": "C2", "t": "Bài 13", "q": "17. Khoảng cách giữa 2 nút liên tiếp, 2 bụng liên tiếp và nút–bụng kề nhau bằng bao nhiêu?", "a": "2 nút liên tiếp = 2 bụng liên tiếp = <strong>λ/2</strong>; 1 nút và 1 bụng kề nhau = <strong>λ/4</strong>."}, {"c": "C2", "t": "Bài 13", "q": "18. Viết điều kiện sóng dừng trên dây 2 đầu cố định và 1 đầu cố định–1 đầu tự do.", "a": "• 2 đầu cố định: <strong>L = k·λ/2</strong> (k bụng, k+1 nút).<br>• 1 cố định, 1 tự do: <strong>L = (2k+1)·λ/4</strong> (k+1 bụng, k+1 nút)."}, {"c": "C2", "t": "Bài 13", "q": "19. Nhẩm nhanh: Dây dài 1 m hai đầu cố định có 5 bụng sóng, f = 50 Hz. Tính λ và v.", "a": "1 = 5·(λ/2) ⇒ <strong>λ = 0,4 m</strong> ⇒ v = λf = 0,4×50 = <strong>20 m/s</strong>."}, {"c": "C2", "t": "Bài 15", "q": "20. Trong thí nghiệm đo tốc độ truyền âm bằng ống cộng hưởng, tính v từ khoảng cách giữa 2 vị trí cộng hưởng liên tiếp Δl và tần số f như thế nào?", "a": "Δl = λ/2 ⇒ λ = 2Δl ⇒ <strong>v = λ·f = 2·Δl·f</strong>."}, {"c": "C3", "t": "Bài 16", "q": "21. Phát biểu và viết biểu thức Định luật Coulomb.", "a": "F tỉ lệ thuận với tích |q₁q₂| và tỉ lệ nghịch với bình phương khoảng cách r²: <strong>F = k|q₁q₂| / (εr²)</strong> (k = 9×10⁹ N·m²/C²)."}, {"c": "C3", "t": "Bài 16", "q": "22. Nêu 3 cách làm nhiễm điện một vật và bản chất của sự nhiễm điện.", "a": "Cọ xát, tiếp xúc, hưởng ứng. Bản chất là sự <strong>dịch chuyển của electron</strong> (mất e → dương; nhận e → âm)."}, {"c": "C3", "t": "Bài 16", "q": "23. Hằng số điện môi ε có ý nghĩa gì?", "a": "Cho biết khi đặt điện tích trong môi trường đó thì lực tương tác điện <strong>giảm đi ε lần</strong> so với trong chân không (ε ≥ 1)."}, {"c": "C3", "t": "Bài 17", "q": "24. Định nghĩa điện trường và cường độ điện trường E.", "a": "Điện trường là môi trường bao quanh điện tích và gắn với điện tích, tác dụng lực điện lên điện tích khác đặt trong nó. <strong>E = F/|q|</strong> (V/m)."}, {"c": "C3", "t": "Bài 17", "q": "25. Viết công thức tính E của điện tích điểm Q và quy tắc xác định chiều E⃗.", "a": "<strong>E = k|Q|/(εr²)</strong>. Q > 0: E⃗ hướng ra xa Q; Q < 0: E⃗ hướng vào Q."}, {"c": "C3", "t": "Bài 17", "q": "26. Nêu 4 tính chất của đường sức điện.", "a": "(1) Qua mỗi điểm chỉ vẽ được 1 đường sức (không cắt nhau); (2) Đường sức điện tĩnh là đường cong không khép kín (ra từ dương, vào âm); (3) Nơi E lớn đường sức dày, nơi E nhỏ đường sức thưa; (4) Tiếp tuyến trùng phương E⃗."}, {"c": "C3", "t": "Bài 17", "q": "27. Nhẩm nhanh: Q = 2×10⁻⁸ C đặt trong chân không. Tính E cách Q đoạn r = 30 cm.", "a": "E = (9×10⁹ × 2×10⁻⁸) / 0,3² = 180 / 0,09 = <strong>2000 V/m</strong>."}, {"c": "C3", "t": "Bài 18", "q": "28. Điện trường đều là gì? Liên hệ giữa E, U và d?", "a": "Điện trường có E⃗ giống nhau tại mọi điểm (đường sức thẳng, song song, cách đều). <strong>E = U / d</strong>."}, {"c": "C3", "t": "Bài 18", "q": "29. So sánh quỹ đạo hạt mang điện bay vào điện trường đều dọc theo đường sức và vuông góc đường sức.", "a": "• Dọc đường sức: chuyển động <strong>thẳng biến đổi đều</strong>.<br>• Vuông góc đường sức: chuyển động theo <strong>nhánh parabol</strong> (tương tự ném ngang)."}, {"c": "C3", "t": "Bài 18", "q": "30. Nêu 2 ứng dụng thực tế của điện trường đều.", "a": "Máy lọc bụi tĩnh điện, sơn tĩnh điện, ống phóng điện tử (dao động kí điện tử)."}, {"c": "C2", "t": "Bài 8", "q": "31. Công thức liên hệ giữa bước sóng λ, tốc độ v, chu kì T và tần số f?", "a": "<code>λ = v·T = v / f</code>. (Bước sóng là quãng đường sóng truyền trong 1 chu kì T)."}, {"c": "C2", "t": "Bài 8", "q": "32. Hai điểm trên phương truyền sóng cách nhau d = kλ, (k+0,5)λ, (k+0,25)λ dao động như thế nào?", "a": "d = kλ: <strong>cùng pha</strong>; d = (k+0,5)λ: <strong>ngược pha</strong>; d = (2k+1)λ/4: <strong>vuông pha</strong>."}, {"c": "C2", "t": "Bài 8", "q": "33. Khi sóng cơ truyền từ không khí vào nước, đại lượng nào KHÔNG đổi và đại lượng nào thay đổi?", "a": "<strong>Tần số f (và chu kì T) KHÔNG đổi</strong> (chỉ phụ thuộc nguồn). Tốc độ v và bước sóng λ thay đổi (v_nước > v_khí => λ tăng)."}, {"c": "C2", "t": "Bài 9", "q": "34. Phân biệt sóng ngang và sóng dọc về phương dao động và môi trường truyền?", "a": "<strong>Sóng ngang:</strong> phương dao động ⊥ phương truyền sóng (truyền trong rắn & mặt thoáng lỏng). <strong>Sóng dọc:</strong> phương dao động trùng phương truyền sóng (truyền trong rắn, lỏng, khí)."}, {"c": "C2", "t": "Bài 9", "q": "35. Công thức tính cường độ sóng I? Đơn vị?", "a": "<code>I = E / (S·t) = P / S</code>. Đơn vị: <strong>W/m²</strong>."}, {"c": "C2", "t": "Bài 10", "q": "36. Tai người nghe được âm thanh có tần số trong khoảng nào? Hạ âm và siêu âm là gì?", "a": "Nghe được: <strong>16 Hz – 20.000 Hz</strong>. Hạ âm: f < 16 Hz. Siêu âm: f > 20.000 Hz."}, {"c": "C2", "t": "Bài 11", "q": "37. Sóng điện từ là sóng ngang hay sóng dọc? Truyền được trong chân không không?", "a": "Là <strong>sóng ngang</strong> (E ⊥ B ⊥ v). Truyền được trong <strong>chân không</strong> với tốc độ lớn nhất c = 3×10⁸ m/s."}, {"c": "C2", "t": "Bài 11", "q": "38. Đọc thuộc thang sóng điện từ theo thứ tự bước sóng GIẢM dần (năng lượng tăng dần)?", "a": "Sóng vô tuyến → Hồng ngoại → Ánh sáng nhìn thấy (Đỏ → Tím) → Tử ngoại → Tia X → Tia gamma."}, {"c": "C2", "t": "Bài 11", "q": "39. Bước sóng của ánh sáng nhìn thấy nằm trong khoảng nào?", "a": "Từ <strong>0,38 μm (tím)</strong> đến <strong>0,76 μm (đỏ)</strong> (hay 380 nm – 760 nm)."}, {"c": "C2", "t": "Bài 12", "q": "40. Điều kiện để xảy ra giao thoa sóng?", "a": "Hai nguồn phải là <strong>hai nguồn kết hợp</strong>: dao động cùng phương, cùng tần số và có hiệu số pha không đổi theo thời gian."}, {"c": "C2", "t": "Bài 12", "q": "41. Công thức vị trí vân sáng, vân tối và khoảng vân trong thí nghiệm Y-âng?", "a": "Khoảng vân: <code>i = λD / a</code>. Vân sáng: <code>x_s = k·i</code>. Vân tối: <code>x_t = (k + 0,5)·i</code>."}, {"c": "C2", "t": "Bài 13", "q": "42. Sóng dừng hình thành do hiện tượng gì? Nút sóng và bụng sóng là gì?", "a": "Do sự <strong>giao thoa giữa sóng tới và sóng phản xạ</strong> trên cùng một phương truyền. Nút sóng: luôn đứng yên (biên độ = 0). Bụng sóng: dao động với biên độ cực đại."}, {"c": "C2", "t": "Bài 13", "q": "43. Công thức điều kiện sóng dừng: (a) 2 đầu cố định; (b) 1 đầu cố định – 1 đầu tự do?", "a": "(a) <code>L = k·λ/2</code> (k bụng, k+1 nút). (b) <code>L = (2k+1)·λ/4</code> (k+1 bụng, k+1 nút)."}, {"c": "C3", "t": "Bài 16", "q": "44. Phát biểu và viết biểu thức Định luật Coulomb?", "a": "<code>F = k·|q₁q₂| / (ε·r²)</code> với k = 9×10⁹ N·m²/C². Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau."}, {"c": "C3", "t": "Bài 16", "q": "45. Ý nghĩa vật lí của hằng số điện môi ε?", "a": "Cho biết khi đặt điện tích trong điện môi đồng chất thì <strong>lực tương tác giảm đi ε lần</strong> so với khi đặt trong chân không."}, {"c": "C3", "t": "Bài 17", "q": "46. Điện trường là gì? Công thức định nghĩa cường độ điện trường E?", "a": "Là dạng vật chất bao quanh điện tích và gắn liền với điện tích, tác dụng lực điện lên điện tích khác đặt trong nó. <code>E = F / |q|</code> (V/m)."}, {"c": "C3", "t": "Bài 17", "q": "47. Công thức cường độ điện trường do 1 điện tích điểm Q gây ra tại điểm cách nó khoảng r?", "a": "<code>E = k·|Q| / (ε·r²)</code>. Không phụ thuộc vào điện tích thử q."}, {"c": "C3", "t": "Bài 17", "q": "48. Nêu 3 tính chất cơ bản của đường sức điện?", "a": "(1) Qua mỗi điểm chỉ vẽ được 1 đường sức (không bao giờ cắt nhau); (2) Là đường cong hở (đi ra từ điện tích dương, đi vào điện tích âm); (3) Nơi E lớn vẽ dày, nơi E nhỏ vẽ thưa."}, {"c": "C3", "t": "Bài 18", "q": "49. Công thức liên hệ giữa cường độ điện trường đều E, hiệu điện thế U và khoảng cách d?", "a": "<code>E = U / d</code> (U: V; d: m; E: V/m)."}, {"c": "C3", "t": "Bài 18", "q": "50. Quỹ đạo của điện tích bay vào điện trường đều vuông góc với đường sức điện có dạng gì? Giống bài toán nào ở lớp 10?", "a": "Dạng <strong>một nhánh parabol</strong> (tương tự chuyển động <strong>ném ngang</strong> trong trọng trường lớp 10, với gia tốc a = |q|E/m)."}];
+const LY_TF = [{"b": "Chương 2 — Sóng cơ & Sóng điện từ", "passage": "Xét quá trình lan truyền của sóng cơ và sóng điện từ:", "items": [{"t": "Sóng cơ truyền được trong rắn, lỏng, khí nhưng không truyền được trong chân không.", "a": true, "e": "Đúng."}, {"t": "Khi sóng truyền đi, các phần tử môi trường chuyển động tịnh tiến theo sóng với tốc độ v.", "a": false, "e": "Sai — Phần tử chỉ dao động quanh vị trí cân bằng."}, {"t": "Mọi sóng điện từ đều là sóng ngang và có tốc độ trong chân không là 3×10⁸ m/s.", "a": true, "e": "Đúng."}, {"t": "Trong thang sóng điện từ, tia tử ngoại có bước sóng dài hơn tia hồng ngoại.", "a": false, "e": "Sai — Hồng ngoại có bước sóng dài hơn tử ngoại."}]}, {"b": "Chương 2 — Giao thoa & Sóng dừng", "passage": "Xét hiện tượng giao thoa sóng và sóng dừng trên dây đàn hồi:", "items": [{"t": "Với 2 nguồn cùng pha, trung trực của đoạn nối 2 nguồn là một đường cực đại giao thoa.", "a": true, "e": "Đúng (d₂ - d₁ = 0 = 0·λ)."}, {"t": "Trên dây 2 đầu cố định có sóng dừng, hai điểm bụng kề nhau cách nhau một bước sóng λ.", "a": false, "e": "Sai — Cách nhau λ/2."}, {"t": "Trong thí nghiệm Young, nếu tăng khoảng cách D từ 2 khe đến màn lên 2 lần thì khoảng vân i tăng 2 lần.", "a": true, "e": "Đúng (i = λD/a)."}, {"t": "Dây dài 1,2 m hai đầu cố định có sóng dừng với 6 bụng sóng thì bước sóng bằng 0,4 m.", "a": true, "e": "Đúng: 1,2 = 6·(λ/2) ⇒ λ = 0,4 m."}]}, {"b": "Chương 3 — Định luật Coulomb & Điện trường", "passage": "Đặt hai điện tích điểm q₁ = +4×10⁻⁸ C và q₂ = -4×10⁻⁸ C trong chân không cách nhau r = 20 cm:", "items": [{"t": "Hai điện tích q₁ và q₂ hút nhau.", "a": true, "e": "Đúng — trái dấu hút nhau."}, {"t": "Độ lớn lực tương tác giữa chúng là 3,6×10⁻⁴ N.", "a": true, "e": "Đúng: F = 9×10⁹ × 16×10⁻¹⁶ / 0,04 = 3,6×10⁻⁴ N."}, {"t": "Nếu nhúng hệ vào dầu có ε = 2 (giữ nguyên r) thì lực tương tác tăng lên gấp đôi.", "a": false, "e": "Sai — Lực giảm đi ε = 2 lần."}, {"t": "Tại trung điểm của đoạn thẳng nối q₁ và q₂, hai vectơ cường độ điện trường E⃗₁ và E⃗₂ cùng chiều nhau.", "a": true, "e": "Đúng — E⃗₁ hướng ra xa q₁ (về q₂), E⃗₂ hướng vào q₂ ⇒ cùng chiều."}]}, {"b": "Chương 3 — Điện trường đều", "passage": "Hai bản kim loại phẳng song song tích điện trái dấu đặt cách nhau d = 4 cm, hiệu điện thế giữa hai bản là U = 200 V:", "items": [{"t": "Điện trường giữa hai bản là điện trường đều có cường độ E = 5000 V/m.", "a": true, "e": "Đúng: E = 200 / 0,04 = 5000 V/m."}, {"t": "Các đường sức điện hướng từ bản tích điện âm sang bản tích điện dương.", "a": false, "e": "Sai — Luôn hướng từ bản DƯƠNG sang bản ÂM."}, {"t": "Một electron đặt trong điện trường này chịu lực điện hướng về phía bản tích điện dương.", "a": true, "e": "Đúng — e mang điện âm nên F⃗ ngược chiều E⃗ → hướng về bản dương."}, {"t": "Nếu electron bay vuông góc vào điện trường đều với vận tốc ban đầu v₀ thì quỹ đạo là một nhánh parabol.", "a": true, "e": "Đúng."}]}, {"b": "Bài 8–9 — Mô tả sóng, Sóng ngang & Sóng dọc", "passage": "Một sóng cơ hình sin lan truyền trên một sợi dây đàn hồi rất dài với tần số f = 10 Hz và tốc độ truyền sóng v = 4 m/s.", "items": [{"t": "Chu kì của sóng là T = 0,1 s.", "e": "Đúng: T = 1/f = 1/10 = 0,1 s.", "a": true}, {"t": "Bước sóng λ = 40 cm.", "e": "Đúng: λ = v/f = 4/10 = 0,4 m = 40 cm.", "a": true}, {"t": "Khi sóng truyền đi, các phần tử vật chất trên dây chuyển động tịnh tiến theo sóng với tốc độ 4 m/s.", "e": "Sai: phần tử chỉ dao động tại chỗ quanh VTCB; chỉ có pha dao động và năng lượng truyền đi.", "a": false}, {"t": "Hai điểm gần nhau nhất trên dây dao động ngược pha nhau cách nhau 20 cm.", "e": "Đúng: d = λ/2 = 40/2 = 20 cm.", "a": true}]}, {"b": "Bài 11 — Sóng điện từ & Thang sóng điện từ", "passage": "Xét các đặc điểm và ứng dụng của sóng điện từ trong chân không (c = 3×10⁸ m/s):", "items": [{"t": "Tia hồng ngoại có bước sóng lớn hơn ánh sáng đỏ và có tác dụng nhiệt rất mạnh.", "e": "Đúng.", "a": true}, {"t": "Tia X (tia Rơnghen) có bước sóng lớn hơn sóng vô tuyến nên dễ xuyên qua mô mềm.", "e": "Sai: tia X có bước sóng rất ngắn (10⁻¹¹ – 10⁻⁸ m), nhỏ hơn rất nhiều so với sóng vô tuyến.", "a": false}, {"t": "Một sóng vô tuyến có tần số f = 100 MHz sẽ có bước sóng trong chân không là 3 m.", "e": "Đúng: λ = c/f = 3×10⁸ / 10⁸ = 3 m.", "a": true}, {"t": "Mọi sóng điện từ đều không truyền được qua chân không giống như sóng âm.", "e": "Sai: sóng điện từ truyền tốt nhất trong chân không với tốc độ c = 3×10⁸ m/s.", "a": false}]}, {"b": "Bài 12 — Giao thoa ánh sáng Y-âng", "passage": "Trong thí nghiệm Y-âng về giao thoa ánh sáng đơn sắc có bước sóng λ = 0,6 μm, khoảng cách hai khe a = 1 mm, khoảng cách từ hai khe đến màn D = 2 m.", "items": [{"t": "Khoảng vân giao thoa trên màn là i = 1,2 mm.", "e": "Đúng: i = λD/a = (0,6×2)/1 = 1,2 mm.", "a": true}, {"t": "Vị trí vân sáng bậc 3 cách vân sáng trung tâm 3,6 mm.", "e": "Đúng: x_s3 = 3i = 3×1,2 = 3,6 mm.", "a": true}, {"t": "Vị trí vân tối thứ nhất cách vân sáng trung tâm 1,2 mm.", "e": "Sai: vân tối thứ nhất ở x = 0,5i = 0,6 mm.", "a": false}, {"t": "Nếu tăng khoảng cách D lên 2 lần thì khoảng vân i sẽ tăng lên 2 lần.", "e": "Đúng: i tỉ lệ thuận với D.", "a": true}]}, {"b": "Bài 13 — Sóng dừng trên dây đàn hồi", "passage": "Một sợi dây đàn hồi dài L = 1,2 m có hai đầu cố định. Khi kích thích dao động với tần số f = 50 Hz, trên dây hình thành sóng dừng ổn định với 4 bụng sóng.", "items": [{"t": "Trên dây có tất cả 5 nút sóng (kể cả hai đầu dây).", "e": "Đúng: hai đầu cố định có k = 4 bụng => k + 1 = 5 nút.", "a": true}, {"t": "Bước sóng trên dây là λ = 0,6 m.", "e": "Đúng: L = k·λ/2 => 1,2 = 4·λ/2 => λ = 0,6 m.", "a": true}, {"t": "Tốc độ truyền sóng trên dây là v = 30 m/s.", "e": "Đúng: v = λ·f = 0,6 × 50 = 30 m/s.", "a": true}, {"t": "Khoảng cách từ một nút sóng đến bụng sóng liền kề là 30 cm.", "e": "Sai: nút đến bụng liền kề = λ/4 = 0,6/4 = 0,15 m = 15 cm.", "a": false}]}, {"b": "Bài 16 — Định luật Coulomb", "passage": "Hai điện tích điểm q₁ = +4×10⁻⁶ C và q₂ = –4×10⁻⁶ C đặt cách nhau r = 20 cm trong chân không (k = 9×10⁹ N·m²/C²).", "items": [{"t": "Hai điện tích q₁ và q₂ hút nhau vì trái dấu.", "e": "Đúng.", "a": true}, {"t": "Độ lớn lực tương tác giữa hai điện tích là F = 3,6 N.", "e": "Đúng: F = 9×10⁹ × 16×10⁻¹² / 0,04 = 3,6 N.", "a": true}, {"t": "Nếu nhúng cả hệ vào dầu có hằng số điện môi ε = 2 (giữ nguyên khoảng cách), lực tương tác tăng lên 7,2 N.", "e": "Sai: đặt trong điện môi thì lực GIẢM ε lần => 3,6 / 2 = 1,8 N.", "a": false}, {"t": "Nếu đưa hai điện tích lại gần nhau còn r = 10 cm trong chân không, lực tương tác tăng gấp 4 lần.", "e": "Đúng: r giảm 2 lần => F tăng 2² = 4 lần.", "a": true}]}, {"b": "Bài 17–18 — Điện trường & Điện trường đều", "passage": "Giữa hai bản kim loại phẳng song song đặt cách nhau d = 5 cm có hiệu điện thế U = 200 V. Một hạt mang điện tích q = +2×10⁻⁸ C được đặt trong khoảng giữa hai bản.", "items": [{"t": "Cường độ điện trường đều giữa hai bản có độ lớn E = 4000 V/m.", "e": "Đúng: E = U/d = 200 / 0,05 = 4000 V/m.", "a": true}, {"t": "Lực điện tác dụng lên hạt mang điện có độ lớn F = 8×10⁻⁵ N.", "e": "Đúng: F = |q|E = 2×10⁻⁸ × 4000 = 8×10⁻⁵ N.", "a": true}, {"t": "Vì q > 0 nên vectơ lực điện F ngược chiều với vectơ cường độ điện trường E.", "e": "Sai: q > 0 thì F CÙNG chiều với E.", "a": false}, {"t": "Các đường sức điện giữa hai bản phẳng song song là những đường thẳng song song, cách đều nhau, hướng từ bản dương sang bản âm.", "e": "Đúng.", "a": true}]}];
+function renderLyFc(f){
+  const list = f==='all'?LY_FC:LY_FC.filter(x=>x.c===f);
+  document.getElementById('lyFcList').innerHTML=list.map(it=>`<div class="fc-card" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;gap:8px;"><div class="fc-q">${it.q}</div><span class="badge">${it.t}</span></div><div class="fc-hint">Bấm để mở đáp án trả lời miệng...</div><div class="fc-a">${it.a}</div></div>`).join('');
+}
+let lyAns={};
+function renderLyMcq(){
+  lyAns={}; document.getElementById('lyScore').textContent='';
+  const L=['A','B','C','D'];
+  document.getElementById('lyMcqList').innerHTML=LY_MCQ.map((it,i)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${i+1}: ${it.q}</div><span class="badge">${it.u}</span></div><div class="opts">${it.o.map((op,oi)=>`<button class="opt-btn" id="lm-${i}-${oi}" onclick="pickLy(${i},${oi})"><strong>${L[oi]}.</strong> ${op}</button>`).join('')}</div><div class="explain" id="le-${i}"></div></div>`).join('');
+}
+function pickLy(q,o){lyAns[q]=o;for(let i=0;i<4;i++){const el=document.getElementById(`lm-${q}-${i}`);el.classList.remove('selected','correct','wrong');if(i===o)el.classList.add('selected');}}
+function gradeLyMcq(){
+  let ok=0;const L=['A','B','C','D'];
+  LY_MCQ.forEach((it,i)=>{const p=lyAns[i];for(let j=0;j<4;j++){const el=document.getElementById(`lm-${i}-${j}`);el.classList.remove('selected','correct','wrong');if(j===it.a)el.classList.add('correct');else if(j===p)el.classList.add('wrong');}if(p===it.a)ok++;const e=document.getElementById(`le-${i}`);e.innerHTML=`<strong>${L[it.a]}:</strong> ${it.e}`;e.classList.add('show');});
+  document.getElementById('lyScore').textContent=`Đúng ${ok}/${LY_MCQ.length} (${(ok*10/LY_MCQ.length).toFixed(1)}/10đ)`;
+}
+const tfPicks={};
+function renderLyTf(){
+  document.getElementById('lyTfList').innerHTML=LY_TF.map((q,qi)=>`<div class="q-box"><div class="q-head"><div class="q-title">Câu ${qi+1}</div><span class="badge">${q.b}</span></div><div class="passage">${q.passage}</div>${q.items.map((it,ii)=>{const k=`ly-${qi}-${ii}`;return `<div class="tf-row"><div class="tf-text"><strong>${['a','b','c','d'][ii]})</strong> ${it.t}<div class="explain" id="exp-${k}"></div></div><div class="tf-btns"><button class="tf-btn" id="btn-${k}-T" onclick="pickTf('${k}',true)">Đúng</button><button class="tf-btn" id="btn-${k}-F" onclick="pickTf('${k}',false)">Sai</button></div></div>`;}).join('')}</div>`).join('');
+}
+function pickTf(k,v){tfPicks[k]=v;document.getElementById(`btn-${k}-T`).className='tf-btn'+(v===true?' sel':'');document.getElementById(`btn-${k}-F`).className='tf-btn'+(v===false?' sel':'');}
+function gradeLyTf(){
+  let sc=0,r=0;const S=[0,0.1,0.25,0.5,1.0];
+  LY_TF.forEach((q,qi)=>{let qr=0;q.items.forEach((it,ii)=>{const k=`ly-${qi}-${ii}`,p=tfPicks[k],bT=document.getElementById(`btn-${k}-T`),bF=document.getElementById(`btn-${k}-F`);bT.className='tf-btn';bF.className='tf-btn';if(it.a)bT.classList.add('ok');else bF.classList.add('ok');if(p!==undefined&&p!==it.a){if(p)bT.classList.add('no');else bF.classList.add('no');}if(p===it.a){qr++;r++;}const e=document.getElementById(`exp-${k}`);e.innerHTML=it.e;e.classList.add('show');});sc+=S[qr];});
+  document.getElementById('lyTfScore').textContent=`Đúng ${r}/${LY_TF.length*4} ý • Điểm: ${sc.toFixed(2)}/${LY_TF.length}.00đ`;
+}
+function resetLyTf(){Object.keys(tfPicks).forEach(k=>delete tfPicks[k]);document.getElementById('lyTfScore').textContent='';renderLyTf();}
+renderLyFc('all'); renderLyMcq(); renderLyTf();
+
+renderTabs();
+
+
+// === BOTANICAL MULTI-TAB COLOR + MOBILE SUPER-TOOLKIT ===
+(function(){
+  const PAGE_KEY = 'antila_v3_' + (location.pathname.split('/').pop() || 'study');
+  const IS_EN = PAGE_KEY.toLowerCase().includes('tieng_anh');
+  let starred = new Set(JSON.parse(localStorage.getItem(PAGE_KEY + '_stars') || '[]'));
+  let onlyStarred = false;
+  let fontScale = parseFloat(localStorage.getItem('antila_font_scale') || '1');
+  if (fontScale >= 0.85 && fontScale <= 1.3) document.documentElement.style.setProperty('--font-scale', fontScale);
+
+  // 1. Scroll progress bar
+  const prog = document.createElement('div');
+  prog.id = 'scrollProg';
+  document.body.prepend(prog);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+  }, { passive: true });
+
+  // 2. Wrap all tables in responsive scroll container
+  document.querySelectorAll('table').forEach(tbl => {
+    if (!tbl.parentElement.classList.contains('tbl-scroll')) {
+      const w = document.createElement('div');
+      w.className = 'tbl-scroll';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    }
+  });
+
+  // 3. Upgrade renderTabs & switchTab so each tab gets its own unique color theme!
+  function applyTabTheme(id) {
+    const idx = Math.max(0, (typeof TABS !== 'undefined' ? TABS.findIndex(t => t.id === id) : 0));
+    document.body.setAttribute('data-tab-theme', String(idx % 6));
+    const bar = document.getElementById('tabsBar');
+    if (bar && typeof TABS !== 'undefined') {
+      bar.innerHTML = TABS.map((t, i) =>
+        `<button class="tab-btn ${activeTab===t.id?'active':''}" data-ti="${i%6}" onclick="switchTab('${t.id}')"><span class="tab-dot"></span>${t.label}</button>`
+      ).join('');
+      const act = bar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    setTimeout(() => { decorateCards(); applyFilters(); }, 40);
+  }
+  const origSwitch = window.switchTab;
+  window.switchTab = function(id) {
+    if (origSwitch) origSwitch(id);
+    applyTabTheme(id);
+  };
+  window.renderTabs = function() { applyTabTheme(activeTab); };
+
+  // 4. Inject Study HUD (Search + Font A-/A+ + Star Filter + Focus Drill + Timer)
+  const mainEl = document.querySelector('main');
+  const hud = document.createElement('div');
+  hud.className = 'study-hud';
+  hud.innerHTML = `
+    <div class="hud-search">
+      <span>🔍</span>
+      <input id="hudSearchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa, công thức trong tab này..." autocomplete="off">
+      <span id="hudMatchCount" style="font-size:.75rem;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <button class="hud-pill" id="hudStarBtn" onclick="window._toggleStarFilter()">⭐ Đã lưu (<span id="starCount">${starred.size}</span>)</button>
+    <button class="hud-pill" onclick="window._openFocusDrill()">🎯 Luyện từng câu</button>
+    <button class="hud-pill" id="hudTimerBtn" onclick="window._openTimer()">⏱ <span id="hudTimerLbl">15:00</span></button>
+    <button class="hud-pill" onclick="window._stepFont(-0.08)">A-</button>
+    <button class="hud-pill" onclick="window._stepFont(0.08)">A+</button>
+  `;
+  if (mainEl) mainEl.prepend(hud);
+
+  // 5. Inject Fixed Bottom Mobile Action Dock
+  const dock = document.createElement('nav');
+  dock.className = 'mobile-dock';
+  dock.innerHTML = `
+    <button class="dock-btn" onclick="document.getElementById('hudSearchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🔍</span>Tìm</button>
+    <button class="dock-btn" id="dockStar" onclick="window._toggleStarFilter()"><span class="ic">⭐</span>Đã lưu</button>
+    <button class="dock-btn" onclick="window._openFocusDrill()"><span class="ic">🎯</span>Từng câu</button>
+    <button class="dock-btn" onclick="window._openTimer()"><span class="ic">⏱️</span>Đồng hồ</button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⬆️</span>Lên đầu</button>
+  `;
+  document.body.appendChild(dock);
+
+  // 6. Inject Timer Modal + Focus Drill Modal
+  const modalWrap = document.createElement('div');
+  modalWrap.innerHTML = `
+    <div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:1.05rem;font-weight:800">⏱️ Đồng Hồ Ôn Thi & Đếm Ngược</h2>
+          <button class="btn" onclick="document.getElementById('timerModal').classList.remove('show')">✕</button>
+        </div>
+        <div class="timer-display" id="timerBig">15:00</div>
+        <div class="filter-bar" style="justify-content:center">
+          <button class="btn" onclick="window._setTimer(900)">15 phút (KT 15p)</button>
+          <button class="btn" onclick="window._setTimer(1500)">25 phút (Pomodoro)</button>
+          <button class="btn" onclick="window._setTimer(2700)">45 phút (Cuối kì)</button>
+          <button class="btn" onclick="window._setTimer(0)">Bấm giờ tăng</button>
+        </div>
+        <div class="filter-bar" style="justify-content:center;margin-top:10px">
+          <button class="btn btn-main" id="timerToggleBtn" onclick="window._toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="window._resetTimer()">↻ Đặt lại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="focusModal" onclick="if(event.target===this)this.classList.remove('show')">
+      <div class="modal-card" id="focusCardBody"></div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  // 7. Decorate every .q-box and .fc with Bookmark ⭐ and Speak 🔊 buttons
+  function getItemId(el, idx) {
+    const t = (el.querySelector('.q-title, .fc-q') || el).textContent.trim().slice(0, 55);
+    return activeTab + '::' + t;
+  }
+  function decorateCards() {
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    panel.querySelectorAll('.q-box, .fc').forEach((el, idx) => {
+      if (el.dataset.decorated === '1') return;
+      el.dataset.decorated = '1';
+      const id = getItemId(el, idx);
+      el.dataset.starId = id;
+      if (starred.has(id)) el.classList.add('is-starred');
+      const head = el.querySelector('.q-head, .fc-q');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'q-tools';
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'q-mini-btn star' + (starred.has(id) ? ' on' : '');
+      starBtn.title = 'Đánh dấu câu cần học lại';
+      starBtn.textContent = starred.has(id) ? '★' : '☆';
+      starBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (starred.has(id)) { starred.delete(id); el.classList.remove('is-starred'); starBtn.classList.remove('on'); starBtn.textContent = '☆'; }
+        else { starred.add(id); el.classList.add('is-starred'); starBtn.classList.add('on'); starBtn.textContent = '★'; }
+        localStorage.setItem(PAGE_KEY + '_stars', JSON.stringify([...starred]));
+        document.getElementById('starCount').textContent = starred.size;
+        if (onlyStarred) applyFilters();
+      };
+      const spkBtn = document.createElement('button');
+      spkBtn.type = 'button';
+      spkBtn.className = 'q-mini-btn';
+      spkBtn.title = 'Đọc câu hỏi bằng giọng nói';
+      spkBtn.textContent = '🔊';
+      spkBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const txt = (el.querySelector('.q-title, .fc-q') || el).textContent.replace(/[★☆🔊]/g, '').trim();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = IS_EN ? 'en-US' : 'vi-VN';
+        u.rate = IS_EN ? 0.95 : 1.05;
+        window.speechSynthesis.speak(u);
+      };
+      tools.appendChild(spkBtn);
+      tools.appendChild(starBtn);
+      head.appendChild(tools);
+    });
+  }
+
+  // Observe dynamic re-renders inside panels (e.g. MCQ filter buttons)
+  const obs = new MutationObserver(() => { decorateCards(); });
+  if (mainEl) obs.observe(mainEl, { childList: true, subtree: true });
+
+  // 8. Real-time Search & Star Filter
+  function applyFilters() {
+    const q = (document.getElementById('hudSearchInput')?.value || '').trim().toLowerCase();
+    const panel = document.querySelector('.panel.active');
+    if (!panel) return;
+    const nodes = [...panel.querySelectorAll('.q-box, .fc')];
+    if (!nodes.length) {
+      document.getElementById('hudMatchCount').textContent = '';
+      return;
+    }
+    let vis = 0;
+    nodes.forEach(n => {
+      const okQ = !q || n.textContent.toLowerCase().includes(q);
+      const okS = !onlyStarred || n.classList.contains('is-starred');
+      if (okQ && okS) { n.classList.remove('hidden-by-filter'); vis++; }
+      else { n.classList.add('hidden-by-filter'); }
+    });
+    document.getElementById('hudMatchCount').textContent = (q || onlyStarred) ? `${vis}/${nodes.length}` : `${nodes.length} mục`;
+  }
+  document.getElementById('hudSearchInput')?.addEventListener('input', applyFilters);
+
+  window._toggleStarFilter = function() {
+    onlyStarred = !onlyStarred;
+    document.getElementById('hudStarBtn').classList.toggle('on', onlyStarred);
+    document.getElementById('dockStar').classList.toggle('on', onlyStarred);
+    applyFilters();
+  };
+
+  window._stepFont = function(delta) {
+    fontScale = Math.max(0.85, Math.min(1.28, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+    localStorage.setItem('antila_font_scale', fontScale);
+  };
+
+  // 9. Study Timer
+  let tSec = 900, tBase = 900, tUp = false, tInt = null;
+  function fmtT(s) {
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function updT() {
+    const str = fmtT(tSec);
+    document.getElementById('timerBig').textContent = str;
+    document.getElementById('hudTimerLbl').textContent = str;
+  }
+  window._openTimer = () => document.getElementById('timerModal').classList.add('show');
+  window._setTimer = (sec) => {
+    clearInterval(tInt); tInt = null;
+    tUp = (sec === 0); tBase = sec; tSec = sec;
+    document.getElementById('timerToggleBtn').textContent = '▶ Bắt đầu';
+    updT();
+  };
+  window._resetTimer = () => window._setTimer(tBase);
+  window._toggleTimer = () => {
+    if (tInt) {
+      clearInterval(tInt); tInt = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Tiếp tục';
+    } else {
+      document.getElementById('timerToggleBtn').textContent = '⏸ Tạm dừng';
+      tInt = setInterval(() => {
+        if (tUp) { tSec++; updT(); }
+        else if (tSec > 0) { tSec--; updT(); }
+        else {
+          clearInterval(tInt); tInt = null;
+          document.getElementById('timerToggleBtn').textContent = '✔ Hết giờ!';
+          try { new AudioContext().resume(); } catch(e){}
+          alert('⏰ Hết thời gian làm bài!');
+        }
+      }, 1000);
+    }
+  };
+
+  // 10. Mobile 1-by-1 Focus Drill Mode (for active MCQ or Flashcards!)
+  let focusList = [], focusIdx = 0;
+  function getActiveDrillSource() {
+    // Detect MCQ array on current page
+    const candidates = ['SU_MCQ','HOA_MCQ','ANH_MCQ','LY_MCQ','CN_MCQ'];
+    for (const name of candidates) {
+      try { const arr = eval(name); if (Array.isArray(arr) && arr.length) return arr; } catch(e){}
+    }
+    return [];
+  }
+  function renderFocusCard() {
+    const box = document.getElementById('focusCardBody');
+    if (!focusList.length) {
+      box.innerHTML = `<p>Không có câu hỏi để luyện.</p><button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">Đóng</button>`;
+      return;
+    }
+    const item = focusList[focusIdx];
+    const L = ['A','B','C','D'];
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span class="badge">🎯 Câu ${focusIdx+1} / ${focusList.length}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="window._shuffleFocus()">🔀 Xáo</button>
+          <button class="btn" onclick="document.getElementById('focusModal').classList.remove('show')">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:14px;line-height:1.55">${item.q}</div>
+      <div class="opts" style="grid-template-columns:1fr" id="focusOpts">
+        ${item.o.map((o, i) => `<button class="opt-btn" onclick="window._pickFocus(${i})"><strong>${L[i]}.</strong> ${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="focusExp" style="margin-top:12px">${item.e || ''}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
+        <button class="btn" style="flex:1" onclick="window._stepFocus(-1)">◀ Trước</button>
+        <button class="btn btn-main" style="flex:1" onclick="window._stepFocus(1)">Tiếp ▶</button>
+      </div>
+    `;
+  }
+  window._openFocusDrill = () => {
+    focusList = [...getActiveDrillSource()];
+    focusIdx = 0;
+    renderFocusCard();
+    document.getElementById('focusModal').classList.add('show');
+  };
+  window._shuffleFocus = () => {
+    for (let i = focusList.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [focusList[i], focusList[j]] = [focusList[j], focusList[i]];
+    }
+    focusIdx = 0;
+    renderFocusCard();
+  };
+  window._pickFocus = (i) => {
+    const item = focusList[focusIdx];
+    const btns = document.querySelectorAll('#focusOpts .opt-btn');
+    btns.forEach((b, idx) => {
+      b.classList.remove('correct', 'wrong');
+      if (idx === item.a) b.classList.add('correct');
+      else if (idx === i) b.classList.add('wrong');
+    });
+    document.getElementById('focusExp').classList.add('show');
+  };
+  window._stepFocus = (d) => {
+    focusIdx = (focusIdx + d + focusList.length) % focusList.length;
+    renderFocusCard();
+  };
+
+  // Init Light Botanical theme on first load!
+  applyTabTheme(typeof activeTab !== 'undefined' ? activeTab : '');
+})();
+
+</script>
+</body>
+</html>
